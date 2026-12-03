@@ -1,0 +1,966 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>قراءة المقال | سماحي يوسف</title>
+<meta content="اقرأ مقالات سماحي يوسف حول التكوين المهني والبيداغوجيا والإعلام الآلي والتطوير الرقمي." name="description"/>
+<meta content="سماحي يوسف" name="author"/>
+<meta content="index, follow" name="robots"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet"/>
+<style>
+    :root {
+      --navy: #0f172a;
+      --blue: #0ea5e9;
+      --green: #10b981;
+      --gold: #d6a84f;
+      --light: #f8fafc;
+      --text: #334155;
+      --muted: #64748b;
+      --border: #e2e8f0;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--light);
+      color: var(--text);
+      font-family: "Cairo", sans-serif;
+      line-height: 1.9;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    .navbar {
+      background: rgba(15, 23, 42, .98);
+      box-shadow: 0 4px 20px rgba(15,23,42,.12);
+    }
+
+    .navbar-brand {
+      color: white;
+      font-weight: 800;
+    }
+
+    .navbar-brand span {
+      color: var(--blue);
+    }
+
+    .navbar .nav-link {
+      color: #e2e8f0;
+      font-weight: 600;
+      margin: 0 5px;
+    }
+
+    .navbar .nav-link:hover,
+    .navbar .nav-link.active {
+      color: #38bdf8;
+    }
+
+    .page-header {
+      background:
+        radial-gradient(circle at 10% 20%, rgba(14,165,233,.2), transparent 30%),
+        linear-gradient(135deg, #0f172a, #172c48);
+      color: white;
+      padding: 48px 15px 65px;
+    }
+
+    .breadcrumb-custom {
+      color: #cbd5e1;
+      font-size: .9rem;
+      margin-bottom: 25px;
+    }
+
+    .breadcrumb-custom a {
+      color: #7dd3fc;
+    }
+
+    .breadcrumb-custom span {
+      margin: 0 8px;
+    }
+
+    .category-label {
+      display: inline-block;
+      background: rgba(14,165,233,.18);
+      color: #bae6fd;
+      border: 1px solid rgba(125,211,252,.3);
+      border-radius: 20px;
+      padding: 5px 14px;
+      font-size: .85rem;
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .page-header h1 {
+      font-size: clamp(1.8rem, 4vw, 2.7rem);
+      font-weight: 800;
+      line-height: 1.6;
+      max-width: 900px;
+      margin-bottom: 18px;
+    }
+
+    .article-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+      color: #cbd5e1;
+      font-size: .9rem;
+    }
+
+    .article-meta i {
+      color: #7dd3fc;
+      margin-left: 5px;
+    }
+
+    .main-container {
+      max-width: 1120px;
+      margin: -30px auto 65px;
+      padding: 0 18px;
+      position: relative;
+    }
+
+    .article-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 25px;
+      align-items: start;
+    }
+
+    .article-content {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 30px rgba(15,23,42,.045);
+    }
+
+    .article-cover {
+      width: 100%;
+      min-height: 300px;
+      max-height: 450px;
+      object-fit: cover;
+      display: block;
+      background: linear-gradient(135deg, #075985, #0ea5e9);
+    }
+
+    .cover-placeholder {
+      min-height: 300px;
+      display: grid;
+      place-items: center;
+      color: white;
+      font-size: 5rem;
+    }
+
+    .article-inner {
+      padding: 35px;
+    }
+
+    .article-tools {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 20px;
+      margin-bottom: 25px;
+    }
+
+    .tools-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tool-button {
+      background: #f1f5f9;
+      color: #334155;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      padding: 7px 12px;
+      font-family: inherit;
+      font-size: .83rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tool-button:hover {
+      background: #e0f2fe;
+      color: #0369a1;
+    }
+
+    .article-body {
+      font-size: 1.05rem;
+      color: #334155;
+      line-height: 2.15;
+    }
+
+    .article-body h2 {
+      color: var(--navy);
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 30px;
+      margin-bottom: 13px;
+    }
+
+    .article-body h3 {
+      color: #075985;
+      font-size: 1.15rem;
+      font-weight: 800;
+      margin-top: 25px;
+    }
+
+    .article-body p {
+      margin-bottom: 18px;
+    }
+
+    .article-body ul {
+      padding-right: 25px;
+      margin-bottom: 20px;
+    }
+
+    .article-body li {
+      margin-bottom: 8px;
+    }
+
+    .article-body blockquote {
+      border-right: 4px solid var(--blue);
+      background: #f0f9ff;
+      padding: 18px 20px;
+      margin: 25px 0;
+      border-radius: 10px 0 0 10px;
+      color: #075985;
+      font-weight: 600;
+    }
+
+    .article-tags {
+      border-top: 1px solid var(--border);
+      padding-top: 22px;
+      margin-top: 30px;
+    }
+
+    .article-tags strong {
+      color: var(--navy);
+      margin-left: 10px;
+    }
+
+    .article-tags span {
+      display: inline-block;
+      background: #f1f5f9;
+      color: #475569;
+      border-radius: 20px;
+      padding: 4px 12px;
+      font-size: .8rem;
+      margin: 4px;
+    }
+
+    .share-section {
+      border-top: 1px solid var(--border);
+      margin-top: 25px;
+      padding-top: 22px;
+    }
+
+    .share-section h3 {
+      font-size: 1.05rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .share-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 9px;
+    }
+
+    .share-button {
+      border: 0;
+      border-radius: 9px;
+      padding: 9px 14px;
+      color: white;
+      font-family: inherit;
+      font-weight: 700;
+      font-size: .85rem;
+      cursor: pointer;
+    }
+
+    .share-copy {
+      background: #475569;
+    }
+
+    .share-whatsapp {
+      background: #16a34a;
+    }
+
+    .share-facebook {
+      background: #1877f2;
+    }
+
+    .share-button:hover {
+      filter: brightness(.92);
+    }
+
+    .author-box {
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      align-items: center;
+      gap: 17px;
+      margin-top: 30px;
+    }
+
+    .author-box img {
+      width: 75px;
+      height: 75px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 3px solid white;
+      box-shadow: 0 2px 8px rgba(15,23,42,.12);
+    }
+
+    .author-box h3 {
+      font-size: 1rem;
+      color: var(--navy);
+      font-weight: 800;
+      margin-bottom: 5px;
+    }
+
+    .author-box p {
+      color: var(--muted);
+      font-size: .85rem;
+      margin: 0;
+    }
+
+    .sidebar-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 23px;
+      margin-bottom: 20px;
+      box-shadow: 0 6px 20px rgba(15,23,42,.035);
+    }
+
+    .sidebar-card h2 {
+      color: var(--navy);
+      font-size: 1.1rem;
+      font-weight: 800;
+      border-bottom: 2px solid #e0f2fe;
+      padding-bottom: 12px;
+      margin-bottom: 15px;
+    }
+
+    .sidebar-card p {
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    .sidebar-link {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 0;
+      color: #475569;
+      font-weight: 600;
+      border-bottom: 1px solid #f1f5f9;
+    }
+
+    .sidebar-link:last-child {
+      border-bottom: 0;
+    }
+
+    .sidebar-link i {
+      color: var(--blue);
+      width: 20px;
+      text-align: center;
+    }
+
+    .sidebar-link:hover {
+      color: var(--blue);
+    }
+
+    .back-button {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      background: var(--blue);
+      color: white;
+      border-radius: 30px;
+      padding: 10px 20px;
+      font-weight: 700;
+      margin-top: 25px;
+    }
+
+    .back-button:hover {
+      background: #0284c7;
+      color: white;
+    }
+
+    .not-found {
+      display: none;
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      text-align: center;
+      padding: 65px 20px;
+      margin: 20px 0;
+    }
+
+    .not-found i {
+      color: #94a3b8;
+      font-size: 3.5rem;
+      margin-bottom: 20px;
+    }
+
+    .not-found h2 {
+      color: var(--navy);
+      font-weight: 800;
+    }
+
+    .not-found p {
+      color: var(--muted);
+    }
+
+    footer {
+      background: var(--navy);
+      color: #cbd5e1;
+      text-align: center;
+      padding: 25px 15px;
+    }
+
+    footer strong {
+      color: white;
+    }
+
+    @media (max-width: 900px) {
+      .article-layout {
+        grid-template-columns: 1fr;
+      }
+
+      .sidebar {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 15px;
+      }
+    }
+
+    @media (max-width: 600px) {
+      .article-inner {
+        padding: 22px 18px;
+      }
+
+      .sidebar {
+        grid-template-columns: 1fr;
+      }
+
+      .article-cover,
+      .cover-placeholder {
+        min-height: 210px;
+      }
+
+      .author-box {
+        align-items: flex-start;
+      }
+    }
+
+    @media print {
+      @page {
+        size: A4;
+        margin: 15mm;
+      }
+
+      body {
+        background: white !important;
+        color: #222 !important;
+        font-size: 11pt;
+      }
+
+      .navbar,
+      .page-header,
+      .sidebar,
+      .article-tools,
+      .share-section,
+      .back-button,
+      footer,
+      .no-print {
+        display: none !important;
+      }
+
+      .main-container {
+        margin: 0;
+        max-width: 100%;
+        padding: 0;
+      }
+
+      .article-layout {
+        display: block;
+      }
+
+      .article-content {
+        border: 0;
+        box-shadow: none;
+      }
+
+      .article-inner {
+        padding: 0;
+      }
+
+      .article-cover {
+        max-height: 280px;
+      }
+
+      .article-body {
+        font-size: 11pt !important;
+      }
+
+      .author-box {
+        break-inside: avoid;
+      }
+    }
+  </style>
+<meta content="#0f172a" name="theme-color"/><style>.site-logo{width:42px;height:42px;object-fit:contain;border-radius:9px;margin-inline-end:9px;vertical-align:middle;background:#fff;padding:2px}.navbar-brand{display:inline-flex;align-items:center;gap:4px}.site-logo[style*="display: none"]{display:none!important}@media print{nav,.navbar,.footer,.btn{display:none!important}body{background:#fff!important}}</style></head>
+<body>
+<!-- القائمة الرئيسية -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top no-print">
+<div class="container">
+<a class="navbar-brand" href="index.html"><img alt="شعار سماحي يوسف – مدونتي التعليمية" class="site-logo" onerror="this.style.display='none'" src="assets/images/logo3.jpg"/>
+        سماحي يوسف <span>●</span>
+</a>
+<button aria-label="فتح القائمة" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+<li class="nav-item"><a class="nav-link" href="index.html">الرئيسية</a></li>
+<li class="nav-item"><a class="nav-link" href="about.html">من أنا</a></li>
+<li class="nav-item"><a class="nav-link" href="cv.html">السيرة الذاتية</a></li>
+<li class="nav-item"><a class="nav-link active" href="articles.html">المقالات</a></li>
+<li class="nav-item"><a class="nav-link" href="lessons.html">الدروس</a></li>
+<li class="nav-item"><a class="nav-link" href="videos.html">الفيديوهات</a></li>
+<li class="nav-item"><a class="nav-link" href="files.html">المكتبة</a></li>
+<li class="nav-item"><a class="nav-link" href="contact.html">اتصل بي</a></li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- رأس المقال -->
+<header class="page-header" id="articleHeader">
+<div class="container">
+<div class="breadcrumb-custom">
+<a href="index.html">الرئيسية</a>
+<span>/</span>
+<a href="articles.html">المقالات</a>
+<span>/</span>
+<span>قراءة المقال</span>
+</div>
+<span class="category-label" id="articleCategory">
+        المقال
+      </span>
+<h1 id="articleTitle">عنوان المقال</h1>
+<div class="article-meta">
+<span>
+<i class="far fa-calendar"></i>
+<span id="articleDate">تاريخ النشر</span>
+</span>
+<span>
+<i class="far fa-user"></i>
+          سماحي يوسف
+        </span>
+<span>
+<i class="far fa-clock"></i>
+<span id="readingTime">وقت القراءة</span>
+</span>
+</div>
+</div>
+</header>
+<main class="main-container">
+<!-- رسالة المقال غير الموجود -->
+<section class="not-found" id="notFound">
+<i class="fas fa-file-circle-question"></i>
+<h2>المقال غير موجود</h2>
+<p>
+        لم نتمكن من العثور على المقال المطلوب.
+        يرجى العودة إلى قائمة المقالات واختيار مقال آخر.
+      </p>
+<a class="back-button" href="articles.html">
+<i class="fas fa-arrow-right"></i>
+        العودة إلى المقالات
+      </a>
+</section>
+<!-- محتوى المقال -->
+<div class="article-layout" id="articleLayout">
+<article class="article-content">
+<div id="coverContainer">
+<div class="cover-placeholder" id="coverPlaceholder">
+<i class="fas fa-book-open"></i>
+</div>
+</div>
+<div class="article-inner">
+<!-- أدوات القراءة -->
+<div class="article-tools no-print">
+<div class="tools-group">
+<button class="tool-button" id="decreaseFont" type="button">
+<i class="fas fa-minus"></i>
+                تصغير الخط
+              </button>
+<button class="tool-button" id="increaseFont" type="button">
+<i class="fas fa-plus"></i>
+                تكبير الخط
+              </button>
+</div>
+<div class="tools-group">
+<button class="tool-button" onclick="window.print()" type="button">
+<i class="fas fa-print"></i>
+                طباعة
+              </button>
+</div>
+</div>
+<!-- نص المقال -->
+<div class="article-body" id="articleBody">
+<p>
+              سيظهر هنا محتوى المقال.
+            </p>
+</div>
+<!-- الكلمات المفتاحية -->
+<div class="article-tags" id="articleTags">
+<strong>الكلمات المفتاحية:</strong>
+</div>
+<!-- المشاركة -->
+<div class="share-section no-print">
+<h3>شارك هذا المقال</h3>
+<div class="share-buttons">
+<button class="share-button share-copy" id="copyLink" type="button">
+<i class="fas fa-link"></i>
+                نسخ الرابط
+              </button>
+<button class="share-button share-whatsapp" id="shareWhatsApp" type="button">
+<i class="fab fa-whatsapp"></i>
+                واتساب
+              </button>
+<button class="share-button share-facebook" id="shareFacebook" type="button">
+<i class="fab fa-facebook-f"></i>
+                فيسبوك
+              </button>
+</div>
+<p aria-live="polite" class="small mt-2 mb-0" id="shareMessage"></p>
+</div>
+<!-- الكاتب -->
+<div class="author-box">
+<img alt="صورة سماحي يوسف" onerror="this.style.display='none'" src="assets/images/profile.jpeg"/>
+<div>
+<h3>سماحي يوسف</h3>
+<p>
+                مفتش تقني وبيداغوجي للتكوين والتعليم المهنيين.
+                مهتم بمشاركة الخبرات والمعارف في مجالات التكوين
+                والتكنولوجيا والتطوير الرقمي.
+              </p>
+</div>
+</div>
+<a class="back-button no-print" href="articles.html">
+<i class="fas fa-arrow-right"></i>
+            العودة إلى جميع المقالات
+          </a>
+</div>
+</article>
+<!-- الشريط الجانبي -->
+<aside class="sidebar no-print">
+<section class="sidebar-card">
+<h2>
+<i class="fas fa-user-tie ms-2"></i>
+            عن الكاتب
+          </h2>
+<p>
+            سماحي يوسف، مفتش تقني وبيداغوجي للتكوين والتعليم المهنيين،
+            يشارك خبراته واهتماماته من خلال هذه المدونة التعليمية.
+          </p>
+<a class="sidebar-link" href="about.html">
+<i class="fas fa-arrow-left"></i>
+            تعرف على الكاتب
+          </a>
+<a class="sidebar-link" href="cv.html">
+<i class="fas fa-file-lines"></i>
+            الاطلاع على السيرة الذاتية
+          </a>
+</section>
+<section class="sidebar-card">
+<h2>
+<i class="fas fa-compass ms-2"></i>
+            استكشف المدونة
+          </h2>
+<a class="sidebar-link" href="articles.html">
+<i class="fas fa-newspaper"></i>
+            جميع المقالات
+          </a>
+<a class="sidebar-link" href="lessons.html">
+<i class="fas fa-graduation-cap"></i>
+            الدروس التعليمية
+          </a>
+<a class="sidebar-link" href="videos.html">
+<i class="fas fa-video"></i>
+            الفيديوهات
+          </a>
+<a class="sidebar-link" href="files.html">
+<i class="fas fa-book"></i>
+            المكتبة والملفات
+          </a>
+</section>
+<section class="sidebar-card">
+<h2>
+<i class="fas fa-envelope ms-2"></i>
+            تواصل معي
+          </h2>
+<p>
+            للاستفسارات والاقتراحات ومناقشة الموضوعات التعليمية والتقنية.
+          </p>
+<a class="sidebar-link" href="contact.html">
+<i class="fas fa-paper-plane"></i>
+            صفحة التواصل
+          </a>
+</section>
+</aside>
+</div>
+</main>
+<!-- التذييل -->
+<footer>
+<p class="mb-1">
+<strong>سماحي يوسف</strong>
+</p>
+<p class="mb-1">
+      مفتش تقني وبيداغوجي للتكوين والتعليم المهنيين
+    </p>
+<small>
+      جميع الحقوق محفوظة ©
+      <span id="currentYear"></span>
+</small>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+    /*
+      بيانات العرض الحالية تجريبية.
+      عند إنشاء نظام إدارة المقالات سنستبدلها ببيانات قاعدة البيانات.
+    */
+
+    const articles = {
+      "article-1": {
+        title: "دور التكوين المهني في تطوير الكفاءات وتحسين قابلية التشغيل",
+        category: "التكوين المهني",
+        date: "20 نوفمبر 2026",
+        readingTime: "5 دقائق",
+        icon: "fa-graduation-cap",
+        color: "#0ea5e9",
+        tags: ["التكوين المهني", "الكفاءات", "التشغيل"],
+        description: "التكوين المهني الكفاءات التشغيل سوق العمل المهارات المهنية"
+      },
+
+      "article-2": {
+        title: "التعلم النشط وأثره في تحسين العملية التعليمية",
+        category: "البيداغوجيا",
+        date: "15 أكتوبر 2026",
+        readingTime: "6 دقائق",
+        icon: "fa-chalkboard-teacher",
+        color: "#10b981",
+        tags: ["التعلم النشط", "البيداغوجيا", "التعليم"],
+        description: "التعلم النشط المتعلم المدرس التعليم البيداغوجيا"
+      },
+
+      "article-3": {
+        title: "أهمية الإعلام الآلي في تسيير المؤسسات",
+        category: "الإعلام الآلي",
+        date: "10 سبتمبر 2026",
+        readingTime: "4 دقائق",
+        icon: "fa-computer",
+        color: "#334155",
+        tags: ["الإعلام الآلي", "المؤسسات", "الرقمنة"],
+        description: "الإعلام الآلي الرقمنة تسيير المؤسسات قواعد البيانات"
+      },
+
+      "article-4": {
+        title: "من الفكرة إلى التطبيق: كيف تتحول الاحتياجات إلى حلول رقمية",
+        category: "التطوير الرقمي",
+        date: "5 أغسطس 2026",
+        readingTime: "7 دقائق",
+        icon: "fa-code",
+        color: "#a855f7",
+        tags: ["التطوير الرقمي", "البرمجة", "التطبيقات"],
+        description: "البرمجة التطبيقات تطوير البرمجيات الحلول الرقمية"
+      },
+
+      "article-5": {
+        title: "التحول الرقمي وتحديات المستقبل",
+        category: "التكنولوجيا",
+        date: "12 يوليو 2026",
+        readingTime: "5 دقائق",
+        icon: "fa-microchip",
+        color: "#f97316",
+        tags: ["التحول الرقمي", "التكنولوجيا", "الابتكار"],
+        description: "التحول الرقمي التكنولوجيا الابتكار المؤسسات المستقبل"
+      },
+
+      "article-6": {
+        title: "المرافقة التقنية والبيداغوجية في التكوين المهني",
+        category: "التكوين المهني",
+        date: "1 يونيو 2026",
+        readingTime: "6 دقائق",
+        icon: "fa-users-gear",
+        color: "#ef4444",
+        tags: ["المرافقة", "التكوين المهني", "البيداغوجيا"],
+        description: "المرافقة التقنية البيداغوجية التكوين المهني المتابعة"
+      }
+    };
+
+    const params = new URLSearchParams(window.location.search);
+    const articleId = params.get("id");
+
+    const article = articles[articleId];
+
+    const articleLayout = document.getElementById("articleLayout");
+    const notFound = document.getElementById("notFound");
+
+    const articleTitle = document.getElementById("articleTitle");
+    const articleCategory = document.getElementById("articleCategory");
+    const articleDate = document.getElementById("articleDate");
+    const readingTime = document.getElementById("readingTime");
+    const articleBody = document.getElementById("articleBody");
+    const articleTags = document.getElementById("articleTags");
+    const coverContainer = document.getElementById("coverContainer");
+
+    function showNotFound() {
+      articleLayout.style.display = "none";
+      document.getElementById("articleHeader").style.display = "none";
+      notFound.style.display = "block";
+      document.title = "المقال غير موجود | سماحي يوسف";
+    }
+
+    function renderArticle(data) {
+      articleTitle.textContent = data.title;
+      articleCategory.textContent = data.category;
+      articleDate.textContent = data.date;
+      readingTime.textContent = data.readingTime;
+
+      document.title = data.title + " | سماحي يوسف";
+
+      document.querySelector('meta[name="description"]')
+        .setAttribute("content", data.description);
+
+      coverContainer.innerHTML = `
+        <div class="cover-placeholder"
+             style="background:linear-gradient(135deg, ${data.color}, #0f172a)">
+          <i class="fas ${data.icon}"></i>
+        </div>
+      `;
+
+      articleBody.innerHTML = `
+        <blockquote>
+          هذا موضع المحتوى الكامل للمقال.
+          يمكنك إضافة النص الأصلي هنا عند تجهيز المقال للنشر.
+        </blockquote>
+
+        <h2>مقدمة</h2>
+
+        <p>
+          لم تتم إضافة النص الكامل لهذا المقال بعد.
+          هذه الصفحة مهيأة لاستقبال محتواك الفعلي، بما في ذلك
+          العناوين الفرعية والفقرات والقوائم والصور والجداول.
+        </p>
+
+        <h2>المحاور الأساسية</h2>
+
+        <p>
+          يمكنك تنظيم المقال إلى محاور واضحة، بحيث يتناول كل محور
+          فكرة محددة، مع تقديم الشرح والأمثلة والمراجع عند الحاجة.
+        </p>
+
+        <h2>خاتمة</h2>
+
+        <p>
+          أضف هنا خلاصة المقال وأهم النتائج أو التوصيات
+          التي تريد مشاركتها مع القراء.
+        </p>
+
+        <p class="text-muted small">
+          تنبيه: النص الظاهر حالياً نص توضيحي مؤقت وليس مقالاً منشوراً.
+        </p>
+      `;
+
+      articleTags.innerHTML =
+        "<strong>الكلمات المفتاحية:</strong>" +
+        data.tags.map(tag => `<span>${tag}</span>`).join("");
+    }
+
+    if (article) {
+      renderArticle(article);
+    } else {
+      showNotFound();
+    }
+
+    // تغيير حجم خط المقال
+    let fontSize = 1.05;
+
+    document.getElementById("increaseFont").addEventListener("click", () => {
+      fontSize = Math.min(fontSize + 0.1, 1.6);
+      articleBody.style.fontSize = fontSize + "rem";
+    });
+
+    document.getElementById("decreaseFont").addEventListener("click", () => {
+      fontSize = Math.max(fontSize - 0.1, 0.85);
+      articleBody.style.fontSize = fontSize + "rem";
+    });
+
+    // الحصول على رابط الصفحة
+    function getArticleUrl() {
+      return window.location.href;
+    }
+
+    // نسخ الرابط
+    document.getElementById("copyLink").addEventListener("click", async () => {
+      const message = document.getElementById("shareMessage");
+
+      try {
+        await navigator.clipboard.writeText(getArticleUrl());
+        message.textContent = "تم نسخ رابط المقال.";
+      } catch (error) {
+        message.textContent =
+          "تعذر النسخ التلقائي. يمكنك نسخ الرابط من شريط العنوان.";
+      }
+    });
+
+    // مشاركة المقال عبر واتساب
+    document.getElementById("shareWhatsApp").addEventListener("click", () => {
+      if (!article) return;
+
+      const text = article.title + " - " + getArticleUrl();
+      const url = "https://wa.me/?text=" + encodeURIComponent(text);
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // مشاركة المقال عبر فيسبوك
+    document.getElementById("shareFacebook").addEventListener("click", () => {
+      if (!article) return;
+
+      const url = "https://www.facebook.com/sharer/sharer.php?u=" +
+        encodeURIComponent(getArticleUrl());
+
+      window.open(url, "_blank", "noopener,noreferrer");
+    });
+
+    // السنة الحالية
+    document.getElementById("currentYear").textContent =
+      new Date().getFullYear();
+
+  </script>
+<div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="/admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>\n</body>
+</html>

@@ -1,0 +1,166 @@
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>دخول الإدارة | سماحي يوسف</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="admin-auth.css?v=20261203-fix1">
+</head>
+
+<body>
+
+<main class="page-shell">
+
+  <a class="back-link" href="index.html">→ العودة إلى المدونة</a>
+
+  <section class="auth-card" id="authContainer" aria-label="تسجيل الدخول أو إنشاء حساب الإدارة">
+
+    <!-- تسجيل الدخول -->
+    <div class="form-zone login-zone">
+
+      <form class="auth-form" id="loginForm">
+
+        <div class="brand">
+          <img src="assets/images/logo3.jpg"
+               alt="شعار سماحي يوسف – مدونتي التعليمية"
+               onerror="this.style.display='none'">
+          <span>سماحي يوسف</span>
+        </div>
+
+        <h1>تسجيل الدخول</h1>
+        <p class="subtext">مرحباً بعودتك إلى لوحة إدارة المدونة</p>
+
+        <label for="loginEmail">البريد الإلكتروني</label>
+        <input
+          id="loginEmail"
+          name="email"
+          type="email"
+          autocomplete="username"
+          required
+          placeholder="أدخل البريد الإلكتروني"
+        >
+
+        <label for="loginPassword">كلمة المرور</label>
+        <input
+          id="loginPassword"
+          name="password"
+          type="password"
+          autocomplete="current-password"
+          required
+          placeholder="أدخل كلمة المرور"
+        >
+
+        <button class="primary-btn" type="submit">
+          دخول إلى لوحة التحكم
+        </button>
+
+        <p class="notice" id="loginNotice" role="status" aria-live="polite"></p>
+
+      </form>
+    </div>
+
+    <!-- إنشاء حساب المدير -->
+    <div class="form-zone register-zone">
+
+      <form class="auth-form" id="registerForm">
+
+        <div class="brand">
+          <img src="assets/images/logo3.jpg"
+               alt="شعار سماحي يوسف – مدونتي التعليمية"
+               onerror="this.style.display='none'">
+          <span>سماحي يوسف</span>
+        </div>
+
+        <h1>إنشاء حساب المدير</h1>
+        <p class="subtext">إعداد حساب الوصول إلى لوحة إدارة المدونة</p>
+
+        <label for="registerName">الاسم</label>
+        <input
+          id="registerName"
+          name="name"
+          type="text"
+          autocomplete="name"
+          required
+          minlength="2"
+          maxlength="100"
+          placeholder="اسم المدير"
+        >
+
+        <label for="registerEmail">البريد الإلكتروني</label>
+        <input
+          id="registerEmail"
+          name="email"
+          type="email"
+          autocomplete="email"
+          required
+          maxlength="254"
+          placeholder="name@example.com"
+        >
+
+        <label for="registerPassword">كلمة المرور</label>
+        <input
+          id="registerPassword"
+          name="password"
+          type="password"
+          minlength="10"
+          maxlength="128"
+          autocomplete="new-password"
+          required
+          placeholder="10 أحرف على الأقل"
+        >
+
+        <button class="primary-btn" type="submit">
+          إنشاء الحساب
+        </button>
+
+        <p class="notice" id="registerNotice" role="status" aria-live="polite">
+          إنشاء حساب المدير الأول متاح مرة واحدة فقط.
+        </p>
+
+      </form>
+    </div>
+
+    <!-- اللوحة الزرقاء -->
+    <div class="blue-panel">
+
+      <div class="panel-content panel-login">
+        <span class="eyebrow">لوحة الإدارة</span>
+        <h2>مرحباً بعودتك!</h2>
+        <p>أدر مقالاتك ودروسك ودوراتك ومواردك التعليمية من مكان واحد.</p>
+
+        <button class="outline-btn" id="showRegister" type="button">
+          إنشاء حساب المدير
+        </button>
+      </div>
+
+      <div class="panel-content panel-register">
+        <span class="eyebrow">إعداد الإدارة</span>
+        <h2>أهلاً بك!</h2>
+        <p>أنشئ حساب المدير الأول لتبدأ إدارة محتوى مدونتك التعليمية.</p>
+
+        <button class="outline-btn" id="showLogin" type="button">
+          العودة إلى الدخول
+        </button>
+      </div>
+
+    </div>
+
+  </section>
+
+  <p class="security-note">
+    يُنشأ حساب المدير الأول مرة واحدة فقط. بعد ذلك يُغلق التسجيل وتصبح الإدارة متاحة بتسجيل الدخول.
+  </p>
+
+</main>
+
+<script src="admin-auth.js?v=20261203-2"></script>
+
+</body>
+</html>

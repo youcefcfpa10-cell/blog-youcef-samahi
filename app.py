@@ -1,0 +1,576 @@
+from flask import Flask, request, jsonify, session, send_from_directory, abort
+from werkzeug.security import generate_password_hash, check_password_hash
+from werkzeug.utils import secure_filename
+from pathlib import Path
+from functools import wraps
+from contextlib import contextmanager
+import sqlite3
+import secrets
+import os
+import re
+
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+USE_POSTGRES = DATABASE_URL.startswith(("postgres://", "postgresql://"))
+
+# =========================================================
+# المسارات وقاعدة البيانات
+# =========================================================
+
+ROOT = Path(__file__).resolve().parent
+# يمكن توجيه البيانات إلى قرص دائم في الاستضافة عبر DATA_DIR=/var/data.
+DATA = Path(os.environ.get("DATA_DIR", str(ROOT / "instance"))).expanduser()
+default_upload_dir = DATA / "uploads" if os.environ.get("DATA_DIR") else ROOT / "uploads"
+UPLOADS = Path(os.environ.get("UPLOAD_DIR", str(default_upload_dir))).expanduser()
+DATA.mkdir(parents=True, exist_ok=True)
+UPLOADS.mkdir(parents=True, exist_ok=True)
+
+# دعم مسار قاعدة بيانات صريح، مع الحفاظ على قاعدة النسخة المحلية القديمة.
+NEW_DB = Path(os.environ.get("DB_PATH", str(DATA / "blog.sqlite3"))).expanduser()
+LEGACY_DB = ROOT / "instance" / "blog.db"
+DB = NEW_DB if NEW_DB.exists() or not LEGACY_DB.exists() or os.environ.get("DB_PATH") else LEGACY_DB
+DB.parent.mkdir(parents=True, exist_ok=True)
+
+ALLOWED = {
+    "png", "jpg", "jpeg", "gif", "webp",
+    "pdf", "doc", "docx", "xls", "xlsx",
+    "ppt", "pptx", "mp4", "webm"
+}
+CONTENT_KINDS = {"article", "lesson", "course", "file", "video"}
+
+# =========================================================
+# إعداد Flask والجلسات
+# =========================================================
+
+app = Flask(__name__, static_folder=None)
+
+secret_key = os.environ.get("SECRET_KEY", "").strip()
+if not secret_key:
+    secret_file = DATA / "secret_key"
+    if secret_file.exists():
+        secret_key = secret_file.read_text(encoding="utf-8").strip()
+    if not secret_key:
+        secret_key = secrets.token_hex(32)
+        secret_file.write_text(secret_key, encoding="utf-8")
+
+app.config.update(
+    SECRET_KEY=secret_key,
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    SESSION_COOKIE_SECURE=os.environ.get("COOKIE_SECURE", "1" if os.environ.get("RENDER") else "0") == "1",
+    PERMANENT_SESSION_LIFETIME=60 * 60 * 12,
+    MAX_CONTENT_LENGTH=25 * 1024 * 1024,
+    JSON_AS_ASCII=False
+)
+
+# =========================================================
+# طبقة اتصال موحدة: SQLite محلياً أو PostgreSQL/Neon
+# =========================================================
+
+class Row(dict):
+    """صف يدعم الوصول بالاسم وبالفهرس لتوافق SQLite وPostgreSQL."""
+    def __getitem__(self, key):
+        if isinstance(key, int):
+            return list(self.values())[key]
+        return super().__getitem__(key)
+
+class CursorAdapter:
+    def __init__(self, cursor, lastrowid=None):
+        self.cursor = cursor
+        self.lastrowid = lastrowid
+        self.rowcount = cursor.rowcount
+    def fetchone(self):
+        row = self.cursor.fetchone()
+        return Row(row) if row is not None and isinstance(row, dict) else row
+    def fetchall(self):
+        rows = self.cursor.fetchall()
+        return [Row(x) if isinstance(x, dict) else x for x in rows]
+
+class ConnectionAdapter:
+    def __init__(self, connection, postgres=False):
+        self.connection, self.postgres = connection, postgres
+    def execute(self, sql, params=()):
+        if self.postgres and sql.strip().upper().startswith('BEGIN IMMEDIATE'):
+            cur=self.connection.cursor(); cur.execute('SELECT pg_advisory_xact_lock(734829104)')
+            return CursorAdapter(cur)
+        if self.postgres and sql.strip().upper().startswith("PRAGMA TABLE_INFO(CONTENT)"):
+            cur=self.connection.cursor()
+            cur.execute("SELECT column_name AS name FROM information_schema.columns WHERE table_schema=current_schema() AND table_name='content' ORDER BY ordinal_position")
+            return CursorAdapter(cur)
+        query=sql
+        if self.postgres:
+            query=query.replace('?', '%s')
+            is_insert = bool(re.match(r'\s*INSERT\s+INTO\s+(admins|content)\b', query, re.I)) and 'RETURNING' not in query.upper()
+            if is_insert: query=query.rstrip().rstrip(';')+' RETURNING id'
+            cur=self.connection.cursor(); cur.execute(query, params)
+            lastrowid=None
+            if is_insert:
+                result=cur.fetchone(); lastrowid=result['id'] if isinstance(result,dict) else result[0]
+            return CursorAdapter(cur,lastrowid)
+        cur=self.connection.execute(query, params)
+        return CursorAdapter(cur, getattr(cur,'lastrowid',None))
+    def commit(self): self.connection.commit()
+    def rollback(self): self.connection.rollback()
+    def close(self): self.connection.close()
+
+@contextmanager
+def db():
+    if USE_POSTGRES:
+        import psycopg
+        from psycopg.rows import dict_row
+        raw=psycopg.connect(DATABASE_URL, row_factory=dict_row, connect_timeout=15)
+        connection=ConnectionAdapter(raw, True)
+    else:
+        raw=sqlite3.connect(str(DB), timeout=30)
+        raw.row_factory=sqlite3.Row
+        connection=ConnectionAdapter(raw, False)
+    try:
+        yield connection
+        connection.commit()
+    except Exception:
+        connection.rollback()
+        raise
+    finally:
+        connection.close()
+
+def init_db():
+    with db() as c:
+        if USE_POSTGRES:
+            c.execute("""CREATE TABLE IF NOT EXISTS admins (
+                id BIGSERIAL PRIMARY KEY, name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL,
+                created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP)""")
+            c.execute("""CREATE TABLE IF NOT EXISTS content (
+                id BIGSERIAL PRIMARY KEY, kind TEXT NOT NULL, title TEXT NOT NULL,
+                category TEXT DEFAULT '', summary TEXT DEFAULT '', body TEXT DEFAULT '',
+                specialty TEXT DEFAULT '', level TEXT DEFAULT '', duration TEXT DEFAULT '',
+                video_url TEXT DEFAULT '', cover TEXT DEFAULT '', attachment TEXT DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'draft', created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
+                updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP)""")
+            existing={row['name'] for row in c.execute('PRAGMA table_info(content)').fetchall()}
+            migrations={
+                'kind':"TEXT NOT NULL DEFAULT 'article'",'title':"TEXT NOT NULL DEFAULT ''",
+                'category':"TEXT DEFAULT ''",'summary':"TEXT DEFAULT ''",'body':"TEXT DEFAULT ''",
+                'specialty':"TEXT DEFAULT ''",'level':"TEXT DEFAULT ''",'duration':"TEXT DEFAULT ''",
+                'video_url':"TEXT DEFAULT ''",'cover':"TEXT DEFAULT ''",'attachment':"TEXT DEFAULT ''",
+                'status':"TEXT NOT NULL DEFAULT 'draft'",'created_at':'TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP',
+                'updated_at':'TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP'}
+            for col,definition in migrations.items():
+                if col not in existing: c.execute(f'ALTER TABLE content ADD COLUMN {col} {definition}')
+        else:
+            c.execute("""CREATE TABLE IF NOT EXISTS admins (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, name TEXT NOT NULL,
+                email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL,
+                created_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+            c.execute("""CREATE TABLE IF NOT EXISTS content (
+                id INTEGER PRIMARY KEY AUTOINCREMENT, kind TEXT NOT NULL, title TEXT NOT NULL,
+                category TEXT DEFAULT '', summary TEXT DEFAULT '', body TEXT DEFAULT '',
+                specialty TEXT DEFAULT '', level TEXT DEFAULT '', duration TEXT DEFAULT '',
+                video_url TEXT DEFAULT '', cover TEXT DEFAULT '', attachment TEXT DEFAULT '',
+                status TEXT NOT NULL DEFAULT 'draft', created_at TEXT DEFAULT CURRENT_TIMESTAMP,
+                updated_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
+            content_columns={row['name'] for row in c.execute('PRAGMA table_info(content)').fetchall()}
+            migrations={'kind':"TEXT NOT NULL DEFAULT 'article'",'title':"TEXT NOT NULL DEFAULT ''",'category':"TEXT DEFAULT ''",'summary':"TEXT DEFAULT ''",'body':"TEXT DEFAULT ''",'specialty':"TEXT DEFAULT ''",'level':"TEXT DEFAULT ''",'duration':"TEXT DEFAULT ''",'video_url':"TEXT DEFAULT ''",'cover':"TEXT DEFAULT ''",'attachment':"TEXT DEFAULT ''",'status':"TEXT NOT NULL DEFAULT 'draft'",'created_at':'TEXT DEFAULT CURRENT_TIMESTAMP','updated_at':'TEXT DEFAULT CURRENT_TIMESTAMP'}
+            for column,definition in migrations.items():
+                if column not in content_columns: c.execute(f'ALTER TABLE content ADD COLUMN {column} {definition}')
+
+
+init_db()
+
+# =========================================================
+# أدوات مساعدة
+# =========================================================
+
+def row_dict(row):
+    return dict(row)
+
+
+def get_json():
+    return request.get_json(silent=True) or {}
+
+
+def valid_email(email):
+    return bool(re.fullmatch(r"[^@\s]+@[^@\s]+\.[^@\s]+", email or ""))
+
+
+def get_csrf_token():
+    if not session.get("csrf_token"):
+        session["csrf_token"] = secrets.token_urlsafe(32)
+    return session["csrf_token"]
+
+
+def admin_count():
+    with db() as c:
+        return c.execute("SELECT COUNT(*) FROM admins").fetchone()[0]
+
+
+# =========================================================
+# المصادقة والحماية
+# =========================================================
+
+def admin_required(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        if not session.get("admin_id"):
+            return jsonify(error="يلزم تسجيل الدخول أولاً."), 401
+        return fn(*args, **kwargs)
+    return wrapper
+
+
+def csrf_required(fn):
+    @wraps(fn)
+    def wrapper(*args, **kwargs):
+        expected = session.get("csrf_token")
+        supplied = request.headers.get("X-CSRF-Token")
+        if not expected or not supplied or not secrets.compare_digest(expected, supplied):
+            return jsonify(error="انتهت صلاحية الطلب. حدّث الصفحة وحاول مجدداً."), 403
+        return fn(*args, **kwargs)
+    return wrapper
+
+
+@app.after_request
+def security_headers(response):
+    response.headers["X-Content-Type-Options"] = "nosniff"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    if request.path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store"
+    return response
+
+
+# =========================================================
+# صفحات الموقع والملفات الثابتة
+# =========================================================
+
+@app.get("/")
+def home():
+    return send_from_directory(ROOT, "index.html")
+
+
+@app.get("/<path:name>")
+def pages(name):
+    if name.startswith(("instance/", "uploads/", "__pycache__/")) or name.startswith("."):
+        abort(404)
+    # لا تُرسل لوحة الإدارة إلى زائر؛ لا يكفي إخفاء واجهات API فقط.
+    if name == "admin-dashboard.html" and not session.get("admin_id"):
+        return __import__("flask").redirect("/admin-auth.html")
+    target = (ROOT / name).resolve()
+    root_resolved = ROOT.resolve()
+    if target != root_resolved and root_resolved not in target.parents:
+        abort(404)
+    if not target.is_file():
+        abort(404)
+    return send_from_directory(target.parent, target.name)
+
+
+# =========================================================
+# حالة إعداد المدير الأول
+# =========================================================
+
+
+@app.get("/health")
+def health():
+    try:
+        with db() as c:
+            c.execute("SELECT 1")
+        return jsonify(ok=True, database="postgresql" if USE_POSTGRES else "sqlite")
+    except Exception:
+        app.logger.exception("Health check failed")
+        return jsonify(ok=False), 503
+
+@app.get("/api/setup/status")
+def setup_status():
+    count = admin_count()
+    return jsonify(
+        admin_exists=(count > 0),
+        registration_open=(count == 0)
+    )
+
+
+@app.get("/api/csrf")
+def csrf_endpoint():
+    return jsonify(token=get_csrf_token())
+
+
+# =========================================================
+# إنشاء المدير الأول فقط
+# =========================================================
+
+@app.post("/api/auth/register")
+@csrf_required
+def register():
+    data = get_json()
+
+    name = str(data.get("name") or "").strip()
+    email = str(data.get("email") or "").strip().lower()
+    password = data.get("password") or ""
+
+    if not isinstance(password, str):
+        return jsonify(error="كلمة المرور غير صالحة."), 400
+
+    if len(name) < 2 or len(name) > 100:
+        return jsonify(error="يرجى إدخال اسم صحيح يتراوح بين حرفين و100 حرف."), 400
+    if len(email) > 254 or not valid_email(email):
+        return jsonify(error="يرجى إدخال بريد إلكتروني صحيح."), 400
+    if len(password) < 10 or len(password) > 128:
+        return jsonify(error="يجب أن تتكون كلمة المرور من 10 أحرف على الأقل."), 400
+
+    password_hash = generate_password_hash(password)
+
+    try:
+        with db() as c:
+            # يمنع طلبين متزامنين من إنشاء مديرين أولين
+            c.execute("BEGIN IMMEDIATE")
+            count = c.execute("SELECT COUNT(*) FROM admins").fetchone()[0]
+            if count:
+                c.rollback()
+                return jsonify(error="تم إنشاء حساب المدير مسبقاً. التسجيل مغلق؛ استخدم تسجيل الدخول."), 403
+
+            cur = c.execute(
+                "INSERT INTO admins (name, email, password_hash) VALUES (?, ?, ?)",
+                (name, email, password_hash)
+            )
+            admin_id = cur.lastrowid
+            c.commit()
+
+    except Exception as exc:
+        if "unique" in str(exc).lower() or "duplicate" in str(exc).lower():
+            return jsonify(error="هذا البريد الإلكتروني مستخدم بالفعل."), 409
+        app.logger.exception("Registration database error")
+        return jsonify(error="تعذر حفظ الحساب في قاعدة البيانات. راجع سجل تشغيل التطبيق."), 500
+
+    session.clear()
+    session.permanent = True
+    session["admin_id"] = admin_id
+    session["admin_name"] = name
+    session["csrf_token"] = secrets.token_urlsafe(32)
+
+    return jsonify(
+        ok=True,
+        message="تم إنشاء حساب المدير بنجاح.",
+        redirect="/admin-dashboard.html"
+    ), 201
+
+
+# =========================================================
+# تسجيل الدخول بالبريد الإلكتروني أو الاسم
+# =========================================================
+
+@app.post("/api/auth/login")
+@csrf_required
+def login():
+    data = get_json()
+    identity = str(data.get("email") or data.get("username") or "").strip().casefold()
+    password = data.get("password") or ""
+
+    if not identity or not isinstance(password, str) or not password:
+        return jsonify(error="أدخل البريد الإلكتروني وكلمة المرور."), 400
+
+    with db() as c:
+        admin = c.execute(
+            "SELECT * FROM admins WHERE lower(email) = lower(?) ORDER BY id LIMIT 1",
+            (identity,)
+        ).fetchone()
+
+    if not admin or not check_password_hash(admin["password_hash"], password):
+        return jsonify(error="بيانات الدخول غير صحيحة."), 401
+
+    session.clear()
+    session.permanent = True
+    session["admin_id"] = admin["id"]
+    session["admin_name"] = admin["name"]
+    session["csrf_token"] = secrets.token_urlsafe(32)
+
+    return jsonify(ok=True, redirect="/admin-dashboard.html")
+
+
+@app.post("/api/auth/logout")
+@admin_required
+@csrf_required
+def logout():
+    session.clear()
+    return jsonify(ok=True, redirect="/admin-auth.html")
+
+
+@app.get("/api/admin/me")
+@admin_required
+def me():
+    return jsonify(name=session.get("admin_name"))
+
+
+# =========================================================
+# المحتوى العام
+# =========================================================
+
+@app.get("/api/content")
+def public_content():
+    kind = request.args.get("kind", "")
+    if kind not in CONTENT_KINDS:
+        return jsonify(items=[])
+
+    with db() as c:
+        rows = c.execute(
+            "SELECT * FROM content WHERE kind=? AND status='published' ORDER BY created_at DESC",
+            (kind,)
+        ).fetchall()
+    return jsonify(items=[row_dict(row) for row in rows])
+
+
+@app.get("/api/content/item/<int:item_id>")
+def public_item(item_id):
+    with db() as c:
+        row = c.execute(
+            "SELECT * FROM content WHERE id=? AND status='published'",
+            (item_id,)
+        ).fetchone()
+    if not row:
+        return jsonify(item=None), 404
+    return jsonify(item=row_dict(row))
+
+
+# =========================================================
+# إدارة المحتوى
+# =========================================================
+
+@app.get("/api/admin/content")
+@admin_required
+def admin_content():
+    with db() as c:
+        rows = c.execute("SELECT * FROM content ORDER BY created_at DESC").fetchall()
+    return jsonify(items=[row_dict(row) for row in rows])
+
+
+@app.post("/api/admin/upload")
+@admin_required
+@csrf_required
+def upload():
+    uploaded_file = request.files.get("file")
+    if not uploaded_file or not uploaded_file.filename:
+        return jsonify(error="اختر ملفاً أولاً."), 400
+
+    if "." not in uploaded_file.filename:
+        return jsonify(error="امتداد الملف غير صالح."), 400
+
+    ext = uploaded_file.filename.rsplit(".", 1)[-1].lower()
+    if ext not in ALLOWED:
+        return jsonify(error="نوع الملف غير مسموح."), 400
+
+    safe_name = secure_filename(uploaded_file.filename) or ("upload." + ext)
+    filename = secrets.token_hex(12) + "_" + safe_name
+
+    # إذا ضُبط Cloudinary تُحفظ الوسائط خارج نظام ملفات الخادم المؤقت.
+    # وإلا تُحفظ على UPLOAD_DIR، الذي يجب أن يكون قرصاً دائماً في الاستضافة.
+    if os.environ.get("CLOUDINARY_URL"):
+        try:
+            import cloudinary
+            import cloudinary.uploader
+            result = cloudinary.uploader.upload(
+                uploaded_file,
+                resource_type="auto",
+                folder=os.environ.get("CLOUDINARY_FOLDER", "samahi-blog"),
+                public_id=Path(filename).stem,
+                use_filename=False,
+                unique_filename=False
+            )
+            return jsonify(url=result["secure_url"], filename=uploaded_file.filename,
+                           storage="cloudinary")
+        except Exception:
+            app.logger.exception("Cloudinary upload failed")
+            return jsonify(error="تعذر رفع الملف إلى خدمة التخزين السحابي. تحقق من إعداد CLOUDINARY_URL."), 502
+
+    uploaded_file.save(UPLOADS / filename)
+    return jsonify(url="/uploads/" + filename, filename=uploaded_file.filename,
+                   storage="persistent-disk" if str(UPLOADS).startswith("/var/data") else "local")
+
+
+@app.get("/uploads/<path:filename>")
+def uploaded(filename):
+    return send_from_directory(UPLOADS, filename, as_attachment=False)
+
+
+@app.post("/api/admin/content")
+@admin_required
+@csrf_required
+def create_content():
+    data = get_json()
+    kind = data.get("kind")
+    title = str(data.get("title") or "").strip()
+
+    if kind not in CONTENT_KINDS or not title:
+        return jsonify(error="نوع المحتوى والعنوان مطلوبان."), 400
+
+    fields = [
+        "category", "summary", "body", "specialty", "level",
+        "duration", "video_url", "cover", "attachment"
+    ]
+    values = [kind, title]
+    values.extend(str(data.get(field) or "").strip() for field in fields)
+    values.append("published" if data.get("status") == "published" else "draft")
+
+    with db() as c:
+        cur = c.execute("""
+            INSERT INTO content (
+                kind, title, category, summary, body, specialty, level,
+                duration, video_url, cover, attachment, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        """, values)
+        item = c.execute("SELECT * FROM content WHERE id=?", (cur.lastrowid,)).fetchone()
+
+    return jsonify(item=row_dict(item)), 201
+
+
+@app.put("/api/admin/content/<int:item_id>")
+@admin_required
+@csrf_required
+def update_content(item_id):
+    data = get_json()
+    title = str(data.get("title") or "").strip()
+    if not title:
+        return jsonify(error="العنوان مطلوب."), 400
+
+    keys = [
+        "category", "summary", "body", "specialty", "level",
+        "duration", "video_url", "cover", "attachment"
+    ]
+    values = [title]
+    values.extend(str(data.get(key) or "").strip() for key in keys)
+    values.append("published" if data.get("status") == "published" else "draft")
+    values.append(item_id)
+
+    with db() as c:
+        cur = c.execute("""
+            UPDATE content SET
+                title=?, category=?, summary=?, body=?, specialty=?, level=?,
+                duration=?, video_url=?, cover=?, attachment=?, status=?,
+                updated_at=CURRENT_TIMESTAMP
+            WHERE id=?
+        """, values)
+
+        if not cur.rowcount:
+            return jsonify(error="العنصر غير موجود."), 404
+
+        item = c.execute("SELECT * FROM content WHERE id=?", (item_id,)).fetchone()
+
+    return jsonify(item=row_dict(item))
+
+
+@app.delete("/api/admin/content/<int:item_id>")
+@admin_required
+@csrf_required
+def delete_content(item_id):
+    with db() as c:
+        cur = c.execute("DELETE FROM content WHERE id=?", (item_id,))
+        if not cur.rowcount:
+            return jsonify(error="العنصر غير موجود."), 404
+    return jsonify(ok=True)
+
+
+# =========================================================
+# تشغيل محلي
+# =========================================================
+
+if __name__ == "__main__":
+    app.run(
+        host=os.environ.get("HOST", "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1"),
+        port=int(os.environ.get("PORT", "5000")),
+        debug=False
+    )

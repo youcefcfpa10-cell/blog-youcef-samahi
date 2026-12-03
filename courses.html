@@ -1,0 +1,1403 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>الدورات التكوينية | سماحي يوسف</title>
+<meta content="مكتبة الدورات التكوينية في مجال التكوين المهني والتطوير التقني والبيداغوجي - سماحي يوسف." name="description"/>
+<meta content="سماحي يوسف" name="author"/>
+<meta content="index, follow" name="robots"/>
+<meta content="#0F172A" name="theme-color"/>
+<meta content="الدورات التكوينية | سماحي يوسف" property="og:title"/>
+<meta content="اكتشف الدورات التكوينية والموارد المهنية." property="og:description"/>
+<meta content="website" property="og:type"/>
+<!-- الخطوط -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<!-- Bootstrap -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet"/>
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<style>
+        :root {
+            --primary: #0EA5E9;
+            --secondary: #10B981;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --white: #FFFFFF;
+            --text: #334155;
+            --muted: #64748B;
+            --border: #E2E8F0;
+            --shadow: 0 8px 25px rgba(15,23,42,.07);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: 80px;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        /* NAVBAR */
+
+        .navbar {
+            background: var(--dark);
+            padding: 13px 0;
+            box-shadow: 0 3px 15px rgba(0,0,0,.08);
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .navbar .nav-link {
+            color: #CBD5E1 !important;
+            margin: 0 5px;
+            font-size: 14px;
+            font-weight: 600;
+            transition: .3s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        /* HERO */
+
+        .hero {
+            background:
+                radial-gradient(circle at 15% 20%, rgba(14,165,233,.15), transparent 35%),
+                linear-gradient(135deg, #0F172A, #164E63);
+            color: white;
+            padding: 75px 0;
+            text-align: center;
+        }
+
+        .hero-icon {
+            font-size: 48px;
+            color: #38BDF8;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+        }
+
+        .hero p {
+            color: #CBD5E1;
+            max-width: 700px;
+            margin: 15px auto 0;
+            line-height: 2;
+        }
+
+        /* BREADCRUMB */
+
+        .breadcrumb-area {
+            padding: 16px 0;
+            background: white;
+        }
+
+        .breadcrumb {
+            margin: 0;
+            font-size: 13px;
+        }
+
+        .breadcrumb a {
+            color: var(--primary);
+        }
+
+        /* STATISTICS */
+
+        .stats {
+            margin-top: -25px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 23px;
+            border-radius: 15px;
+            text-align: center;
+            height: 100%;
+            box-shadow: var(--shadow);
+        }
+
+        .stat-card i {
+            font-size: 27px;
+            color: var(--primary);
+        }
+
+        .stat-card h3 {
+            font-size: 27px;
+            font-weight: 800;
+            color: var(--dark);
+            margin: 8px 0 0;
+        }
+
+        .stat-card p {
+            color: var(--muted);
+            font-size: 13px;
+            margin: 0;
+        }
+
+        /* SECTION */
+
+        .section-title {
+            color: var(--dark);
+            font-weight: 800;
+            font-size: 27px;
+        }
+
+        .section-subtitle {
+            color: var(--muted);
+        }
+
+        /* FILTERS */
+
+        .filter-box {
+            background: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: var(--shadow);
+        }
+
+        .form-control,
+        .form-select {
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 9px;
+            font-family: inherit;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(14,165,233,.1);
+        }
+
+        /* COURSE CARDS */
+
+        .course-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: var(--shadow);
+            transition: .3s;
+            border: 1px solid transparent;
+        }
+
+        .course-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--primary);
+            box-shadow: 0 15px 30px rgba(15,23,42,.12);
+        }
+
+        .course-image {
+            height: 195px;
+            background: linear-gradient(135deg,#0F172A,#164E63);
+            display: grid;
+            place-items: center;
+            overflow: hidden;
+        }
+
+        .course-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .course-image i {
+            color: #38BDF8;
+            font-size: 55px;
+        }
+
+        .course-body {
+            padding: 22px;
+        }
+
+        .course-badges {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 7px;
+            margin-bottom: 13px;
+        }
+
+        .course-badge {
+            padding: 4px 11px;
+            border-radius: 20px;
+            font-size: 11px;
+            font-weight: 700;
+        }
+
+        .badge-category {
+            background: #E0F2FE;
+            color: #0369A1;
+        }
+
+        .badge-free {
+            background: #DCFCE7;
+            color: #15803D;
+        }
+
+        .badge-paid {
+            background: #FFEDD5;
+            color: #C2410C;
+        }
+
+        .course-title {
+            color: var(--dark);
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.8;
+            margin-bottom: 10px;
+        }
+
+        .course-description {
+            color: var(--muted);
+            font-size: 13px;
+            line-height: 1.9;
+            min-height: 50px;
+        }
+
+        .course-meta {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            padding: 15px 0;
+            margin-top: 10px;
+            border-top: 1px solid #F1F5F9;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .course-meta i {
+            color: var(--primary);
+            margin-left: 5px;
+        }
+
+        .course-actions .btn {
+            width: 100%;
+            padding: 11px;
+            border-radius: 9px;
+            font-family: inherit;
+            font-weight: 700;
+        }
+
+        .btn-main {
+            background: var(--primary);
+            color: white;
+            border: none;
+        }
+
+        .btn-main:hover {
+            background: #0284C7;
+            color: white;
+        }
+
+        /* EMPTY STATE */
+
+        .empty-state {
+            background: white;
+            padding: 60px 20px;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .empty-state i {
+            font-size: 48px;
+            color: #CBD5E1;
+            margin-bottom: 20px;
+        }
+
+        .empty-state h4 {
+            font-weight: 800;
+            color: var(--dark);
+        }
+
+        /* MODAL */
+
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--dark);
+            color: white;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+
+        .modal-body {
+            line-height: 2;
+        }
+
+        .modal-course-image {
+            width: 100%;
+            max-height: 280px;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: #CBD5E1;
+            padding: 50px 0 20px;
+            margin-top: 70px;
+        }
+
+        footer h4,
+        footer h5 {
+            color: white;
+            font-weight: 800;
+        }
+
+        footer p {
+            color: #94A3B8;
+            line-height: 2;
+            font-size: 14px;
+        }
+
+        footer a {
+            color: #CBD5E1;
+            transition: .3s;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        .footer-links {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .copyright {
+            border-top: 1px solid rgba(255,255,255,.1);
+            padding-top: 20px;
+            margin-top: 30px;
+        }
+
+        @media(max-width:768px) {
+            .hero {
+                padding: 55px 0;
+            }
+
+            .course-body {
+                padding: 17px;
+            }
+
+            .course-image {
+                height: 170px;
+            }
+
+            .navbar-collapse {
+                padding-top: 15px;
+            }
+        }
+    </style>
+<style>.site-logo{width:42px;height:42px;object-fit:contain;border-radius:9px;margin-inline-end:9px;vertical-align:middle;background:#fff;padding:2px}.navbar-brand{display:inline-flex;align-items:center;gap:4px}.site-logo[style*="display: none"]{display:none!important}@media print{nav,.navbar,.footer,.btn{display:none!important}body{background:#fff!important}}</style></head>
+<body>
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="index.html"><img alt="شعار سماحي يوسف – مدونتي التعليمية" class="site-logo" onerror="this.style.display='none'" src="assets/images/logo3.jpg"/>
+<i class="fas fa-graduation-cap"></i>
+            سماحي <span>يوسف</span>
+</a>
+<button aria-expanded="false" aria-label="فتح القائمة" class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav me-auto">
+<li class="nav-item">
+<a class="nav-link" href="index.html">الرئيسية</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="about.html">من أنا؟</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="cv.html">السيرة الذاتية</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="articles.html">المقالات</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="lessons.html">الدروس</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="videos.html">الفيديوهات</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="files.html">المكتبة الرقمية</a>
+</li>
+<li class="nav-item">
+<a aria-current="page" class="nav-link active" href="courses.html">
+                        الدورات التكوينية
+                    </a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="contact.html">اتصل بي</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- ================= HERO ================= -->
+<header class="hero">
+<div class="container">
+<div class="hero-icon">
+<i class="fas fa-graduation-cap"></i>
+</div>
+<h1>مكتبة الدورات التكوينية</h1>
+<p>
+            فضاء للتعلم والتطوير المهني من خلال دورات تكوينية
+            متخصصة في المجالات التقنية والبيداغوجية،
+            لفائدة المكونين والمتدربين والمهتمين بالتكوين المهني.
+        </p>
+</div>
+</header>
+<!-- ================= BREADCRUMB ================= -->
+<div class="breadcrumb-area">
+<div class="container">
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb">
+<li class="breadcrumb-item">
+<a href="index.html">الرئيسية</a>
+</li>
+<li class="breadcrumb-item">
+<a href="files.html">المكتبة الرقمية</a>
+</li>
+<li aria-current="page" class="breadcrumb-item active">
+                    الدورات التكوينية
+                </li>
+</ol>
+</nav>
+</div>
+</div>
+<!-- ================= STATISTICS ================= -->
+<section class="stats">
+<div class="container">
+<div class="row g-3">
+<div class="col-6 col-md-4">
+<div class="stat-card">
+<i class="fas fa-book-open"></i>
+<h3 id="totalCourses">0</h3>
+<p>إجمالي الدورات</p>
+</div>
+</div>
+<div class="col-6 col-md-4">
+<div class="stat-card">
+<i class="fas fa-gift"></i>
+<h3 id="freeCourses">0</h3>
+<p>الدورات المجانية</p>
+</div>
+</div>
+<div class="col-12 col-md-4">
+<div class="stat-card">
+<i class="fas fa-certificate"></i>
+<h3 id="paidCourses">0</h3>
+<p>الدورات المدفوعة</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- ================= COURSES ================= -->
+<main class="container py-5">
+<div class="text-center mb-4">
+<h2 class="section-title">
+            اكتشف الدورات التكوينية
+        </h2>
+<p class="section-subtitle">
+            اختر الدورة التي تناسب احتياجاتك واهتماماتك المهنية.
+        </p>
+</div>
+<!-- FILTERS -->
+<div class="filter-box mb-4">
+<div class="row g-3">
+<div class="col-md-4">
+<label class="form-label fw-bold" for="searchInput">
+                    البحث عن دورة
+                </label>
+<input aria-label="البحث عن دورة" class="form-control" id="searchInput" placeholder="عنوان الدورة أو كلمة مفتاحية..." type="search"/>
+</div>
+<div class="col-md-3">
+<label class="form-label fw-bold" for="categoryFilter">
+                    التخصص
+                </label>
+<select class="form-select" id="categoryFilter">
+<option value="">جميع التخصصات</option>
+</select>
+</div>
+<div class="col-md-3">
+<label class="form-label fw-bold" for="levelFilter">
+                    المستوى
+                </label>
+<select class="form-select" id="levelFilter">
+<option value="">جميع المستويات</option>
+</select>
+</div>
+<div class="col-md-2">
+<label class="form-label fw-bold" for="typeFilter">
+                    نوع الدورة
+                </label>
+<select class="form-select" id="typeFilter">
+<option value="">الكل</option>
+<option value="free">مجانية</option>
+<option value="paid">مدفوعة</option>
+</select>
+</div>
+</div>
+</div>
+<!-- RESULTS COUNT -->
+<div class="d-flex justify-content-between align-items-center mb-3">
+<span class="text-muted small" id="resultsCount">
+            عدد الدورات: 0
+        </span>
+<button class="btn btn-sm btn-outline-secondary" id="resetButton" type="button">
+<i class="fas fa-rotate-right ms-1"></i>
+            إعادة ضبط
+        </button>
+</div>
+<!-- COURSES GRID -->
+<div class="row g-4" id="coursesGrid"></div>
+<!-- EMPTY STATE -->
+<div class="empty-state mt-4" hidden="" id="emptyState">
+<i class="fas fa-graduation-cap"></i>
+<h4>لا توجد دورات متاحة حالياً</h4>
+<p class="text-muted">
+            ستتم إضافة الدورات التكوينية الجديدة عند نشرها.
+        </p>
+<button class="btn btn-outline-primary" id="emptyResetButton" type="button">
+            إعادة ضبط البحث
+        </button>
+</div>
+</main>
+<!-- ================= COURSE MODAL ================= -->
+<div aria-hidden="true" aria-labelledby="modalTitle" class="modal fade" id="courseModal" tabindex="-1">
+<div class="modal-dialog modal-lg modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="modalTitle">
+                    تفاصيل الدورة
+                </h5>
+<button aria-label="إغلاق" class="btn-close" data-bs-dismiss="modal" type="button">
+</button>
+</div>
+<div class="modal-body" id="modalBody"></div>
+</div>
+</div>
+</div>
+<!-- ================= FOOTER ================= -->
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-md-6">
+<h4>سماحي يوسف</h4>
+<p>
+                    مدونة تعليمية تهدف إلى نشر المعرفة
+                    وتبادل الموارد والخبرات التقنية والبيداغوجية.
+                </p>
+</div>
+<div class="col-md-3">
+<h5>روابط الموقع</h5>
+<ul class="footer-links">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من أنا؟</a></li>
+<li><a href="contact.html">اتصل بي</a></li>
+</ul>
+</div>
+<div class="col-md-3">
+<h5>المحتوى التعليمي</h5>
+<ul class="footer-links">
+<li><a href="articles.html">المقالات</a></li>
+<li><a href="lessons.html">الدروس</a></li>
+<li><a href="videos.html">الفيديوهات</a></li>
+<li><a href="files.html">المكتبة الرقمية</a></li>
+<li><a href="courses.html">الدورات التكوينية</a></li>
+</ul>
+</div>
+</div>
+<div class="copyright text-center small">
+
+            جميع الحقوق محفوظة ©
+            <span id="currentYear"></span>
+            سماحي يوسف
+
+        </div>
+</div>
+</footer>
+<!-- ================= SCRIPTS ================= -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+/* =========================================
+   إعدادات الصفحة
+========================================= */
+
+"use strict";
+
+let courses = [];
+let filteredCourses = [];
+
+const grid = document.getElementById("coursesGrid");
+
+const emptyState = document.getElementById("emptyState");
+
+const modalElement = document.getElementById("courseModal");
+
+const courseModal = new bootstrap.Modal(modalElement);
+
+
+/* =========================================
+   أدوات مساعدة
+========================================= */
+
+function createText(tag, className, value) {
+
+    const element = document.createElement(tag);
+
+    element.className = className || "";
+
+    element.textContent = value == null ? "" : String(value);
+
+    return element;
+
+}
+
+
+function safeUrl(url) {
+
+    if (!url || typeof url !== "string") {
+        return null;
+    }
+
+    try {
+
+        const parsed = new URL(url, window.location.href);
+
+        if (!["https:", "http:"].includes(parsed.protocol)) {
+            return null;
+        }
+
+        return parsed.href;
+
+    } catch(error) {
+
+        return null;
+
+    }
+
+}
+
+
+function normalizeCourse(course) {
+
+    if (!course || typeof course !== "object") {
+        return null;
+    }
+
+    return {
+
+        ...course,
+
+        title: course.title || course.name || "دورة تكوينية",
+
+        description: course.description || "",
+
+        category: course.category || course.specialty || "عام",
+
+        level: course.level || "جميع المستويات",
+
+        duration: course.duration || "غير محددة",
+
+        type: course.type === "paid" ? "paid" : "free",
+
+        image: course.image || course.image_url || "",
+
+        url: course.url || course.link || ""
+
+    };
+
+}
+
+
+/* =========================================
+   جلب بيانات الدورات
+========================================= */
+
+function readLocalCourses() {
+
+    const possibleKeys = [
+        "samahi_courses",
+        "courses"
+    ];
+
+    for (const key of possibleKeys) {
+
+        try {
+
+            const stored = localStorage.getItem(key);
+
+            if (stored) {
+
+                const data = JSON.parse(stored);
+
+                if (Array.isArray(data)) {
+                    return data;
+                }
+
+            }
+
+        } catch(error) {
+
+            console.warn("تعذر قراءة بيانات الدورات:", key);
+
+        }
+
+    }
+
+    return [];
+
+}
+
+
+async function getCourses() {
+
+    // المصدر الأول: البيانات الممررة من الصفحة
+    if (Array.isArray(window.COURSES_DATA)) {
+        return window.COURSES_DATA;
+    }
+
+    // المصدر الثاني: التخزين المحلي
+    const localCourses = readLocalCourses();
+
+    if (localCourses.length > 0) {
+        return localCourses;
+    }
+
+    // المصدر الثالث: ملف JSON عند تشغيل الموقع عبر خادم
+    if (window.location.protocol !== "file:") {
+
+        try {
+
+            const response = await fetch("courses.json", {
+                cache: "no-store"
+            });
+
+            if (response.ok) {
+
+                const data = await response.json();
+
+                if (Array.isArray(data)) {
+                    return data;
+                }
+
+                if (Array.isArray(data.courses)) {
+                    return data.courses;
+                }
+
+            }
+
+        } catch(error) {
+
+            console.info("لم يتم العثور على ملف courses.json.");
+
+        }
+
+    }
+
+    return [];
+
+}
+
+
+/* =========================================
+   إنشاء بطاقة الدورة
+========================================= */
+
+function createCourseCard(course, index) {
+
+    const column = document.createElement("div");
+
+    column.className = "col-md-6 col-lg-4";
+
+    const card = document.createElement("article");
+
+    card.className = "course-card";
+
+    // الصورة
+    const imageBox = document.createElement("div");
+
+    imageBox.className = "course-image";
+
+    const imageUrl = safeUrl(course.image);
+
+    if (imageUrl) {
+
+        const image = document.createElement("img");
+
+        image.src = imageUrl;
+
+        image.alt = course.title;
+
+        image.loading = "lazy";
+
+        image.onerror = function() {
+
+            image.remove();
+
+            const icon = document.createElement("i");
+
+            icon.className = "fas fa-graduation-cap";
+
+            imageBox.appendChild(icon);
+
+        };
+
+        imageBox.appendChild(image);
+
+    } else {
+
+        const icon = document.createElement("i");
+
+        icon.className = "fas fa-graduation-cap";
+
+        imageBox.appendChild(icon);
+
+    }
+
+    // المحتوى
+    const body = document.createElement("div");
+
+    body.className = "course-body";
+
+    // الشارات
+    const badges = document.createElement("div");
+
+    badges.className = "course-badges";
+
+    const category = createText(
+        "span",
+        "course-badge badge-category",
+        course.category
+    );
+
+    const typeBadge = createText(
+        "span",
+        "course-badge " +
+        (course.type === "paid" ? "badge-paid" : "badge-free"),
+        course.type === "paid" ? "مدفوعة" : "مجانية"
+    );
+
+    badges.append(category, typeBadge);
+
+    // العنوان
+    const title = createText(
+        "h3",
+        "course-title",
+        course.title
+    );
+
+    // الوصف
+    const description = createText(
+        "p",
+        "course-description",
+        course.description || "دورة تكوينية للتطوير المهني."
+    );
+
+    // المعلومات
+    const meta = document.createElement("div");
+
+    meta.className = "course-meta";
+
+    const duration = document.createElement("span");
+
+    const durationIcon = document.createElement("i");
+
+    durationIcon.className = "far fa-clock";
+
+    duration.append(
+        durationIcon,
+        document.createTextNode(" " + course.duration)
+    );
+
+    const level = document.createElement("span");
+
+    const levelIcon = document.createElement("i");
+
+    levelIcon.className = "fas fa-layer-group";
+
+    level.append(
+        levelIcon,
+        document.createTextNode(" " + course.level)
+    );
+
+    meta.append(duration, level);
+
+    // زر التفاصيل
+    const actions = document.createElement("div");
+
+    actions.className = "course-actions";
+
+    const button = createText(
+        "button",
+        "btn btn-main",
+        "عرض تفاصيل الدورة"
+    );
+
+    button.type = "button";
+
+    button.addEventListener("click", function() {
+
+        showCourseDetails(course);
+
+    });
+
+    actions.appendChild(button);
+
+    body.append(
+        badges,
+        title,
+        description,
+        meta,
+        actions
+    );
+
+    card.append(imageBox, body);
+
+    column.appendChild(card);
+
+    return column;
+
+}
+
+
+/* =========================================
+   عرض الدورات
+========================================= */
+
+function renderCourses() {
+
+    grid.replaceChildren();
+
+    filteredCourses.forEach(function(course, index) {
+
+        grid.appendChild(
+            createCourseCard(course, index)
+        );
+
+    });
+
+    emptyState.hidden = filteredCourses.length !== 0;
+
+    document.getElementById("resultsCount").textContent =
+        "عدد الدورات: " + filteredCourses.length;
+
+}
+
+
+/* =========================================
+   تفاصيل الدورة
+========================================= */
+
+function showCourseDetails(course) {
+
+    const modalBody = document.getElementById("modalBody");
+
+    modalBody.replaceChildren();
+
+    document.getElementById("modalTitle").textContent =
+        course.title;
+
+    // الصورة
+    const imageUrl = safeUrl(course.image);
+
+    if (imageUrl) {
+
+        const image = document.createElement("img");
+
+        image.src = imageUrl;
+
+        image.alt = course.title;
+
+        image.className = "modal-course-image mb-3";
+
+        modalBody.appendChild(image);
+
+    }
+
+    // الوصف
+    const description = createText(
+        "p",
+        "mb-4",
+        course.description || "لا يوجد وصف متاح."
+    );
+
+    modalBody.appendChild(description);
+
+    // المعلومات
+    const details = [
+
+        ["التخصص", course.category],
+
+        ["المستوى", course.level],
+
+        ["المدة", course.duration],
+
+        [
+            "نوع الدورة",
+            course.type === "paid" ? "مدفوعة" : "مجانية"
+        ]
+
+    ];
+
+    const list = document.createElement("div");
+
+    list.className = "row g-3 mb-3";
+
+    details.forEach(function(item) {
+
+        const col = document.createElement("div");
+
+        col.className = "col-md-6";
+
+        const box = document.createElement("div");
+
+        box.className = "p-3 rounded bg-light";
+
+        const strong = createText(
+            "strong",
+            "d-block",
+            item[0]
+        );
+
+        const span = createText(
+            "span",
+            "text-muted",
+            item[1]
+        );
+
+        box.append(strong, span);
+
+        col.appendChild(box);
+
+        list.appendChild(col);
+
+    });
+
+    modalBody.appendChild(list);
+
+    // محتوى الدورة
+    if (course.content) {
+
+        const heading = createText(
+            "h6",
+            "fw-bold mt-4",
+            "محتوى الدورة"
+        );
+
+        const content = createText(
+            "p",
+            "text-muted",
+            course.content
+        );
+
+        modalBody.append(heading, content);
+
+    }
+
+    // السعر إن وجد
+    if (course.price) {
+
+        const price = createText(
+            "p",
+            "fw-bold text-primary mt-3",
+            "السعر: " + course.price
+        );
+
+        modalBody.appendChild(price);
+
+    }
+
+    // رابط التسجيل أو الوصول
+    const url = safeUrl(course.url);
+
+    if (url) {
+
+        const link = createText(
+            "a",
+            "btn btn-main w-100 mt-3",
+            course.type === "paid" ? "التسجيل في الدورة" : "الالتحاق بالدورة"
+        );
+
+        link.href = url;
+
+        link.target = "_blank";
+
+        link.rel = "noopener noreferrer";
+
+        modalBody.appendChild(link);
+
+    }
+
+    courseModal.show();
+
+}
+
+
+/* =========================================
+   خيارات التصفية
+========================================= */
+
+function fillSelect(id, values) {
+
+    const select = document.getElementById(id);
+
+    const firstOption = select.options[0].cloneNode(true);
+
+    select.replaceChildren(firstOption);
+
+    values.forEach(function(value) {
+
+        const option = document.createElement("option");
+
+        option.value = value;
+
+        option.textContent = value;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+function renderFilters() {
+
+    const categories = [
+        ...new Set(
+            courses.map(course => course.category).filter(Boolean)
+        )
+    ];
+
+    const levels = [
+        ...new Set(
+            courses.map(course => course.level).filter(Boolean)
+        )
+    ];
+
+    fillSelect("categoryFilter", categories);
+
+    fillSelect("levelFilter", levels);
+
+}
+
+
+/* =========================================
+   الإحصائيات
+========================================= */
+
+function updateStats() {
+
+    document.getElementById("totalCourses").textContent =
+        courses.length;
+
+    document.getElementById("freeCourses").textContent =
+        courses.filter(course => course.type === "free").length;
+
+    document.getElementById("paidCourses").textContent =
+        courses.filter(course => course.type === "paid").length;
+
+}
+
+
+/* =========================================
+   البحث والتصفية
+========================================= */
+
+function applyFilters() {
+
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const category = document.getElementById("categoryFilter").value;
+
+    const level = document.getElementById("levelFilter").value;
+
+    const type = document.getElementById("typeFilter").value;
+
+    filteredCourses = courses.filter(function(course) {
+
+        const searchable = [
+
+            course.title,
+
+            course.description,
+
+            course.category,
+
+            course.level,
+
+            course.content
+
+        ].join(" ").toLowerCase();
+
+        const matchSearch = searchable.includes(search);
+
+        const matchCategory =
+            !category || course.category === category;
+
+        const matchLevel =
+            !level || course.level === level;
+
+        const matchType =
+            !type || course.type === type;
+
+        return (
+            matchSearch &&
+            matchCategory &&
+            matchLevel &&
+            matchType
+        );
+
+    });
+
+    renderCourses();
+
+}
+
+
+/* =========================================
+   إعادة ضبط البحث
+========================================= */
+
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("categoryFilter").value = "";
+
+    document.getElementById("levelFilter").value = "";
+
+    document.getElementById("typeFilter").value = "";
+
+    applyFilters();
+
+}
+
+
+/* =========================================
+   تشغيل الصفحة
+========================================= */
+
+async function initCoursesPage() {
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    try {
+
+        const data = await getCourses();
+
+        courses = data
+            .map(normalizeCourse)
+            .filter(Boolean)
+            .filter(course =>
+                course.status !== "draft" &&
+                course.status !== "scheduled" &&
+                course.status !== "unpublished"
+            );
+
+        filteredCourses = [...courses];
+
+        renderFilters();
+
+        updateStats();
+
+        renderCourses();
+
+    } catch(error) {
+
+        console.error("خطأ في تحميل الدورات:", error);
+
+        courses = [];
+
+        filteredCourses = [];
+
+        updateStats();
+
+        renderCourses();
+
+    }
+
+}
+
+
+/* =========================================
+   أحداث الصفحة
+========================================= */
+
+document.getElementById("searchInput")
+    .addEventListener("input", applyFilters);
+
+document.getElementById("categoryFilter")
+    .addEventListener("change", applyFilters);
+
+document.getElementById("levelFilter")
+    .addEventListener("change", applyFilters);
+
+document.getElementById("typeFilter")
+    .addEventListener("change", applyFilters);
+
+document.getElementById("resetButton")
+    .addEventListener("click", resetFilters);
+
+document.getElementById("emptyResetButton")
+    .addEventListener("click", resetFilters);
+
+
+// تشغيل الصفحة
+initCoursesPage();
+
+</script>
+<script src="public-content.js"></script>
+<div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="/admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>\n</body>
+</html>

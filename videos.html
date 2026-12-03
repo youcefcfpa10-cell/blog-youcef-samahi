@@ -1,0 +1,1126 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="شاهد الفيديوهات التعليمية والتطبيقية في مجال التكوين المهني مع سماحي يوسف." name="description"/>
+<meta content="سماحي يوسف" name="author"/>
+<title>الفيديوهات التعليمية | سماحي يوسف</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary: #0EA5E9;
+            --secondary: #10B981;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --text: #334155;
+            --muted: #64748B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.8;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: var(--dark);
+            padding: 13px 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-size: 21px;
+            font-weight: 800;
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .navbar .nav-link {
+            color: #CBD5E1 !important;
+            margin: 0 5px;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        /* HERO */
+
+        .hero {
+            background: linear-gradient(135deg, #0F172A, #164E63);
+            color: white;
+            padding: 75px 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(28px, 4vw, 42px);
+            font-weight: 800;
+            margin-bottom: 18px;
+        }
+
+        .hero p {
+            color: #CBD5E1;
+            max-width: 700px;
+            margin: auto;
+        }
+
+        .hero-icon {
+            font-size: 45px;
+            color: #38BDF8;
+            margin-bottom: 15px;
+        }
+
+        /* FEATURED VIDEO */
+
+        .featured-section {
+            margin-top: -35px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .featured-card {
+            background: white;
+            border-radius: 18px;
+            overflow: hidden;
+            box-shadow: 0 8px 30px rgba(15,23,42,.09);
+        }
+
+        .featured-image {
+            position: relative;
+            min-height: 300px;
+            height: 100%;
+            background: #0F172A;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+
+        .featured-image img {
+            width: 100%;
+            height: 100%;
+            min-height: 300px;
+            object-fit: cover;
+        }
+
+        .play-button {
+            position: absolute;
+            width: 75px;
+            height: 75px;
+            border: none;
+            border-radius: 50%;
+            background: rgba(14,165,233,.95);
+            color: white;
+            font-size: 26px;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .play-button:hover {
+            transform: scale(1.1);
+            background: #0284C7;
+        }
+
+        .featured-info {
+            padding: 35px;
+        }
+
+        .featured-info h2 {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--dark);
+            margin: 15px 0;
+        }
+
+        .featured-info p {
+            color: var(--muted);
+        }
+
+        .video-meta {
+            display: flex;
+            gap: 18px;
+            flex-wrap: wrap;
+            color: var(--muted);
+            font-size: 13px;
+        }
+
+        /* SEARCH */
+
+        .search-section {
+            padding: 55px 0 25px;
+        }
+
+        .search-box {
+            background: white;
+            border: 1px solid #E2E8F0;
+            border-radius: 12px;
+            padding: 5px 15px;
+            display: flex;
+            align-items: center;
+        }
+
+        .search-box input {
+            border: none;
+            outline: none;
+            width: 100%;
+            padding: 12px;
+            font-family: inherit;
+            background: transparent;
+        }
+
+        .search-box i {
+            color: var(--muted);
+        }
+
+        /* CATEGORIES */
+
+        .categories {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin-top: 20px;
+        }
+
+        .category-btn {
+            border: 1px solid #E2E8F0;
+            background: white;
+            color: var(--text);
+            padding: 8px 20px;
+            border-radius: 30px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .category-btn:hover,
+        .category-btn.active {
+            background: var(--primary);
+            color: white;
+            border-color: var(--primary);
+        }
+
+        /* VIDEO CARDS */
+
+        .videos-section {
+            padding: 25px 0 75px;
+        }
+
+        .section-title {
+            font-size: 25px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 25px;
+        }
+
+        .section-title span {
+            color: var(--primary);
+        }
+
+        .video-card {
+            background: white;
+            border-radius: 14px;
+            overflow: hidden;
+            height: 100%;
+            box-shadow: 0 4px 18px rgba(15,23,42,.05);
+            transition: .3s;
+            border: 1px solid #F1F5F9;
+        }
+
+        .video-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(15,23,42,.10);
+        }
+
+        .video-thumbnail {
+            position: relative;
+            height: 205px;
+            background: #E2E8F0;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .video-thumbnail img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: .4s;
+        }
+
+        .video-card:hover .video-thumbnail img {
+            transform: scale(1.05);
+        }
+
+        .thumbnail-play {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%,-50%);
+            width: 52px;
+            height: 52px;
+            border-radius: 50%;
+            display: grid;
+            place-items: center;
+            background: rgba(14,165,233,.95);
+            color: white;
+            font-size: 19px;
+        }
+
+        .duration {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            background: rgba(15,23,42,.85);
+            color: white;
+            padding: 3px 9px;
+            border-radius: 5px;
+            font-size: 12px;
+        }
+
+        .video-info {
+            padding: 20px;
+        }
+
+        .video-category {
+            display: inline-block;
+            color: #0284C7;
+            background: #E0F2FE;
+            padding: 3px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            margin-bottom: 10px;
+        }
+
+        .video-info h3 {
+            font-size: 17px;
+            font-weight: 800;
+            color: var(--dark);
+            margin-bottom: 10px;
+            line-height: 1.7;
+        }
+
+        .video-info p {
+            color: var(--muted);
+            font-size: 13px;
+            min-height: 48px;
+        }
+
+        .video-footer {
+            border-top: 1px solid #F1F5F9;
+            padding-top: 12px;
+            display: flex;
+            justify-content: space-between;
+            color: var(--muted);
+            font-size: 12px;
+        }
+
+        .watch-btn {
+            display: block;
+            width: 100%;
+            background: var(--primary);
+            color: white;
+            border: none;
+            border-radius: 8px;
+            padding: 9px;
+            margin-top: 15px;
+            font-family: inherit;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .watch-btn:hover {
+            background: #0284C7;
+        }
+
+        .empty-state {
+            background: white;
+            border-radius: 15px;
+            padding: 60px 20px;
+            text-align: center;
+            color: var(--muted);
+        }
+
+        .empty-state i {
+            font-size: 45px;
+            color: #CBD5E1;
+            margin-bottom: 15px;
+        }
+
+        /* VIDEO MODAL */
+
+        .modal-content {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        .modal-header {
+            background: var(--dark);
+            color: white;
+        }
+
+        .modal-header .btn-close {
+            filter: invert(1);
+        }
+
+        .video-player {
+            width: 100%;
+            aspect-ratio: 16 / 9;
+            background: black;
+            border: none;
+        }
+
+        .modal-body {
+            padding: 25px;
+        }
+
+        .resources-box {
+            background: #F8FAFC;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+
+        .resources-box a {
+            display: block;
+            padding: 7px 0;
+            color: #0284C7;
+        }
+
+        /* FOOTER */
+
+        footer {
+            background: var(--dark);
+            color: #CBD5E1;
+            padding: 40px 0 20px;
+        }
+
+        footer a {
+            color: #CBD5E1;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        @media(max-width:768px) {
+            .hero {
+                padding: 55px 15px;
+            }
+
+            .featured-info {
+                padding: 22px;
+            }
+
+            .featured-image {
+                min-height: 220px;
+            }
+
+            .video-thumbnail {
+                height: 190px;
+            }
+        }
+    </style>
+<meta content="#0f172a" name="theme-color"/><style>.site-logo{width:42px;height:42px;object-fit:contain;border-radius:9px;margin-inline-end:9px;vertical-align:middle;background:#fff;padding:2px}.navbar-brand{display:inline-flex;align-items:center;gap:4px}.site-logo[style*="display: none"]{display:none!important}@media print{nav,.navbar,.footer,.btn{display:none!important}body{background:#fff!important}}</style></head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="index.html"><img alt="شعار سماحي يوسف – مدونتي التعليمية" class="site-logo" onerror="this.style.display='none'" src="assets/images/logo3.jpg"/>
+            سماحي <span>يوسف</span>
+</a>
+<button class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav me-auto">
+<li class="nav-item">
+<a class="nav-link" href="index.html">الرئيسية</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="about.html">من أنا</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="articles.html">المقالات</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="lessons.html">الدروس</a>
+</li>
+<li class="nav-item">
+<a class="nav-link active" href="videos.html">الفيديوهات</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- HERO -->
+<header class="hero">
+<div class="container">
+<div class="hero-icon">
+<i class="fas fa-play-circle"></i>
+</div>
+<h1>الفيديوهات التعليمية</h1>
+<p>
+            مكتبة مرئية تضم شروحات ودروساً تطبيقية وموارد
+            تعليمية لدعم المتعلمين والمكونين في قطاع التكوين المهني.
+        </p>
+</div>
+</header>
+<!-- FEATURED VIDEO -->
+<section class="featured-section">
+<div class="container">
+<div class="featured-card">
+<div class="row g-0">
+<div class="col-lg-6">
+<div class="featured-image">
+<img alt="الفيديو التعليمي المميز" id="featuredImage" onerror="this.style.display='none'" src="assets/images/video-placeholder.svg"/>
+<button aria-label="تشغيل الفيديو المميز" class="play-button" onclick="playFeatured()">
+<i class="fas fa-play"></i>
+</button>
+</div>
+</div>
+<div class="col-lg-6">
+<div class="featured-info">
+<span class="video-category">
+                            فيديو مميز
+                        </span>
+<h2 id="featuredTitle">
+                            مرحباً بك في مكتبة الفيديوهات التعليمية
+                        </h2>
+<p id="featuredDescription">
+                            اكتشف مجموعة من الفيديوهات التعليمية
+                            والتطبيقية التي تساعدك على تطوير معارفك
+                            ومهاراتك المهنية.
+                        </p>
+<div class="video-meta">
+<span>
+<i class="fas fa-user"></i>
+                                سماحي يوسف
+                            </span>
+<span id="featuredDuration">
+<i class="fas fa-clock"></i>
+                                --
+                            </span>
+</div>
+<button class="btn btn-primary mt-4" onclick="playFeatured()">
+<i class="fas fa-play"></i>
+                            مشاهدة الفيديو
+
+                        </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- SEARCH -->
+<section class="search-section">
+<div class="container">
+<div class="search-box">
+<i class="fas fa-search"></i>
+<input aria-label="البحث عن فيديو" id="searchInput" placeholder="ابحث عن فيديو أو موضوع تعليمي..." type="search"/>
+</div>
+<div class="categories" id="categories">
+<button class="category-btn active" data-category="all">
+                جميع الفيديوهات
+            </button>
+<button class="category-btn" data-category="التكوين المهني">
+                التكوين المهني
+            </button>
+<button class="category-btn" data-category="البيداغوجيا">
+                البيداغوجيا
+            </button>
+<button class="category-btn" data-category="الإعلام الآلي">
+                الإعلام الآلي
+            </button>
+<button class="category-btn" data-category="شروحات تطبيقية">
+                شروحات تطبيقية
+            </button>
+</div>
+</div>
+</section>
+<!-- VIDEOS -->
+<section class="videos-section">
+<div class="container">
+<h2 class="section-title">
+            مكتبة <span>الفيديوهات</span>
+</h2>
+<div class="row g-4" id="videosContainer">
+</div>
+<div class="empty-state mt-4" id="emptyState" style="display:none">
+<i class="fas fa-video"></i>
+<h4>لا توجد فيديوهات مطابقة</h4>
+<p>جرّب البحث بكلمات أخرى أو اختر تصنيفاً مختلفاً.</p>
+</div>
+</div>
+</section>
+<!-- VIDEO MODAL -->
+<div aria-hidden="true" class="modal fade" id="videoModal" tabindex="-1">
+<div class="modal-dialog modal-xl modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="modalTitle">
+                    مشاهدة الفيديو
+                </h5>
+<button aria-label="إغلاق" class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body">
+<div id="playerContainer">
+</div>
+<p class="mt-3 text-muted" id="modalDescription"></p>
+<div class="resources-box" id="modalResources" style="display:none">
+<h6 class="fw-bold">
+<i class="fas fa-paperclip"></i>
+                        الموارد المرافقة
+                    </h6>
+<div id="resourcesList"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-md-6">
+<h4 class="text-white fw-bold">
+                    سماحي يوسف
+                </h4>
+<p>
+                    مدونة تعليمية متخصصة في مجال التكوين المهني
+                    وتبادل الخبرات والمعارف البيداغوجية.
+                </p>
+</div>
+<div class="col-md-3">
+<h5 class="text-white">روابط سريعة</h5>
+<ul class="list-unstyled">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="articles.html">المقالات</a></li>
+<li><a href="lessons.html">الدروس</a></li>
+<li><a href="videos.html">الفيديوهات</a></li>
+</ul>
+</div>
+<div class="col-md-3">
+<h5 class="text-white">التواصل</h5>
+<p>يسعدني التواصل وتبادل الخبرات التعليمية.</p>
+</div>
+</div>
+<hr class="border-secondary"/>
+<div class="text-center small">
+            جميع الحقوق محفوظة ©
+            <span id="year"></span>
+            سماحي يوسف
+        </div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+// ======================================
+// بيانات الفيديوهات
+// ======================================
+
+const demoVideos = [
+
+    {
+        id: "video-1",
+        title: "مقدمة في التكوين المهني",
+        description: "تعرف على مفهوم التكوين المهني وأهدافه وأهميته.",
+        category: "التكوين المهني",
+        duration: "12:30",
+        date: "2026-01-15",
+        image: "assets/images/video-placeholder.svg",
+        videoUrl: "",
+        featured: true,
+        resources: []
+    },
+
+    {
+        id: "video-2",
+        title: "مبادئ الهندسة البيداغوجية",
+        description: "شرح مبسط للمفاهيم الأساسية للهندسة البيداغوجية.",
+        category: "البيداغوجيا",
+        duration: "18:45",
+        date: "2026-01-10",
+        image: "assets/images/video-placeholder.svg",
+        videoUrl: "",
+        featured: false,
+        resources: []
+    },
+
+    {
+        id: "video-3",
+        title: "أساسيات الإعلام الآلي",
+        description: "مقدمة تعليمية في مفاهيم الإعلام الآلي.",
+        category: "الإعلام الآلي",
+        duration: "15:20",
+        date: "2026-01-05",
+        image: "assets/images/video-placeholder.svg",
+        videoUrl: "",
+        featured: false,
+        resources: []
+    }
+
+];
+
+
+// ======================================
+// تحميل البيانات
+// ======================================
+
+function getVideos() {
+
+    if (Array.isArray(window.SAMAHI_VIDEOS)) {
+        return window.SAMAHI_VIDEOS;
+    }
+
+    try {
+
+        const saved = JSON.parse(
+            localStorage.getItem("samahi_videos") || "null"
+        );
+
+        return Array.isArray(saved) ? saved : demoVideos;
+
+    } catch(error) {
+
+        return demoVideos;
+
+    }
+
+}
+
+
+let videos = getVideos();
+
+let activeCategory = "all";
+
+let featuredVideo = videos.find(video => video.featured)
+    || videos[0];
+
+
+// ======================================
+// التحقق من روابط الفيديو
+// ======================================
+
+function getYouTubeId(url) {
+
+    try {
+
+        const parsed = new URL(url);
+
+        if (
+            parsed.hostname === "youtu.be" ||
+            parsed.hostname.endsWith(".youtu.be")
+        ) {
+            return parsed.pathname.split("/").filter(Boolean)[0] || null;
+        }
+
+        if (
+            parsed.hostname === "youtube.com" ||
+            parsed.hostname.endsWith(".youtube.com")
+        ) {
+
+            if (parsed.pathname === "/watch") {
+                return parsed.searchParams.get("v");
+            }
+
+            const match = parsed.pathname.match(
+                /^\/(?:embed|shorts)\/([^/]+)/
+            );
+
+            return match ? match[1] : null;
+
+        }
+
+    } catch(error) {
+
+        return null;
+
+    }
+
+    return null;
+
+}
+
+
+function safeHttpUrl(value) {
+
+    try {
+
+        const url = new URL(value, window.location.href);
+
+        if (!["http:", "https:"].includes(url.protocol)) {
+            return null;
+        }
+
+        return url.href;
+
+    } catch(error) {
+
+        return null;
+
+    }
+
+}
+
+
+// ======================================
+// عرض الفيديو المميز
+// ======================================
+
+function renderFeatured() {
+
+    if (!featuredVideo) return;
+
+    document.getElementById("featuredTitle").textContent =
+        featuredVideo.title;
+
+    document.getElementById("featuredDescription").textContent =
+        featuredVideo.description || "";
+
+    document.getElementById("featuredDuration").textContent =
+        featuredVideo.duration || "--";
+
+    const image = safeHttpUrl(featuredVideo.image || "");
+
+    if (image) {
+        document.getElementById("featuredImage").src = image;
+    }
+
+}
+
+
+function playFeatured() {
+
+    if (featuredVideo) {
+        openVideo(featuredVideo.id);
+    }
+
+}
+
+
+// ======================================
+// عرض البطاقات
+// ======================================
+
+function renderVideos() {
+
+    const container =
+        document.getElementById("videosContainer");
+
+    container.replaceChildren();
+
+    const search =
+        document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const filtered = videos.filter(video => {
+
+        const matchesCategory =
+            activeCategory === "all" ||
+            video.category === activeCategory;
+
+        const matchesSearch =
+            `${video.title} ${video.description} ${video.category}`
+                .toLowerCase()
+                .includes(search);
+
+        return matchesCategory && matchesSearch;
+
+    });
+
+    document.getElementById("emptyState").style.display =
+        filtered.length ? "none" : "block";
+
+    filtered.forEach(video => {
+
+        const column = document.createElement("div");
+
+        column.className = "col-lg-4 col-md-6";
+
+        const card = document.createElement("div");
+
+        card.className = "video-card";
+
+        const thumbnail = document.createElement("div");
+
+        thumbnail.className = "video-thumbnail";
+
+        thumbnail.addEventListener("click", () => {
+            openVideo(video.id);
+        });
+
+        const image = document.createElement("img");
+
+        image.alt = video.title;
+        image.loading = "lazy";
+        image.src = safeHttpUrl(video.image || "") || "";
+
+        thumbnail.appendChild(image);
+
+        const play = document.createElement("div");
+
+        play.className = "thumbnail-play";
+
+        play.innerHTML = '<i class="fas fa-play"></i>';
+
+        thumbnail.appendChild(play);
+
+        const duration = document.createElement("span");
+
+        duration.className = "duration";
+        duration.textContent = video.duration || "--";
+
+        thumbnail.appendChild(duration);
+
+        const info = document.createElement("div");
+
+        info.className = "video-info";
+
+        const category = document.createElement("span");
+
+        category.className = "video-category";
+        category.textContent = video.category || "عام";
+
+        const title = document.createElement("h3");
+
+        title.textContent = video.title;
+
+        const description = document.createElement("p");
+
+        description.textContent = video.description || "";
+
+        const footer = document.createElement("div");
+
+        footer.className = "video-footer";
+
+        const date = document.createElement("span");
+
+        date.innerHTML = '<i class="far fa-calendar"></i> ';
+        date.appendChild(
+            document.createTextNode(video.date || "غير محدد")
+        );
+
+        const type = document.createElement("span");
+
+        type.textContent = "فيديو تعليمي";
+
+        footer.appendChild(date);
+        footer.appendChild(type);
+
+        const button = document.createElement("button");
+
+        button.className = "watch-btn";
+
+        button.innerHTML =
+            '<i class="fas fa-play"></i> مشاهدة الفيديو';
+
+        button.addEventListener("click", () => {
+            openVideo(video.id);
+        });
+
+        info.appendChild(category);
+        info.appendChild(title);
+        info.appendChild(description);
+        info.appendChild(footer);
+        info.appendChild(button);
+
+        card.appendChild(thumbnail);
+        card.appendChild(info);
+
+        column.appendChild(card);
+
+        container.appendChild(column);
+
+    });
+
+}
+
+
+// ======================================
+// تشغيل الفيديو
+// ======================================
+
+function openVideo(id) {
+
+    const video = videos.find(item => item.id === id);
+
+    if (!video) return;
+
+    document.getElementById("modalTitle").textContent =
+        video.title;
+
+    document.getElementById("modalDescription").textContent =
+        video.description || "";
+
+    const player =
+        document.getElementById("playerContainer");
+
+    player.replaceChildren();
+
+    const youtubeId = getYouTubeId(video.videoUrl || "");
+
+    const videoUrl = safeHttpUrl(video.videoUrl || "");
+
+    if (youtubeId) {
+
+        const iframe = document.createElement("iframe");
+
+        iframe.className = "video-player";
+
+        iframe.src =
+            "https://www.youtube-nocookie.com/embed/" +
+            encodeURIComponent(youtubeId);
+
+        iframe.title = video.title;
+        iframe.allow =
+            "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+
+        iframe.allowFullscreen = true;
+
+        iframe.referrerPolicy = "strict-origin-when-cross-origin";
+
+        player.appendChild(iframe);
+
+    } else if (videoUrl) {
+
+        const media = document.createElement("video");
+
+        media.className = "video-player";
+        media.controls = true;
+        media.preload = "metadata";
+        media.playsInline = true;
+
+        media.src = videoUrl;
+
+        player.appendChild(media);
+
+    } else {
+
+        const message = document.createElement("div");
+
+        message.className = "empty-state";
+
+        message.textContent =
+            "لم يتم إضافة رابط تشغيل لهذا الفيديو بعد.";
+
+        player.appendChild(message);
+
+    }
+
+    // الموارد المرافقة
+
+    const resourcesBox =
+        document.getElementById("modalResources");
+
+    const resourcesList =
+        document.getElementById("resourcesList");
+
+    resourcesList.replaceChildren();
+
+    const resources = Array.isArray(video.resources)
+        ? video.resources : [];
+
+    resourcesBox.style.display =
+        resources.length ? "block" : "none";
+
+    resources.forEach(resource => {
+
+        const url = safeHttpUrl(resource.url || "");
+
+        if (!url) return;
+
+        const link = document.createElement("a");
+
+        link.href = url;
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.textContent =
+            resource.name || "تحميل المورد";
+
+        resourcesList.appendChild(link);
+
+    });
+
+    bootstrap.Modal.getOrCreateInstance(
+        document.getElementById("videoModal")
+    ).show();
+
+}
+
+
+// ======================================
+// تنظيف المشغل عند إغلاق النافذة
+// ======================================
+
+document.getElementById("videoModal")
+    .addEventListener("hidden.bs.modal", function() {
+
+        document.getElementById("playerContainer")
+            .replaceChildren();
+
+    });
+
+
+// ======================================
+// البحث والتصفية
+// ======================================
+
+document.getElementById("searchInput")
+    .addEventListener("input", renderVideos);
+
+
+document.querySelectorAll(".category-btn")
+    .forEach(button => {
+
+        button.addEventListener("click", function() {
+
+            document.querySelectorAll(".category-btn")
+                .forEach(item => item.classList.remove("active"));
+
+            this.classList.add("active");
+
+            activeCategory = this.dataset.category;
+
+            renderVideos();
+
+        });
+
+    });
+
+
+// ======================================
+// تشغيل الصفحة
+// ======================================
+
+document.getElementById("year").textContent =
+    new Date().getFullYear();
+
+renderFeatured();
+
+renderVideos();
+
+</script>
+<script src="public-content.js"></script>
+<div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="/admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>\n</body>
+</html>

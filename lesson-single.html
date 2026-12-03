@@ -1,0 +1,1154 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="اقرأ الدروس التعليمية والموارد البيداغوجية في مدونة سماحي يوسف." name="description"/>
+<meta content="سماحي يوسف" name="author"/>
+<title>قراءة الدرس | سماحي يوسف</title>
+<!-- Bootstrap RTL -->
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet"/>
+<!-- Font Awesome -->
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<!-- Google Fonts -->
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+        :root {
+            --primary: #0EA5E9;
+            --secondary: #10B981;
+            --dark: #0F172A;
+            --light: #F8FAFC;
+            --gold: #D6A84F;
+            --text: #334155;
+            --muted: #64748B;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', sans-serif;
+            background: var(--light);
+            color: var(--text);
+            line-height: 1.9;
+        }
+
+        a {
+            text-decoration: none;
+        }
+
+        .navbar {
+            background: var(--dark);
+            padding: 13px 0;
+        }
+
+        .navbar-brand {
+            color: white !important;
+            font-weight: 800;
+            font-size: 21px;
+        }
+
+        .navbar-brand span {
+            color: var(--primary);
+        }
+
+        .navbar .nav-link {
+            color: #CBD5E1 !important;
+            margin: 0 5px;
+            transition: .3s;
+        }
+
+        .navbar .nav-link:hover,
+        .navbar .nav-link.active {
+            color: var(--primary) !important;
+        }
+
+        .page-hero {
+            background: linear-gradient(135deg, #0F172A, #164E63);
+            color: white;
+            padding: 65px 0 75px;
+        }
+
+        .breadcrumb a {
+            color: #7DD3FC;
+        }
+
+        .breadcrumb-item.active {
+            color: #CBD5E1;
+        }
+
+        .lesson-title {
+            font-size: clamp(25px, 4vw, 38px);
+            font-weight: 800;
+            line-height: 1.6;
+            margin: 20px 0;
+        }
+
+        .lesson-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            color: #CBD5E1;
+            font-size: 14px;
+        }
+
+        .lesson-meta i {
+            color: #38BDF8;
+            margin-left: 6px;
+        }
+
+        .category-badge {
+            display: inline-block;
+            background: rgba(14,165,233,.18);
+            color: #7DD3FC;
+            padding: 5px 16px;
+            border-radius: 30px;
+            font-size: 13px;
+        }
+
+        .main-content {
+            margin-top: -30px;
+            position: relative;
+            z-index: 2;
+            padding-bottom: 65px;
+        }
+
+        .lesson-card {
+            background: white;
+            border-radius: 16px;
+            padding: 30px;
+            box-shadow: 0 5px 25px rgba(15,23,42,.06);
+            margin-bottom: 25px;
+        }
+
+        .section-heading {
+            font-size: 21px;
+            font-weight: 800;
+            color: var(--dark);
+            border-right: 4px solid var(--primary);
+            padding-right: 14px;
+            margin-bottom: 22px;
+        }
+
+        .lesson-intro {
+            font-size: 16px;
+            color: var(--muted);
+        }
+
+        .objectives {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .objectives li {
+            padding: 10px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .objectives li:last-child {
+            border-bottom: none;
+        }
+
+        .objectives i {
+            color: var(--secondary);
+            margin-left: 10px;
+        }
+
+        .lesson-content {
+            font-size: 16px;
+            line-height: 2.1;
+            color: #334155;
+        }
+
+        .lesson-content h2 {
+            color: var(--dark);
+            font-size: 23px;
+            font-weight: 800;
+            margin: 35px 0 15px;
+        }
+
+        .lesson-content h3 {
+            color: #0369A1;
+            font-size: 19px;
+            font-weight: 700;
+            margin: 25px 0 12px;
+        }
+
+        .lesson-content img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 12px;
+            margin: 20px 0;
+        }
+
+        .lesson-content table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+
+        .lesson-content th,
+        .lesson-content td {
+            border: 1px solid #E2E8F0;
+            padding: 10px;
+        }
+
+        .lesson-content th {
+            background: #F1F5F9;
+        }
+
+        .lesson-content blockquote {
+            background: #F0F9FF;
+            border-right: 4px solid var(--primary);
+            padding: 18px;
+            border-radius: 8px;
+            margin: 20px 0;
+        }
+
+        .file-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px;
+            border: 1px solid #E2E8F0;
+            border-radius: 10px;
+            margin-bottom: 12px;
+            transition: .3s;
+        }
+
+        .file-item:hover {
+            border-color: var(--primary);
+            background: #F8FAFC;
+        }
+
+        .file-icon {
+            width: 45px;
+            height: 45px;
+            border-radius: 10px;
+            display: grid;
+            place-items: center;
+            background: #FEE2E2;
+            color: #DC2626;
+            font-size: 21px;
+        }
+
+        .file-info {
+            flex: 1;
+            min-width: 0;
+        }
+
+        .file-info strong {
+            display: block;
+            color: var(--dark);
+        }
+
+        .file-info small {
+            color: var(--muted);
+        }
+
+        .action-btn {
+            border-radius: 8px;
+            padding: 9px 17px;
+            font-size: 14px;
+        }
+
+        .sidebar-card {
+            background: white;
+            border-radius: 15px;
+            padding: 22px;
+            margin-bottom: 22px;
+            box-shadow: 0 5px 20px rgba(15,23,42,.05);
+        }
+
+        .sidebar-title {
+            font-weight: 800;
+            color: var(--dark);
+            font-size: 17px;
+            margin-bottom: 18px;
+        }
+
+        .sidebar-link {
+            display: block;
+            padding: 10px 0;
+            color: var(--text);
+            border-bottom: 1px solid #F1F5F9;
+            transition: .3s;
+        }
+
+        .sidebar-link:hover {
+            color: var(--primary);
+            padding-right: 7px;
+        }
+
+        .related-item {
+            display: block;
+            color: var(--text);
+            padding: 12px 0;
+            border-bottom: 1px solid #F1F5F9;
+        }
+
+        .related-item:last-child {
+            border: none;
+        }
+
+        .related-item:hover {
+            color: var(--primary);
+        }
+
+        .lesson-navigation {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .navigation-card {
+            flex: 1;
+            min-width: 180px;
+            background: white;
+            border: 1px solid #E2E8F0;
+            padding: 18px;
+            border-radius: 12px;
+            color: var(--dark);
+            transition: .3s;
+        }
+
+        .navigation-card:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .navigation-card small {
+            display: block;
+            color: var(--muted);
+        }
+
+        .share-buttons {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .share-buttons a,
+        .share-buttons button {
+            width: 40px;
+            height: 40px;
+            display: grid;
+            place-items: center;
+            border: none;
+            border-radius: 50%;
+            background: #F1F5F9;
+            color: var(--dark);
+            transition: .3s;
+        }
+
+        .share-buttons a:hover,
+        .share-buttons button:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        footer {
+            background: var(--dark);
+            color: #CBD5E1;
+            padding: 40px 0 20px;
+        }
+
+        footer a {
+            color: #CBD5E1;
+        }
+
+        footer a:hover {
+            color: var(--primary);
+        }
+
+        .back-top {
+            position: fixed;
+            bottom: 20px;
+            left: 20px;
+            width: 45px;
+            height: 45px;
+            border: none;
+            border-radius: 50%;
+            background: var(--primary);
+            color: white;
+            z-index: 100;
+            display: none;
+        }
+
+        @media(max-width: 768px) {
+            .page-hero {
+                padding: 45px 0 60px;
+            }
+
+            .lesson-card {
+                padding: 20px;
+            }
+
+            .lesson-navigation {
+                flex-direction: column;
+            }
+
+            .lesson-meta {
+                gap: 10px;
+            }
+        }
+
+        @media print {
+            body {
+                background: white;
+                color: black;
+            }
+
+            nav,
+            footer,
+            .sidebar,
+            .page-hero,
+            .lesson-navigation,
+            .share-buttons,
+            .action-buttons,
+            .back-top,
+            .no-print {
+                display: none !important;
+            }
+
+            .main-content {
+                margin: 0;
+                padding: 0;
+            }
+
+            .lesson-card {
+                box-shadow: none;
+                border: none;
+                padding: 10px 0;
+            }
+
+            .lesson-content {
+                color: black;
+            }
+
+            a {
+                color: black !important;
+            }
+        }
+    </style>
+<meta content="#0f172a" name="theme-color"/><style>.site-logo{width:42px;height:42px;object-fit:contain;border-radius:9px;margin-inline-end:9px;vertical-align:middle;background:#fff;padding:2px}.navbar-brand{display:inline-flex;align-items:center;gap:4px}.site-logo[style*="display: none"]{display:none!important}@media print{nav,.navbar,.footer,.btn{display:none!important}body{background:#fff!important}}</style></head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top no-print">
+<div class="container">
+<a class="navbar-brand" href="index.html"><img alt="شعار سماحي يوسف – مدونتي التعليمية" class="site-logo" onerror="this.style.display='none'" src="assets/images/logo3.jpg"/>
+            سماحي <span>يوسف</span>
+</a>
+<button class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav me-auto mb-2 mb-lg-0">
+<li class="nav-item">
+<a class="nav-link" href="index.html">الرئيسية</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="about.html">من أنا</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="cv.html">السيرة الذاتية</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="articles.html">المقالات</a>
+</li>
+<li class="nav-item">
+<a class="nav-link active" href="lessons.html">الدروس</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- HERO -->
+<header class="page-hero">
+<div class="container">
+<nav aria-label="breadcrumb">
+<ol class="breadcrumb">
+<li class="breadcrumb-item">
+<a href="index.html">الرئيسية</a>
+</li>
+<li class="breadcrumb-item">
+<a href="lessons.html">الدروس</a>
+</li>
+<li class="breadcrumb-item active">قراءة الدرس</li>
+</ol>
+</nav>
+<span class="category-badge" id="lessonCategory">
+            الدروس التعليمية
+        </span>
+<h1 class="lesson-title" id="lessonTitle">
+            عنوان الدرس
+        </h1>
+<div class="lesson-meta">
+<span>
+<i class="fas fa-user"></i>
+<span id="lessonAuthor">سماحي يوسف</span>
+</span>
+<span>
+<i class="fas fa-calendar"></i>
+<span id="lessonDate">--</span>
+</span>
+<span>
+<i class="fas fa-layer-group"></i>
+<span id="lessonLevel">--</span>
+</span>
+<span>
+<i class="fas fa-graduation-cap"></i>
+<span id="lessonSpecialty">--</span>
+</span>
+</div>
+</div>
+</header>
+<!-- MAIN CONTENT -->
+<main class="main-content">
+<div class="container">
+<div class="row g-4">
+<!-- ARTICLE CONTENT -->
+<div class="col-lg-8">
+<!-- INTRODUCTION -->
+<section class="lesson-card">
+<h2 class="section-heading">
+<i class="fas fa-book-open text-primary"></i>
+                        تقديم الدرس
+                    </h2>
+<p class="lesson-intro" id="lessonDescription">
+                        سيتم عرض مقدمة الدرس هنا.
+                    </p>
+<div class="action-buttons d-flex gap-2 flex-wrap mt-4 no-print">
+<button class="btn btn-primary action-btn" onclick="window.print()">
+<i class="fas fa-print"></i>
+                            طباعة الدرس
+                        </button>
+<button class="btn btn-outline-primary action-btn" onclick="shareLesson()">
+<i class="fas fa-share-alt"></i>
+                            مشاركة الدرس
+                        </button>
+</div>
+</section>
+<!-- OBJECTIVES -->
+<section class="lesson-card">
+<h2 class="section-heading">
+<i class="fas fa-bullseye text-success"></i>
+                        الأهداف التعليمية
+                    </h2>
+<ul class="objectives" id="lessonObjectives">
+<li>سيتم عرض أهداف التعلم هنا.</li>
+</ul>
+</section>
+<!-- LESSON PLAN -->
+<section class="lesson-card">
+<h2 class="section-heading">
+<i class="fas fa-list-ul text-primary"></i>
+                        محاور الدرس
+                    </h2>
+<div id="lessonOutline">
+<p>سيتم عرض محاور الدرس هنا.</p>
+</div>
+</section>
+<!-- FULL CONTENT -->
+<section class="lesson-card">
+<h2 class="section-heading">
+<i class="fas fa-file-alt text-primary"></i>
+                        محتوى الدرس
+                    </h2>
+<div class="lesson-content" id="lessonContent">
+<p>سيتم عرض محتوى الدرس هنا.</p>
+</div>
+</section>
+<!-- ATTACHMENTS -->
+<section class="lesson-card" id="attachmentsSection">
+<h2 class="section-heading">
+<i class="fas fa-paperclip text-danger"></i>
+                        الموارد والملفات المرفقة
+                    </h2>
+<div id="lessonAttachments">
+<p class="text-muted">
+                            لا توجد ملفات مرفقة بهذا الدرس حالياً.
+                        </p>
+</div>
+</section>
+<!-- LESSON NAVIGATION -->
+<section class="lesson-navigation no-print">
+<a class="navigation-card" href="lessons.html">
+<small>
+<i class="fas fa-arrow-right"></i>
+                            العودة إلى قائمة الدروس
+                        </small>
+<strong>جميع الدروس</strong>
+</a>
+<a class="navigation-card" href="#" id="nextLesson">
+<small>الدرس التالي</small>
+<strong>
+                            التالي
+                            <i class="fas fa-arrow-left"></i>
+</strong>
+</a>
+</section>
+</div>
+<!-- SIDEBAR -->
+<aside class="col-lg-4 sidebar">
+<!-- LESSON INFORMATION -->
+<div class="sidebar-card">
+<h3 class="sidebar-title">
+<i class="fas fa-info-circle text-primary"></i>
+                        معلومات الدرس
+                    </h3>
+<div class="mb-3">
+<small class="text-muted">التخصص</small>
+<div class="fw-bold" id="sideSpecialty">--</div>
+</div>
+<div class="mb-3">
+<small class="text-muted">المستوى</small>
+<div class="fw-bold" id="sideLevel">--</div>
+</div>
+<div class="mb-3">
+<small class="text-muted">تاريخ النشر</small>
+<div class="fw-bold" id="sideDate">--</div>
+</div>
+<div>
+<small class="text-muted">المؤلف</small>
+<div class="fw-bold">سماحي يوسف</div>
+</div>
+</div>
+<!-- QUICK LINKS -->
+<div class="sidebar-card no-print">
+<h3 class="sidebar-title">
+<i class="fas fa-compass text-primary"></i>
+                        التنقل داخل الدرس
+                    </h3>
+<a class="sidebar-link" href="#lessonObjectives">
+<i class="fas fa-bullseye"></i>
+                        الأهداف التعليمية
+                    </a>
+<a class="sidebar-link" href="#lessonOutline">
+<i class="fas fa-list"></i>
+                        محاور الدرس
+                    </a>
+<a class="sidebar-link" href="#lessonContent">
+<i class="fas fa-book"></i>
+                        محتوى الدرس
+                    </a>
+<a class="sidebar-link" href="#lessonAttachments">
+<i class="fas fa-paperclip"></i>
+                        الملفات المرفقة
+                    </a>
+</div>
+<!-- RELATED LESSONS -->
+<div class="sidebar-card no-print">
+<h3 class="sidebar-title">
+<i class="fas fa-graduation-cap text-primary"></i>
+                        دروس أخرى
+                    </h3>
+<div id="relatedLessons">
+<a class="related-item" href="lessons.html">
+                            تصفح جميع الدروس
+                        </a>
+</div>
+</div>
+<!-- SHARE -->
+<div class="sidebar-card no-print">
+<h3 class="sidebar-title">
+<i class="fas fa-share-alt text-primary"></i>
+                        مشاركة الدرس
+                    </h3>
+<div class="share-buttons">
+<a aria-label="مشاركة على فيسبوك" href="#" id="facebookShare">
+<i class="fab fa-facebook-f"></i>
+</a>
+<a aria-label="مشاركة عبر واتساب" href="#" id="whatsappShare">
+<i class="fab fa-whatsapp"></i>
+</a>
+<button aria-label="نسخ رابط الدرس" onclick="copyLessonLink()">
+<i class="fas fa-link"></i>
+</button>
+</div>
+</div>
+</aside>
+</div>
+</div>
+</main>
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-md-6">
+<h4 class="text-white fw-bold">سماحي يوسف</h4>
+<p>
+                    مدونة تعليمية تهدف إلى مشاركة الخبرات
+                    والموارد البيداغوجية في مجال التكوين المهني.
+                </p>
+</div>
+<div class="col-md-3">
+<h5 class="text-white">روابط سريعة</h5>
+<ul class="list-unstyled">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="about.html">من أنا</a></li>
+<li><a href="articles.html">المقالات</a></li>
+<li><a href="lessons.html">الدروس</a></li>
+</ul>
+</div>
+<div class="col-md-3">
+<h5 class="text-white">التواصل</h5>
+<p>يسعدني التواصل وتبادل الخبرات التعليمية.</p>
+</div>
+</div>
+<hr class="border-secondary"/>
+<div class="text-center small">
+            جميع الحقوق محفوظة ©
+            <span id="currentYear"></span>
+            سماحي يوسف
+        </div>
+</div>
+</footer>
+<button aria-label="العودة إلى الأعلى" class="back-top no-print" id="backTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">
+<i class="fas fa-arrow-up"></i>
+</button>
+<!-- JAVASCRIPT -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+    // ======================================
+    // مصدر بيانات الدروس
+    // ======================================
+
+    // يمكن توفير البيانات من ملف خارجي لاحقاً
+    // عبر window.LESSONS_DATA أو localStorage.
+
+    const demoLesson = {
+        id: "lesson-1",
+        title: "عنوان الدرس",
+        specialty: "التخصص المهني",
+        level: "المستوى التكويني",
+        date: "",
+        author: "سماحي يوسف",
+        description: "يتم هنا عرض تقديم الدرس وأهميته في المسار التكويني.",
+        objectives: [],
+        outline: [],
+        content: "",
+        attachments: [],
+        related: [],
+        previous: null,
+        next: "lesson-2"
+    };
+
+    function getLessons() {
+        if (Array.isArray(window.LESSONS_DATA)) {
+            return window.LESSONS_DATA;
+        }
+
+        try {
+            const stored = JSON.parse(
+                localStorage.getItem("samahi_lessons") || "[]"
+            );
+
+            return Array.isArray(stored) ? stored : [];
+        } catch (error) {
+            return [];
+        }
+    }
+
+
+    // ======================================
+    // عرض الدرس
+    // ======================================
+
+    function renderLesson() {
+
+        const params = new URLSearchParams(window.location.search);
+        const lessonId = params.get("id") || "lesson-1";
+
+        const lessons = getLessons();
+
+        const lesson = lessons.find(item => item.id === lessonId)
+            || (lessonId === demoLesson.id ? demoLesson : null);
+
+        if (!lesson) {
+            document.getElementById("lessonTitle").textContent =
+                "الدرس غير موجود";
+
+            document.getElementById("lessonDescription").textContent =
+                "عذراً، لم يتم العثور على هذا الدرس.";
+
+            document.getElementById("lessonContent").innerHTML = "";
+
+            document.getElementById("lessonObjectives").innerHTML = "";
+            document.getElementById("lessonOutline").innerHTML = "";
+            document.getElementById("lessonAttachments").innerHTML = "";
+
+            document.title = "الدرس غير موجود | سماحي يوسف";
+
+            return;
+        }
+
+        document.title = lesson.title + " | سماحي يوسف";
+
+        document.getElementById("lessonTitle").textContent =
+            lesson.title || "عنوان الدرس";
+
+        document.getElementById("lessonCategory").textContent =
+            lesson.category || "الدروس التعليمية";
+
+        document.getElementById("lessonAuthor").textContent =
+            lesson.author || "سماحي يوسف";
+
+        document.getElementById("lessonDate").textContent =
+            lesson.date || "غير محدد";
+
+        document.getElementById("lessonLevel").textContent =
+            lesson.level || "غير محدد";
+
+        document.getElementById("lessonSpecialty").textContent =
+            lesson.specialty || "غير محدد";
+
+        document.getElementById("lessonDescription").textContent =
+            lesson.description || "";
+
+        document.getElementById("sideSpecialty").textContent =
+            lesson.specialty || "غير محدد";
+
+        document.getElementById("sideLevel").textContent =
+            lesson.level || "غير محدد";
+
+        document.getElementById("sideDate").textContent =
+            lesson.date || "غير محدد";
+
+
+        // الأهداف التعليمية
+
+        const objectives = document.getElementById("lessonObjectives");
+
+        objectives.replaceChildren();
+
+        (lesson.objectives || []).forEach(objective => {
+
+            const li = document.createElement("li");
+            const icon = document.createElement("i");
+
+            icon.className = "fas fa-check-circle";
+
+            li.appendChild(icon);
+            li.appendChild(document.createTextNode(" " + objective));
+
+            objectives.appendChild(li);
+
+        });
+
+
+        // محاور الدرس
+
+        const outline = document.getElementById("lessonOutline");
+
+        outline.replaceChildren();
+
+        (lesson.outline || []).forEach((item, index) => {
+
+            const div = document.createElement("div");
+            const heading = document.createElement("h3");
+            const paragraph = document.createElement("p");
+
+            heading.textContent = `${index + 1}. ${item.title}`;
+
+            paragraph.textContent = item.description || "";
+
+            div.appendChild(heading);
+            div.appendChild(paragraph);
+
+            outline.appendChild(div);
+
+        });
+
+
+        // محتوى الدرس
+        // يجب أن يكون HTML محفوظاً من مصدر موثوق ومعالجاً
+        // لتجنب إدراج أكواد غير آمنة.
+
+        const content = document.getElementById("lessonContent");
+
+        if (lesson.contentHtml) {
+            content.innerHTML = lesson.contentHtml;
+        } else {
+            content.textContent = lesson.content || "";
+        }
+
+
+        // الملفات المرفقة
+
+        renderAttachments(lesson.attachments || []);
+
+
+        // الدروس ذات الصلة
+
+        renderRelatedLessons(lesson, lessons);
+
+
+        // التنقل بين الدروس
+
+        const next = document.getElementById("nextLesson");
+
+        if (lesson.next) {
+            next.href = "lesson-single.html?id=" +
+                encodeURIComponent(lesson.next);
+        } else {
+            next.style.display = "none";
+        }
+
+        if (lesson.previous) {
+
+            const previous = document.createElement("a");
+
+            previous.href = "lesson-single.html?id=" +
+                encodeURIComponent(lesson.previous);
+
+            previous.className = "navigation-card";
+
+            previous.innerHTML =
+                "<small>الدرس السابق</small><strong>السابق " +
+                '<i class="fas fa-arrow-right"></i></strong>';
+
+            document.querySelector(".lesson-navigation")
+                .prepend(previous);
+
+        }
+
+        updateShareLinks();
+
+    }
+
+
+    // ======================================
+    // الملفات المرفقة
+    // ======================================
+
+    function renderAttachments(files) {
+
+        const container =
+            document.getElementById("lessonAttachments");
+
+        container.replaceChildren();
+
+        if (!files.length) {
+
+            const message = document.createElement("p");
+
+            message.className = "text-muted";
+            message.textContent =
+                "لا توجد ملفات مرفقة بهذا الدرس حالياً.";
+
+            container.appendChild(message);
+
+            return;
+        }
+
+        files.forEach(file => {
+
+            const item = document.createElement("div");
+
+            item.className = "file-item";
+
+            const icon = document.createElement("div");
+
+            icon.className = "file-icon";
+
+            icon.innerHTML = '<i class="fas fa-file-pdf"></i>';
+
+            const info = document.createElement("div");
+
+            info.className = "file-info";
+
+            const name = document.createElement("strong");
+
+            name.textContent = file.name || "ملف مرفق";
+
+            const type = document.createElement("small");
+
+            type.textContent = file.type || "ملف تعليمي";
+
+            info.appendChild(name);
+            info.appendChild(type);
+
+            const link = document.createElement("a");
+
+            link.className = "btn btn-outline-primary action-btn";
+            link.href = file.url || "#";
+            link.textContent = "تحميل";
+            link.setAttribute("download", "");
+
+            if (!file.url || file.url === "#") {
+                link.removeAttribute("download");
+                link.setAttribute("aria-disabled", "true");
+                link.classList.add("disabled");
+            }
+
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            item.appendChild(icon);
+            item.appendChild(info);
+            item.appendChild(link);
+
+            container.appendChild(item);
+
+        });
+
+    }
+
+
+    // ======================================
+    // الدروس ذات الصلة
+    // ======================================
+
+    function renderRelatedLessons(current, lessons) {
+
+        const container =
+            document.getElementById("relatedLessons");
+
+        container.replaceChildren();
+
+        const related = lessons
+            .filter(item =>
+                item.id !== current.id &&
+                (
+                    item.specialty === current.specialty ||
+                    (current.related || []).includes(item.id)
+                )
+            )
+            .slice(0, 5);
+
+        if (!related.length) {
+
+            const link = document.createElement("a");
+
+            link.href = "lessons.html";
+            link.className = "related-item";
+            link.textContent = "تصفح جميع الدروس";
+
+            container.appendChild(link);
+
+            return;
+        }
+
+        related.forEach(item => {
+
+            const link = document.createElement("a");
+
+            link.href = "lesson-single.html?id=" +
+                encodeURIComponent(item.id);
+
+            link.className = "related-item";
+            link.textContent = item.title;
+
+            container.appendChild(link);
+
+        });
+
+    }
+
+
+    // ======================================
+    // مشاركة الدرس
+    // ======================================
+
+    function updateShareLinks() {
+
+        const url = encodeURIComponent(window.location.href);
+
+        const title = encodeURIComponent(
+            document.getElementById("lessonTitle").textContent
+        );
+
+        document.getElementById("facebookShare").href =
+            "https://www.facebook.com/sharer/sharer.php?u=" + url;
+
+        document.getElementById("whatsappShare").href =
+            "https://wa.me/?text=" + title + "%20" + url;
+
+        document.getElementById("facebookShare").target = "_blank";
+        document.getElementById("whatsappShare").target = "_blank";
+
+        document.getElementById("facebookShare")
+            .rel = "noopener noreferrer";
+
+        document.getElementById("whatsappShare")
+            .rel = "noopener noreferrer";
+
+    }
+
+
+    async function shareLesson() {
+
+        const data = {
+            title: document.title,
+            text: document.getElementById("lessonTitle").textContent,
+            url: window.location.href
+        };
+
+        if (navigator.share) {
+
+            try {
+                await navigator.share(data);
+            } catch (error) {
+                // قد يلغي المستخدم نافذة المشاركة.
+            }
+
+        } else {
+            copyLessonLink();
+        }
+
+    }
+
+
+    async function copyLessonLink() {
+
+        try {
+
+            await navigator.clipboard.writeText(
+                window.location.href
+            );
+
+            alert("تم نسخ رابط الدرس.");
+
+        } catch (error) {
+
+            alert("تعذر نسخ الرابط. يرجى نسخه من شريط العنوان.");
+
+        }
+
+    }
+
+
+    // ======================================
+    // العودة إلى الأعلى
+    // ======================================
+
+    window.addEventListener("scroll", function() {
+
+        const button = document.getElementById("backTop");
+
+        button.style.display =
+            window.scrollY > 400 ? "grid" : "none";
+
+    });
+
+
+    // ======================================
+    // تشغيل الصفحة
+    // ======================================
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+    renderLesson();
+
+</script>
+<div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="/admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>\n</body>
+</html>

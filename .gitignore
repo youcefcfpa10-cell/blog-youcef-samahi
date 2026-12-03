@@ -1,0 +1,34 @@
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+.neon
+
+# Local databases and secret keys
+instance/
+*.db
+*.sqlite
+*.sqlite3
+
+# Uploads and backups
+uploads/*
+!uploads/.gitkeep
+backups/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+.idea/
+
+# Operating system
+.DS_Store
+Thumbs.db

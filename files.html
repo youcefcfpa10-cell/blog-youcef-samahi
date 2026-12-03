@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+
+<!DOCTYPE html>
+
+<html dir="rtl" lang="ar">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<meta content="مكتبة الموارد والملفات التعليمية والبيداغوجية - سماحي يوسف" name="description"/>
+<meta content="سماحي يوسف" name="author"/>
+<title>مكتبة الملفات | سماحي يوسف</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet"/>
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+<style>
+:root {
+    --primary:#0EA5E9;
+    --secondary:#10B981;
+    --dark:#0F172A;
+    --light:#F8FAFC;
+    --text:#334155;
+    --muted:#64748B;
+}
+
+* {box-sizing:border-box;}
+
+body {
+    font-family:'Cairo',sans-serif;
+    background:var(--light);
+    color:var(--text);
+}
+
+a {text-decoration:none;}
+
+.navbar {
+    background:var(--dark);
+    padding:13px 0;
+}
+
+.navbar-brand {
+    color:white!important;
+    font-size:21px;
+    font-weight:800;
+}
+
+.navbar-brand span {color:var(--primary);}
+
+.navbar .nav-link {
+    color:#CBD5E1!important;
+    margin:0 5px;
+}
+
+.navbar .nav-link:hover,
+.navbar .nav-link.active {
+    color:var(--primary)!important;
+}
+
+.hero {
+    background:linear-gradient(135deg,#0F172A,#164E63);
+    color:white;
+    padding:70px 0;
+    text-align:center;
+}
+
+.hero-icon {
+    font-size:45px;
+    color:#38BDF8;
+    margin-bottom:18px;
+}
+
+.hero h1 {
+    font-size:clamp(27px,4vw,40px);
+    font-weight:800;
+}
+
+.hero p {
+    color:#CBD5E1;
+    max-width:650px;
+    margin:15px auto 0;
+}
+
+.stats {
+    margin-top:-30px;
+    position:relative;
+    z-index:2;
+}
+
+.stat-card {
+    background:white;
+    padding:20px;
+    border-radius:14px;
+    text-align:center;
+    box-shadow:0 5px 20px rgba(15,23,42,.06);
+}
+
+.stat-card i {
+    font-size:25px;
+    color:var(--primary);
+}
+
+.stat-card h3 {
+    font-size:25px;
+    font-weight:800;
+    color:var(--dark);
+    margin:8px 0 0;
+}
+
+.stat-card p {
+    color:var(--muted);
+    font-size:13px;
+    margin:0;
+}
+
+.section-title {
+    color:var(--dark);
+    font-weight:800;
+    font-size:25px;
+}
+
+.section-subtitle {
+    color:var(--muted);
+}
+
+.filter-box {
+    background:white;
+    padding:23px;
+    border-radius:14px;
+    box-shadow:0 5px 20px rgba(15,23,42,.04);
+}
+
+.form-control,.form-select {
+    padding:12px;
+    border:1px solid #E2E8F0;
+    border-radius:9px;
+    font-family:inherit;
+}
+
+.form-control:focus,.form-select:focus {
+    border-color:var(--primary);
+    box-shadow:0 0 0 3px rgba(14,165,233,.1);
+}
+
+.file-card {
+    background:white;
+    border-radius:14px;
+    padding:22px;
+    height:100%;
+    box-shadow:0 5px 20px rgba(15,23,42,.05);
+    transition:.3s;
+}
+
+.file-card:hover {
+    transform:translateY(-5px);
+    box-shadow:0 12px 25px rgba(15,23,42,.09);
+}
+
+.file-top {
+    display:flex;
+    align-items:center;
+    gap:15px;
+    margin-bottom:17px;
+}
+
+.file-icon {
+    width:58px;
+    height:58px;
+    flex-shrink:0;
+    display:grid;
+    place-items:center;
+    border-radius:12px;
+    font-size:27px;
+}
+
+.pdf {background:#FEE2E2;color:#DC2626;}
+.word {background:#DBEAFE;color:#2563EB;}
+.excel {background:#DCFCE7;color:#15803D;}
+.powerpoint {background:#FFEDD5;color:#EA580C;}
+.other {background:#F1F5F9;color:#64748B;}
+
+.file-name {
+    font-size:16px;
+    font-weight:800;
+    color:var(--dark);
+    line-height:1.6;
+}
+
+.file-description {
+    color:var(--muted);
+    font-size:13px;
+    line-height:1.8;
+    min-height:48px;
+}
+
+.file-category {
+    display:inline-block;
+    padding:4px 11px;
+    background:#E0F2FE;
+    color:#0369A1;
+    border-radius:20px;
+    font-size:11px;
+    margin-bottom:12px;
+}
+
+.file-meta {
+    display:flex;
+    flex-wrap:wrap;
+    gap:12px;
+    padding:13px 0;
+    border-top:1px solid #F1F5F9;
+    color:var(--muted);
+    font-size:11px;
+}
+
+.file-meta i {
+    color:var(--primary);
+    margin-left:4px;
+}
+
+.file-actions {
+    display:flex;
+    gap:8px;
+}
+
+.file-actions .btn {
+    flex:1;
+    font-size:13px;
+    border-radius:8px;
+    padding:9px 5px;
+}
+
+.empty-state {
+    background:white;
+    padding:55px 20px;
+    border-radius:15px;
+    text-align:center;
+}
+
+.empty-state i {
+    font-size:45px;
+    color:#CBD5E1;
+    margin-bottom:20px;
+}
+
+.empty-state h4 {
+    font-weight:800;
+    color:var(--dark);
+}
+
+.modal-content {
+    border:none;
+    border-radius:14px;
+    overflow:hidden;
+}
+
+.modal-header {
+    background:var(--dark);
+    color:white;
+}
+
+.modal-header .btn-close {
+    filter:invert(1);
+}
+
+.pdf-preview {
+    width:100%;
+    height:70vh;
+    border:0;
+}
+
+footer {
+    background:var(--dark);
+    color:#CBD5E1;
+    padding:40px 0 20px;
+    margin-top:70px;
+}
+
+footer a {color:#CBD5E1;}
+footer a:hover {color:var(--primary);}
+
+@media(max-width:768px) {
+    .hero {padding:50px 0;}
+    .file-card {padding:17px;}
+}
+</style>
+<meta content="#0f172a" name="theme-color"/><style>.site-logo{width:42px;height:42px;object-fit:contain;border-radius:9px;margin-inline-end:9px;vertical-align:middle;background:#fff;padding:2px}.navbar-brand{display:inline-flex;align-items:center;gap:4px}.site-logo[style*="display: none"]{display:none!important}@media print{nav,.navbar,.footer,.btn{display:none!important}body{background:#fff!important}}</style></head>
+<body>
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+<div class="container">
+<a class="navbar-brand" href="index.html"><img alt="شعار سماحي يوسف – مدونتي التعليمية" class="site-logo" onerror="this.style.display='none'" src="assets/images/logo3.jpg"/>
+سماحي <span>يوسف</span>
+</a>
+<button class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+<span class="navbar-toggler-icon"></span>
+</button>
+<div class="collapse navbar-collapse" id="mainNav">
+<ul class="navbar-nav me-auto">
+<li class="nav-item">
+<a class="nav-link" href="index.html">الرئيسية</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="about.html">من أنا</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="articles.html">المقالات</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="lessons.html">الدروس</a>
+</li>
+<li class="nav-item">
+<a class="nav-link" href="videos.html">الفيديوهات</a>
+</li>
+<li class="nav-item">
+<a class="nav-link active" href="files.html">المكتبة</a>
+</li>
+</ul>
+</div>
+</div>
+</nav>
+<!-- HERO -->
+<header class="hero">
+<div class="container">
+<div class="hero-icon">
+<i class="fas fa-folder-open"></i>
+</div>
+<h1>مكتبة الملفات والموارد التعليمية</h1>
+<p>
+فضاء لتحميل الوثائق والموارد البيداغوجية
+والبرامج والمناهج والملفات التقنية الخاصة بالتكوين المهني.
+</p>
+</div>
+</header>
+<!-- STATISTICS -->
+<section class="stats">
+<div class="container">
+<div class="row g-3">
+<div class="col-6 col-md-3">
+<div class="stat-card">
+<i class="fas fa-folder"></i>
+<h3 id="totalFiles">0</h3>
+<p>إجمالي الملفات</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="stat-card">
+<i class="fas fa-file-pdf"></i>
+<h3 id="pdfCount">0</h3>
+<p>ملفات PDF</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="stat-card">
+<i class="fas fa-file-word"></i>
+<h3 id="officeCount">0</h3>
+<p>ملفات Office</p>
+</div>
+</div>
+<div class="col-6 col-md-3">
+<div class="stat-card">
+<i class="fas fa-layer-group"></i>
+<h3 id="categoryCount">0</h3>
+<p>التصنيفات</p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FILE LIBRARY -->
+<main class="container py-5">
+<div class="text-center mb-4">
+<h2 class="section-title">استكشف المكتبة</h2>
+<p class="section-subtitle">
+ابحث عن الوثيقة أو المورد البيداغوجي الذي تحتاج إليه.
+</p>
+</div>
+<!-- FILTERS -->
+<div class="filter-box mb-4">
+<div class="row g-3">
+<div class="col-md-4">
+<label class="form-label fw-bold">البحث عن ملف</label>
+<input class="form-control" id="searchInput" placeholder="اسم الملف أو كلمة مفتاحية..." type="search"/>
+</div>
+<div class="col-md-3">
+<label class="form-label fw-bold">نوع الملف</label>
+<select class="form-select" id="typeFilter">
+<option value="">جميع الأنواع</option>
+<option value="pdf">PDF</option>
+<option value="doc">Word</option>
+<option value="xls">Excel</option>
+<option value="ppt">PowerPoint</option>
+<option value="other">أنواع أخرى</option>
+</select>
+</div>
+<div class="col-md-3">
+<label class="form-label fw-bold">التخصص</label>
+<select class="form-select" id="categoryFilter">
+<option value="">جميع التخصصات</option>
+</select>
+</div>
+<div class="col-md-2">
+<label class="form-label fw-bold">المستوى</label>
+<select class="form-select" id="levelFilter">
+<option value="">جميع المستويات</option>
+</select>
+</div>
+</div>
+</div>
+<!-- FILE GRID -->
+<div class="row g-4" id="filesGrid"></div>
+<!-- EMPTY STATE -->
+<div class="empty-state mt-4" hidden="" id="emptyState">
+<i class="fas fa-folder-open"></i>
+<h4>لا توجد ملفات مطابقة</h4>
+<p class="text-muted">
+لم يتم العثور على وثائق تطابق خيارات البحث.
+</p>
+<button class="btn btn-outline-primary" onclick="resetFilters()">
+إعادة ضبط البحث
+</button>
+</div>
+</main>
+<!-- PREVIEW MODAL -->
+<div class="modal fade" id="previewModal" tabindex="-1">
+<div class="modal-dialog modal-xl modal-dialog-centered">
+<div class="modal-content">
+<div class="modal-header">
+<h5 class="modal-title" id="previewTitle">
+معاينة الملف
+</h5>
+<button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+</div>
+<div class="modal-body p-0" id="previewBody">
+</div>
+</div>
+</div>
+</div>
+<!-- FOOTER -->
+<footer>
+<div class="container">
+<div class="row g-4">
+<div class="col-md-6">
+<h4 class="text-white fw-bold">سماحي يوسف</h4>
+<p>
+مدونة تعليمية تهدف إلى نشر المعرفة
+وتبادل الموارد والخبرات البيداغوجية.
+</p>
+</div>
+<div class="col-md-3">
+<h5 class="text-white">روابط سريعة</h5>
+<ul class="list-unstyled">
+<li><a href="index.html">الرئيسية</a></li>
+<li><a href="lessons.html">الدروس</a></li>
+<li><a href="videos.html">الفيديوهات</a></li>
+<li><a href="files.html">الملفات</a></li>
+</ul>
+</div>
+<div class="col-md-3">
+<h5 class="text-white">مكتبة الموارد</h5>
+<p>موارد تعليمية لخدمة التكوين المهني.</p>
+</div>
+</div>
+<hr class="border-secondary"/>
+<div class="text-center small">
+جميع الحقوق محفوظة ©
+<span id="currentYear"></span>
+سماحي يوسف
+</div>
+</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+
+// ====================================
+// بيانات الملفات
+// ====================================
+
+let files = [];
+let filteredFiles = [];
+
+const previewModal = new bootstrap.Modal(
+    document.getElementById("previewModal")
+);
+
+
+// ====================================
+// جلب البيانات
+// ====================================
+
+function getFiles() {
+
+    if (Array.isArray(window.FILES_DATA)) {
+        return window.FILES_DATA;
+    }
+
+    try {
+
+        const data = JSON.parse(
+            localStorage.getItem("samahi_files") || "[]"
+        );
+
+        return Array.isArray(data) ? data : [];
+
+    } catch(error) {
+        return [];
+    }
+}
+
+
+// ====================================
+// نوع الملف
+// ====================================
+
+function getFileType(file) {
+
+    const extension = (
+        file.extension ||
+        (file.name || "").split(".").pop()
+    ).toLowerCase();
+
+    if (["pdf"].includes(extension)) return "pdf";
+
+    if (["doc","docx"].includes(extension)) return "doc";
+
+    if (["xls","xlsx","csv"].includes(extension)) return "xls";
+
+    if (["ppt","pptx"].includes(extension)) return "ppt";
+
+    return "other";
+}
+
+
+function getFileIcon(type) {
+
+    const icons = {
+        pdf: "fa-file-pdf",
+        doc: "fa-file-word",
+        xls: "fa-file-excel",
+        ppt: "fa-file-powerpoint",
+        other: "fa-file-alt"
+    };
+
+    return icons[type] || icons.other;
+}
+
+
+function getFileClass(type) {
+    return {
+        pdf:"pdf",
+        doc:"word",
+        xls:"excel",
+        ppt:"powerpoint",
+        other:"other"
+    }[type] || "other";
+}
+
+
+// ====================================
+// التحقق من رابط الملف
+// ====================================
+
+function safeFileUrl(url) {
+
+    try {
+
+        const parsed = new URL(url, window.location.href);
+
+        if (
+            parsed.protocol !== "https:" &&
+            parsed.protocol !== "http:"
+        ) {
+            return null;
+        }
+
+        return parsed.href;
+
+    } catch(error) {
+        return null;
+    }
+
+}
+
+
+// ====================================
+// عرض الملفات
+// ====================================
+
+function renderFiles() {
+
+    const grid = document.getElementById("filesGrid");
+
+    grid.replaceChildren();
+
+    filteredFiles.forEach(file => {
+
+        const type = getFileType(file);
+
+        const column = document.createElement("div");
+
+        column.className = "col-md-6 col-lg-4";
+
+        const card = document.createElement("article");
+
+        card.className = "file-card";
+
+        const top = document.createElement("div");
+
+        top.className = "file-top";
+
+        const icon = document.createElement("div");
+
+        icon.className = "file-icon " + getFileClass(type);
+
+        const iconElement = document.createElement("i");
+
+        iconElement.className = "fas " + getFileIcon(type);
+
+        icon.appendChild(iconElement);
+
+        const title = document.createElement("h3");
+
+        title.className = "file-name";
+
+        title.textContent = file.name || "وثيقة تعليمية";
+
+        top.appendChild(icon);
+        top.appendChild(title);
+
+        const category = document.createElement("span");
+
+        category.className = "file-category";
+
+        category.textContent = file.category || "عام";
+
+        const description = document.createElement("p");
+
+        description.className = "file-description";
+
+        description.textContent =
+            file.description || "مورد تعليمي وبيداغوجي.";
+
+        const meta = document.createElement("div");
+
+        meta.className = "file-meta";
+
+        const size = document.createElement("span");
+
+        size.innerHTML = '<i class="fas fa-weight"></i> ';
+
+        size.appendChild(
+            document.createTextNode(file.size || "غير محدد")
+        );
+
+        const date = document.createElement("span");
+
+        date.innerHTML = '<i class="far fa-calendar"></i> ';
+
+        date.appendChild(
+            document.createTextNode(file.date || "غير محدد")
+        );
+
+        meta.appendChild(size);
+        meta.appendChild(date);
+
+        const actions = document.createElement("div");
+
+        actions.className = "file-actions";
+
+        const url = safeFileUrl(file.url || "");
+
+        if (type === "pdf" && url) {
+
+            const preview = document.createElement("button");
+
+            preview.className = "btn btn-outline-primary";
+
+            preview.innerHTML =
+                '<i class="fas fa-eye"></i> معاينة';
+
+            preview.addEventListener("click", () => {
+                previewFile(file, url);
+            });
+
+            actions.appendChild(preview);
+
+        }
+
+        const download = document.createElement("a");
+
+        download.className = "btn btn-primary";
+
+        download.innerHTML =
+            '<i class="fas fa-download"></i> تحميل';
+
+        if (url) {
+
+            download.href = url;
+
+            download.download = "";
+
+            download.target = "_blank";
+
+            download.rel = "noopener noreferrer";
+
+        } else {
+
+            download.href = "#";
+
+            download.classList.add("disabled");
+
+            download.setAttribute("aria-disabled", "true");
+
+        }
+
+        actions.appendChild(download);
+
+        card.appendChild(top);
+        card.appendChild(category);
+        card.appendChild(description);
+        card.appendChild(meta);
+        card.appendChild(actions);
+
+        column.appendChild(card);
+
+        grid.appendChild(column);
+
+    });
+
+    document.getElementById("emptyState").hidden =
+        filteredFiles.length !== 0;
+
+}
+
+
+// ====================================
+// معاينة PDF
+// ====================================
+
+function previewFile(file, url) {
+
+    document.getElementById("previewTitle").textContent =
+        file.name || "معاينة الملف";
+
+    const body = document.getElementById("previewBody");
+
+    body.replaceChildren();
+
+    const frame = document.createElement("iframe");
+
+    frame.className = "pdf-preview";
+
+    frame.src = url;
+
+    frame.title = file.name || "معاينة PDF";
+
+    body.appendChild(frame);
+
+    previewModal.show();
+
+}
+
+
+// إغلاق المعاينة
+
+document.getElementById("previewModal")
+.addEventListener("hidden.bs.modal", function() {
+
+    document.getElementById("previewBody").replaceChildren();
+
+});
+
+
+// ====================================
+// إنشاء التصنيفات
+// ====================================
+
+function renderFilters() {
+
+    const categories = [
+        ...new Set(files.map(f => f.category).filter(Boolean))
+    ];
+
+    const levels = [
+        ...new Set(files.map(f => f.level).filter(Boolean))
+    ];
+
+    fillSelect("categoryFilter", categories);
+
+    fillSelect("levelFilter", levels);
+
+    document.getElementById("categoryCount").textContent =
+        categories.length;
+
+}
+
+
+function fillSelect(id, values) {
+
+    const select = document.getElementById(id);
+
+    const first = select.options[0];
+
+    select.replaceChildren(first);
+
+    values.forEach(value => {
+
+        const option = document.createElement("option");
+
+        option.value = value;
+
+        option.textContent = value;
+
+        select.appendChild(option);
+
+    });
+
+}
+
+
+// ====================================
+// الإحصائيات
+// ====================================
+
+function updateStats() {
+
+    document.getElementById("totalFiles").textContent =
+        files.length;
+
+    document.getElementById("pdfCount").textContent =
+        files.filter(f => getFileType(f) === "pdf").length;
+
+    document.getElementById("officeCount").textContent =
+        files.filter(f =>
+            ["doc","xls","ppt"].includes(getFileType(f))
+        ).length;
+
+}
+
+
+// ====================================
+// البحث والتصفية
+// ====================================
+
+function applyFilters() {
+
+    const search = document.getElementById("searchInput")
+        .value.trim().toLowerCase();
+
+    const type = document.getElementById("typeFilter").value;
+
+    const category =
+        document.getElementById("categoryFilter").value;
+
+    const level =
+        document.getElementById("levelFilter").value;
+
+    filteredFiles = files.filter(file => {
+
+        const text = [
+            file.name,
+            file.description,
+            file.category,
+            file.level,
+            ...(Array.isArray(file.tags) ? file.tags : [])
+        ].join(" ").toLowerCase();
+
+        return (
+            text.includes(search) &&
+            (!type || getFileType(file) === type) &&
+            (!category || file.category === category) &&
+            (!level || file.level === level)
+        );
+
+    });
+
+    renderFiles();
+
+}
+
+
+// ====================================
+// إعادة ضبط البحث
+// ====================================
+
+function resetFilters() {
+
+    document.getElementById("searchInput").value = "";
+
+    document.getElementById("typeFilter").value = "";
+
+    document.getElementById("categoryFilter").value = "";
+
+    document.getElementById("levelFilter").value = "";
+
+    applyFilters();
+
+}
+
+
+// ====================================
+// تشغيل الصفحة
+// ====================================
+
+function initFiles() {
+
+    files = getFiles();
+
+    updateStats();
+
+    renderFilters();
+
+    ["searchInput","typeFilter","categoryFilter","levelFilter"]
+        .forEach(id => {
+
+            document.getElementById(id).addEventListener(
+                id === "searchInput" ? "input" : "change",
+                applyFilters
+            );
+
+        });
+
+    applyFilters();
+
+    document.getElementById("currentYear").textContent =
+        new Date().getFullYear();
+
+}
+
+initFiles();
+
+</script>
+<script src="public-content.js"></script>
+<div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="/admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>\n</body>
+</html>
