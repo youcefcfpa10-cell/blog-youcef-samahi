@@ -487,28 +487,107 @@ def register():
 @csrf_required
 def login():
     data = get_json()
-    identity = str(data.get("email") or data.get("username") or "").strip().casefold()
+
+    identity = str(
+        data.get("email") or data.get("username") or ""
+    ).strip().casefold()
+
     password = data.get("password") or ""
 
     if not identity or not isinstance(password, str) or not password:
-        return jsonify(error="أدخل البريد الإلكتروني وكلمة المرور."), 400
+        return jsonify(
+            error="أدخل البريد الإلكتروني وكلمة المرور."
+        ), 400
 
-    with db() as c:
-        admin = c.execute(
-            "SELECT * FROM admins WHERE lower(email) = lower(?) ORDER BY id LIMIT 1",
-            (identity,)
-        ).fetchone()
+    try:
+        # البحث عن حساب المدير
+        with db() as c:
+            admin = c.execute(
+                """
+                SELECT *
+                FROM admins
+                WHERE lower(email) = lower(?)
+                ORDER BY id
+                LIMIT 1
+                """,
+                (identity,)
+            ).fetchone()
 
-    if not admin or not check_password_hash(admin["password_hash"], password):
-        return jsonify(error="بيانات الدخول غير صحيحة."), 401
+        # التشخيص الأول: هل تم العثور على المدير؟
+        app.logger.info(
+            "ADMIN_LOGIN_DIAGNOSTIC: found=%s",
+            bool(admin)
+        )
 
-    session.clear()
-    session.permanent = True
-    session["admin_id"] = admin["id"]
-    session["admin_name"] = admin["name"]
-    session["csrf_token"] = secrets.token_urlsafe(32)
+        if not admin:
+            app.logger.warning(
+                "ADMIN_LOGIN_FAILED: account_not_found"
+            )
+            return jsonify(
+                error="بيانات الدخول غير صحيحة."
+            ), 401
 
-    return jsonify(ok=True, redirect="/admin-dashboard.html")
+        # التحقق من وجود كلمة المرور المشفرة
+        stored_hash = admin["password_hash"]
+
+        if not stored_hash:
+            app.logger.error(
+                "ADMIN_LOGIN_FAILED: password_hash_missing"
+            )
+            return jsonify(
+                error="تعذر التحقق من حساب المدير."
+            ), 500
+
+        # التشخيص الثاني: طريقة التشفير فقط، دون كشف قيمة التشفير
+        app.logger.info(
+            "ADMIN_LOGIN_HASH_METHOD: %s",
+            stored_hash.split("$", 1)[0]
+        )
+
+        # التحقق من كلمة المرور
+        password_valid = check_password_hash(
+            stored_hash,
+            password
+        )
+
+        app.logger.info(
+            "ADMIN_LOGIN_PASSWORD_CHECK: %s",
+            password_valid
+        )
+
+        if not password_valid:
+            app.logger.warning(
+                "ADMIN_LOGIN_FAILED: password_mismatch"
+            )
+            return jsonify(
+                error="بيانات الدخول غير صحيحة."
+            ), 401
+
+        # إنشاء جلسة المدير بعد نجاح التحقق
+        session.clear()
+        session.permanent = True
+        session["admin_id"] = admin["id"]
+        session["admin_name"] = admin["name"]
+        session["csrf_token"] = secrets.token_urlsafe(32)
+
+        app.logger.info(
+            "ADMIN_LOGIN_SUCCESS: admin_id=%s",
+            admin["id"]
+        )
+
+        return jsonify(
+            ok=True,
+            redirect="/admin-dashboard.html"
+        )
+
+    except Exception:
+        app.logger.exception(
+            "ADMIN_LOGIN_DATABASE_OR_SERVER_ERROR"
+        )
+
+        return jsonify(
+            error="حدث خطأ أثناء التحقق من بيانات الدخول. يرجى المحاولة لاحقاً."
+        ), 500
 
 
 @app.post("/api/auth/logout")
@@ -772,7 +851,6 @@ def delete_content(item_id):
         return jsonify(error="العنصر غير موجود."), 404
 
     return jsonify(ok=True)
-
 
 
 # =========================================================
