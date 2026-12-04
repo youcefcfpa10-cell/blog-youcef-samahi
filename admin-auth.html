@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="admin-auth.css?v=20261205-fix1">
+<link rel="stylesheet" href="admin-auth.css?v=20261204-fix2">
 
 </head>
 
@@ -26,57 +26,40 @@
     <div class="form-zone login-zone">
 
       <form class="auth-form" id="loginForm">
-
         <div class="brand">
-          <img
-            src="assets/images/logo3.jpg"
-            alt="شعار سماحي يوسف – مدونتي التعليمية"
-            onerror="this.style.display='none'"
-          >
+          <img src="assets/images/logo3.jpg" alt="شعار سماحي يوسف – مدونتي التعليمية" onerror="this.style.display='none'">
           <span>سماحي يوسف</span>
         </div>
-
-        <h1>تسجيل الدخول</h1>
-
-        <p class="subtext">
-          مرحباً بعودتك إلى لوحة إدارة المدونة
-        </p>
-
+        <h1 id="authTitle">تسجيل الدخول</h1>
+        <p class="subtext" id="authSubtitle">مرحباً بعودتك إلى لوحة إدارة المدونة</p>
+        <div id="registerFields" hidden>
+          <label for="adminName">اسم المدير</label>
+          <input id="adminName" name="name" type="text" autocomplete="name" minlength="2" maxlength="100" placeholder="الاسم الكامل">
+        </div>
         <label for="loginEmail">البريد الإلكتروني</label>
-
-        <input
-          id="loginEmail"
-          name="email"
-          type="email"
-          autocomplete="username"
-          required
-          placeholder="أدخل البريد الإلكتروني"
-        >
-
+        <input id="loginEmail" name="email" type="email" autocomplete="username" required placeholder="أدخل البريد الإلكتروني">
         <label for="loginPassword">كلمة المرور</label>
-
-        <input
-          id="loginPassword"
-          name="password"
-          type="password"
-          autocomplete="current-password"
-          required
-          placeholder="أدخل كلمة المرور"
-        >
-
-        <button class="primary-btn" type="submit">
-          دخول إلى لوحة التحكم
-        </button>
-
-        <p
-          class="notice"
-          id="loginNotice"
-          role="status"
-          aria-live="polite"
-        ></p>
-
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" minlength="10" required placeholder="أدخل كلمة المرور">
+        <button class="primary-btn" id="authSubmit" type="submit">دخول إلى لوحة التحكم</button>
+        <p class="notice" id="loginNotice" role="status" aria-live="polite"></p>
+        <button class="text-toggle" id="modeToggle" type="button" hidden>إنشاء حساب المدير الأول</button>
       </form>
 
+      <form class="auth-form" id="recoveryForm" hidden>
+        <h2>إعادة تهيئة حساب المدير</h2>
+        <p class="subtext">إذا تعذر الوصول إلى الحساب القديم، أدخل بيانات المدير الجديدة ورمز المالك السري الذي تضيفه إلى إعدادات الخادم. لا تؤثر العملية في المقالات أو الدروس أو الملفات.</p>
+        <label for="recoveryName">اسم المدير الجديد</label>
+        <input id="recoveryName" type="text" minlength="2" maxlength="100" required autocomplete="name">
+        <label for="recoveryEmail">البريد الإلكتروني الجديد</label>
+        <input id="recoveryEmail" type="email" required autocomplete="email">
+        <label for="recoveryToken">رمز إعادة التهيئة</label>
+        <input id="recoveryToken" type="password" required autocomplete="off">
+        <label for="newPassword">كلمة المرور الجديدة</label>
+        <input id="newPassword" type="password" minlength="10" maxlength="128" required autocomplete="new-password">
+        <button class="primary-btn" type="submit">حفظ بيانات المدير الجديدة</button>
+        <p class="notice" id="recoveryNotice" role="status" aria-live="polite"></p>
+      </form>
+      <button class="text-toggle" id="recoveryToggle" type="button">إعادة تهيئة بيانات المدير</button>
     </div>
 
     <div class="blue-panel">
@@ -99,13 +82,12 @@
   </section>
 
   <p class="security-note">
-    هذه الصفحة مخصصة لدخول مدير المدونة فقط.
-    التسجيل مغلق بعد إنشاء حساب المدير الأول.
+    التسجيل الأولي متاح عند عدم وجود مدير. ويمكن لمالك المشروع إعادة تهيئة بيانات المدير باستخدام رمز سري محفوظ في إعدادات الخادم.
   </p>
 
 </main>
 
-<script src="admin-auth.js?v=20261204-login"></script>
+<script src="admin-auth.js?v=20261204-fix2"></script>
 
 </body>
 </html>

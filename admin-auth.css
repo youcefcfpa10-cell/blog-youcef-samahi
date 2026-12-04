@@ -227,3 +227,8 @@ body {
         order: 2;
     }
 }
+
+[hidden] { display: none !important; }
+.text-toggle { display:block; margin:14px auto 0; border:0; background:transparent; color:#087f8c; font:inherit; font-weight:700; cursor:pointer; padding:8px; }
+.text-toggle:hover { text-decoration:underline; }
+.auth-form h2 { margin: 8px 0; }

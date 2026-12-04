@@ -12,7 +12,9 @@ except ImportError:
     raise SystemExit("ثبت المتطلبات أولاً: pip install -r requirements.txt")
 
 ROOT=Path(__file__).resolve().parent
-source=Path(os.environ.get('SQLITE_SOURCE', str(ROOT/'instance'/'blog.sqlite3'))).expanduser()
+legacy_candidates = (ROOT/'instance'/'blog.db', ROOT/'instance'/'blog.sqlite3')
+default_source = next((candidate for candidate in legacy_candidates if candidate.is_file()), legacy_candidates[0])
+source=Path(os.environ.get('SQLITE_SOURCE', str(default_source))).expanduser()
 url=os.environ.get('DATABASE_URL','').strip()
 if not url.startswith(('postgres://','postgresql://')):
     raise SystemExit('يجب ضبط DATABASE_URL باتصال PostgreSQL/Neon قبل الترحيل.')

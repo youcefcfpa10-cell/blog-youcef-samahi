@@ -9,9 +9,15 @@ import sqlite3
 import secrets
 import os
 import re
+from dotenv import load_dotenv
+
+# تحميل إعدادات البيئة المحلية من ملف .env بجانب app.py إن وجد.
+load_dotenv(Path(__file__).resolve().parent / ".env", override=False)
 
 DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
-USE_POSTGRES = DATABASE_URL.startswith(("postgres://", "postgresql://"))
+if DATABASE_URL.startswith("postgres://"):
+    DATABASE_URL = "postgresql://" + DATABASE_URL[len("postgres://"):]
+USE_POSTGRES = DATABASE_URL.startswith("postgresql://")
 
 # =========================================================
 # المسارات وقاعدة البيانات
@@ -588,6 +594,66 @@ def login():
         return jsonify(
             error="حدث خطأ أثناء التحقق من بيانات الدخول. يرجى المحاولة لاحقاً."
         ), 500
+
+
+@app.post("/api/auth/recover")
+@csrf_required
+def recover_admin_password():
+    """إعادة تهيئة بيانات المدير باستخدام رمز مالك المشروع فقط.
+
+    إذا كان جدول admins يحتوي على سجل، تُحدّث بيانات أقدم سجل مدير دون
+    المساس بالمحتوى أو الملفات. وإذا كان فارغاً، يُنشأ المدير الأول.
+    لا يُكشف هذا المسار إلا لمن يملك ADMIN_RECOVERY_TOKEN من إعدادات الخادم.
+    """
+    recovery_secret = os.environ.get("ADMIN_RECOVERY_TOKEN", "").strip()
+    if not recovery_secret:
+        return jsonify(error="ميزة إعادة تهيئة المدير غير مفعلة. أضف ADMIN_RECOVERY_TOKEN إلى إعدادات Render أو ملف .env المحلي."), 503
+
+    data = get_json()
+    name = str(data.get("name") or "").strip()
+    email = str(data.get("email") or "").strip().lower()
+    token = str(data.get("token") or "")
+    password = data.get("password") or ""
+
+    if not secrets.compare_digest(token, recovery_secret):
+        return jsonify(error="رمز إعادة التهيئة غير صحيح."), 403
+    if len(name) < 2 or len(name) > 100:
+        return jsonify(error="يرجى إدخال اسم صحيح يتراوح بين حرفين و100 حرف."), 400
+    if len(email) > 254 or not valid_email(email):
+        return jsonify(error="يرجى إدخال بريد إلكتروني صحيح."), 400
+    if not isinstance(password, str) or len(password) < 10 or len(password) > 128:
+        return jsonify(error="يجب أن تتكون كلمة المرور الجديدة من 10 إلى 128 حرفاً."), 400
+
+    try:
+        new_hash = generate_password_hash(password)
+        with db() as c:
+            # قفل متسق مع عملية التسجيل الأولى لمنع التحديثات المتزامنة.
+            c.execute("BEGIN IMMEDIATE")
+            existing = c.execute("SELECT id FROM admins ORDER BY id LIMIT 1").fetchone()
+            if existing:
+                admin_id = existing["id"]
+                # تحديث أقدم حساب مدير إلى بيانات المالك الجديدة دون حذف بقية البيانات.
+                c.execute(
+                    "UPDATE admins SET name = ?, email = ?, password_hash = ? WHERE id = ?",
+                    (name, email, new_hash, admin_id)
+                )
+                result_message = "تم تحديث بيانات حساب المدير بنجاح. يمكنك تسجيل الدخول بالبيانات الجديدة."
+            else:
+                cur = c.execute(
+                    "INSERT INTO admins (name, email, password_hash) VALUES (?, ?, ?)",
+                    (name, email, new_hash)
+                )
+                admin_id = cur.lastrowid
+                result_message = "تم إنشاء حساب المدير بنجاح. يمكنك تسجيل الدخول الآن."
+            c.commit()
+
+        session.clear()
+        return jsonify(ok=True, message=result_message, admin_id=admin_id)
+    except Exception as exc:
+        if "unique" in str(exc).lower() or "duplicate" in str(exc).lower():
+            return jsonify(error="هذا البريد الإلكتروني مستخدم في حساب مدير آخر. استخدم بريداً مختلفاً."), 409
+        app.logger.exception("ADMIN_ACCOUNT_REINITIALIZATION_FAILED")
+        return jsonify(error="تعذرت إعادة تهيئة حساب المدير بسبب خطأ في قاعدة البيانات."), 500
 
 
 @app.post("/api/auth/logout")
