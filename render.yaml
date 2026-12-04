@@ -1,4 +1,3 @@
-
 services:
   - type: web
     name: samahi-educational-blog
@@ -7,12 +6,25 @@ services:
     buildCommand: pip install -r requirements.txt
     startCommand: gunicorn app:app --workers 2 --threads 4 --timeout 120
     healthCheckPath: /health
+
     envVars:
       - key: PYTHON_VERSION
         value: 3.12.7
+
       - key: SECRET_KEY
         generateValue: true
+
+      - key: DATABASE_URL
+        sync: false
+
+      - key: CLOUDINARY_URL
+        sync: false
+
+      - key: CLOUDINARY_FOLDER
+        value: samahi-blog
+
       - key: COOKIE_SECURE
         value: "1"
+
       - key: HOST
         value: 0.0.0.0

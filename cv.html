@@ -583,10 +583,6 @@
 <i class="fas fa-print ms-2"></i>
           طباعة السيرة الذاتية
         </button>
-<a class="btn btn-outline-light" href="#" onclick="window.print(); return false;">
-<i class="fas fa-file-pdf ms-2"></i>
-          تحميل PDF الأصلي
-        </a>
 </div>
 </div>
 </header>
@@ -903,6 +899,21 @@
 <script>
     document.getElementById("currentYear").textContent =
       new Date().getFullYear();
+    // زر التنزيل يُضاف فقط بعد نجاح جلسة المدير الحالية. الصفحة نفسها تبقى HTML.
+    fetch("/api/admin/me", { credentials: "same-origin" })
+      .then(function (response) { return response.ok ? response.json() : null; })
+      .then(function (admin) {
+        if (!admin) return;
+        var actions = document.querySelector(".hero-actions");
+        if (!actions) return;
+        if (!admin.cv_download) return;
+        var link = document.createElement("a");
+        link.className = "btn btn-outline-light";
+        link.href = admin.cv_download;
+        link.innerHTML = '<i class="fas fa-file-pdf ms-2"></i> تحميل PDF الأصلي';
+        actions.appendChild(link);
+      })
+      .catch(function () {});
   </script>
 <div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="/admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>\n</body>
 </html>
