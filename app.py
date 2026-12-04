@@ -774,53 +774,17 @@ def delete_content(item_id):
     return jsonify(ok=True)
 
 
+
 # =========================================================
 # تشغيل التطبيق
 # =========================================================
 
 if __name__ == "__main__":
-    app.run(host=os.environ.get("HOST", "127.0.0.1"), port=int(os.environ.get("PORT", 5000)))_url", "cover", "attachment"
-    ]
-    values = [title]
-    values.extend(str(data.get(key) or "").strip() for key in keys)
-    values.append("published" if data.get("status") == "published" else "draft")
-    values.append(item_id)
-
-    with db() as c:
-        cur = c.execute("""
-            UPDATE content SET
-                title=?, category=?, summary=?, body=?, specialty=?, level=?,
-                duration=?, video_url=?, cover=?, attachment=?, status=?,
-                updated_at=CURRENT_TIMESTAMP
-            WHERE id=?
-        """, values)
-
-        if not cur.rowcount:
-            return jsonify(error="العنصر غير موجود."), 404
-
-        item = c.execute("SELECT * FROM content WHERE id=?", (item_id,)).fetchone()
-
-    return jsonify(item=row_dict(item))
-
-
-@app.delete("/api/admin/content/<int:item_id>")
-@admin_required
-@csrf_required
-def delete_content(item_id):
-    with db() as c:
-        cur = c.execute("DELETE FROM content WHERE id=?", (item_id,))
-        if not cur.rowcount:
-            return jsonify(error="العنصر غير موجود."), 404
-    return jsonify(ok=True)
-
-
-# =========================================================
-# تشغيل محلي
-# =========================================================
-
-if __name__ == "__main__":
     app.run(
-        host=os.environ.get("HOST", "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1"),
+        host=os.environ.get(
+            "HOST",
+            "0.0.0.0" if os.environ.get("RENDER") else "127.0.0.1"
+        ),
         port=int(os.environ.get("PORT", "5000")),
         debug=False
     )
