@@ -1,1 +1,208 @@
-(()=>{const map={article:{url:'/api/content?kind=article',grid:'articlesGrid',cls:'article-card',page:'articles.html'},lesson:{url:'/api/content?kind=lesson',grid:'lessonsGrid',cls:'lesson-card',page:'lessons.html'},course:{url:'/api/content?kind=course',grid:'coursesGrid',cls:'course-card',page:'courses.html'},file:{url:'/api/content?kind=file',grid:'filesGrid',cls:'file-card',page:'files.html'},video:{url:'/api/content?kind=video',grid:'videosContainer',cls:'video-card',page:'videos.html'}};const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));Object.entries(map).forEach(async([kind,cfg])=>{const grid=document.getElementById(cfg.grid);if(!grid)return;try{const d=await fetch(cfg.url).then(r=>r.json());d.items.forEach(x=>{const col=document.createElement('div');col.className=kind==='article'||kind==='lesson'?'': 'col-md-6 col-lg-4';let cover=x.cover?`<img src="${esc(x.cover)}" alt="" style="width:100%;height:170px;object-fit:cover;border-radius:12px">`:'';let link=`content.html?id=${x.id}`;col.innerHTML=kind==='article'?`<article class="article-card"><div class="article-cover">${cover||'✦'}</div><div class="article-body"><span class="article-category">${esc(x.category)}</span><h3>${esc(x.title)}</h3><p class="article-description">${esc(x.summary)}</p><a href="${link}">اقرأ المقال</a></div></article>`:kind==='lesson'?`<article class="lesson-card"><div class="lesson-cover">${cover||'📘'}</div><div class="lesson-body"><span class="lesson-category">${esc(x.specialty||x.category)}</span><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><a href="${link}">عرض الدرس</a></div></article>`:kind==='course'?`<div class="${cfg.cls} h-100"><div class="p-3">${cover}<h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p><p>${esc(x.specialty||x.category)} ${esc(x.level)} ${esc(x.duration)}</p><a href="${link}">تفاصيل الدورة</a></div></div>`:kind==='file'?`<div class="${cfg.cls} h-100 p-3"><h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>${x.attachment?`<a href="${esc(x.attachment)}" target="_blank" rel="noopener">تحميل الملف</a>`:`<a href="${link}">التفاصيل</a>`}</div>`:`<div class="${cfg.cls} h-100 p-3">${cover}<h3>${esc(x.title)}</h3><p>${esc(x.summary)}</p>${x.video_url?`<a href="${esc(x.video_url)}" target="_blank" rel="noopener">مشاهدة الفيديو</a>`:`<a href="${link}">التفاصيل</a>`}</div>`;grid.appendChild(col.firstElementChild||col);});}catch(e){console.warn('تعذر تحميل المحتوى المنشور',e)}})})();
+
+(() => {
+    const map = {
+        article: {
+            url: '/api/content?kind=article',
+            grid: 'articlesGrid',
+            cls: 'article-card'
+        },
+        lesson: {
+            url: '/api/content?kind=lesson',
+            grid: 'lessonsGrid',
+            cls: 'lesson-card'
+        },
+        course: {
+            url: '/api/content?kind=course',
+            grid: 'coursesGrid',
+            cls: 'course-card'
+        },
+        file: {
+            url: '/api/content?kind=file',
+            grid: 'filesGrid',
+            cls: 'file-card'
+        },
+        video: {
+            url: '/api/content?kind=video',
+            grid: 'videosContainer',
+            cls: 'video-card'
+        }
+    };
+
+    const esc = value =>
+        String(value || '').replace(/[&<>"']/g, c => ({
+            '&': '&amp;',
+            '<': '&lt;',
+            '>': '&gt;',
+            '"': '&quot;',
+            "'": '&#39;'
+        }[c]));
+
+    function getExtension(item) {
+        if (item.extension || item.file_extension) {
+            return String(
+                item.extension || item.file_extension
+            ).replace(/^\./, '').toLowerCase();
+        }
+
+        const filename =
+            item.original_filename ||
+            item.filename ||
+            item.title ||
+            '';
+
+        const match = String(filename).match(/\.([a-z0-9]+)$/i);
+
+        if (match) return match[1].toLowerCase();
+
+        const attachment = item.attachment || item.url || '';
+
+        try {
+            const pathname = new URL(
+                attachment,
+                window.location.origin
+            ).pathname;
+
+            const urlMatch = pathname.match(/\.([a-z0-9]+)$/i);
+
+            return urlMatch ? urlMatch[1].toLowerCase() : '';
+        } catch {
+            return '';
+        }
+    }
+
+    function normalizeFile(item) {
+        const attachment = item.attachment || item.url || '';
+
+        return {
+            ...item,
+            title: item.title || item.name || 'وثيقة تعليمية',
+            name: item.title || item.name || 'وثيقة تعليمية',
+            url: attachment,
+            attachment: attachment,
+            extension: getExtension(item),
+            description: item.summary || item.description || '',
+            category: item.category || 'عام',
+            level: item.level || '',
+            created_at: item.created_at || '',
+            date: item.created_at || item.date || '',
+            size: item.size || ''
+        };
+    }
+
+    async function loadContent(kind, cfg) {
+        const grid = document.getElementById(cfg.grid);
+
+        if (!grid) return;
+
+        try {
+            const response = await fetch(cfg.url);
+
+            if (!response.ok) {
+                throw new Error(`HTTP ${response.status}`);
+            }
+
+            const data = await response.json();
+
+            const items = Array.isArray(data.items)
+                ? data.items
+                : [];
+
+            // المكتبة: جلب البيانات فقط، دون إنشاء بطاقات هنا.
+            if (kind === 'file') {
+                window.FILES_DATA = items.map(normalizeFile);
+
+                document.dispatchEvent(
+                    new CustomEvent('files:data-loaded', {
+                        detail: window.FILES_DATA
+                    })
+                );
+
+                return;
+            }
+
+            // بقية أقسام المدونة تحتفظ بطريقة العرض الحالية.
+            items.forEach(x => {
+                const col = document.createElement('div');
+
+                col.className =
+                    kind === 'article' || kind === 'lesson'
+                        ? ''
+                        : 'col-md-6 col-lg-4';
+
+                const cover = x.cover
+                    ? `<img src="${esc(x.cover)}" alt=""
+                        style="width:100%;height:170px;object-fit:cover;border-radius:12px">`
+                    : '';
+
+                const link = `content.html?id=${encodeURIComponent(x.id)}`;
+
+                col.innerHTML =
+                    kind === 'article'
+                        ? `<article class="article-card">
+                            <div class="article-cover">${cover || '✦'}</div>
+                            <div class="article-body">
+                                <span class="article-category">${esc(x.category)}</span>
+                                <h3>${esc(x.title)}</h3>
+                                <p class="article-description">${esc(x.summary)}</p>
+                                <a href="${link}">اقرأ المقال</a>
+                            </div>
+                        </article>`
+
+                    : kind === 'lesson'
+                        ? `<article class="lesson-card">
+                            <div class="lesson-cover">${cover || '📘'}</div>
+                            <div class="lesson-body">
+                                <span class="lesson-category">${esc(x.specialty || x.category)}</span>
+                                <h3>${esc(x.title)}</h3>
+                                <p>${esc(x.summary)}</p>
+                                <a href="${link}">عرض الدرس</a>
+                            </div>
+                        </article>`
+
+                    : kind === 'course'
+                        ? `<div class="course-card h-100">
+                            <div class="p-3">
+                                ${cover}
+                                <h3>${esc(x.title)}</h3>
+                                <p>${esc(x.summary)}</p>
+                                <p>${esc(x.specialty || x.category)}
+                                ${esc(x.level)} ${esc(x.duration)}</p>
+                                <a href="${link}">تفاصيل الدورة</a>
+                            </div>
+                        </div>`
+
+                    : `<div class="video-card h-100 p-3">
+                        ${cover}
+                        <h3>${esc(x.title)}</h3>
+                        <p>${esc(x.summary)}</p>
+                        ${x.video_url
+                            ? `<a href="${esc(x.video_url)}" target="_blank" rel="noopener">مشاهدة الفيديو</a>`
+                            : `<a href="${link}">التفاصيل</a>`}
+                    </div>`;
+
+                grid.appendChild(col.firstElementChild || col);
+            });
+
+        } catch (error) {
+            console.warn(
+                `تعذر تحميل محتوى ${kind}:`,
+                error
+            );
+
+            if (kind === 'file') {
+                window.FILES_DATA = [];
+
+                document.dispatchEvent(
+                    new CustomEvent('files:data-loaded', {
+                        detail: []
+                    })
+                );
+            }
+        }
+    }
+
+    Object.entries(map).forEach(([kind, cfg]) => {
+        loadContent(kind, cfg);
+    });
+
+})();

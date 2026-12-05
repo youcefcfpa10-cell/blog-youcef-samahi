@@ -1,17 +1,19 @@
-<!DOCTYPE html>
 
 <!DOCTYPE html>
-
 <html dir="rtl" lang="ar">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
-<meta content="مكتبة الموارد والملفات التعليمية والبيداغوجية - سماحي يوسف" name="description"/>
-<meta content="سماحي يوسف" name="author"/>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="مكتبة الموارد والملفات التعليمية والبيداغوجية - سماحي يوسف">
+<meta name="author" content="سماحي يوسف">
+<meta name="theme-color" content="#0f172a">
+
 <title>مكتبة الملفات | سماحي يوسف</title>
-<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet"/>
-<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet"/>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
 <style>
 :root {
     --primary:#0EA5E9;
@@ -53,6 +55,23 @@ a {text-decoration:none;}
 .navbar .nav-link:hover,
 .navbar .nav-link.active {
     color:var(--primary)!important;
+}
+
+.site-logo {
+    width:42px;
+    height:42px;
+    object-fit:contain;
+    border-radius:9px;
+    margin-inline-end:9px;
+    vertical-align:middle;
+    background:#fff;
+    padding:2px;
+}
+
+.navbar-brand {
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
 }
 
 .hero {
@@ -182,6 +201,7 @@ a {text-decoration:none;}
     font-weight:800;
     color:var(--dark);
     line-height:1.6;
+    overflow-wrap:anywhere;
 }
 
 .file-description {
@@ -267,6 +287,12 @@ a {text-decoration:none;}
     border:0;
 }
 
+.loading-state {
+    text-align:center;
+    padding:35px 15px;
+    color:var(--muted);
+}
+
 footer {
     background:var(--dark);
     color:#CBD5E1;
@@ -281,59 +307,96 @@ footer a:hover {color:var(--primary);}
     .hero {padding:50px 0;}
     .file-card {padding:17px;}
 }
+
+@media print {
+    nav,.navbar,footer,.btn {display:none!important;}
+    body {background:#fff!important;}
+}
 </style>
-<meta content="#0f172a" name="theme-color"/><style>.site-logo{width:42px;height:42px;object-fit:contain;border-radius:9px;margin-inline-end:9px;vertical-align:middle;background:#fff;padding:2px}.navbar-brand{display:inline-flex;align-items:center;gap:4px}.site-logo[style*="display: none"]{display:none!important}@media print{nav,.navbar,.footer,.btn{display:none!important}body{background:#fff!important}}</style></head>
+</head>
+
 <body>
+
 <!-- NAVBAR -->
 <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
 <div class="container">
-<a class="navbar-brand" href="index.html"><img alt="شعار سماحي يوسف – مدونتي التعليمية" class="site-logo" onerror="this.style.display='none'" src="assets/images/logo3.jpg"/>
+
+<a class="navbar-brand" href="index.html">
+<img
+    alt="شعار سماحي يوسف – مدونتي التعليمية"
+    class="site-logo"
+    onerror="this.style.display='none'"
+    src="assets/images/logo3.jpg"
+>
 سماحي <span>يوسف</span>
 </a>
-<button class="navbar-toggler" data-bs-target="#mainNav" data-bs-toggle="collapse" type="button">
+
+<button
+    class="navbar-toggler"
+    data-bs-target="#mainNav"
+    data-bs-toggle="collapse"
+    type="button"
+>
 <span class="navbar-toggler-icon"></span>
 </button>
+
 <div class="collapse navbar-collapse" id="mainNav">
 <ul class="navbar-nav me-auto">
+
 <li class="nav-item">
 <a class="nav-link" href="index.html">الرئيسية</a>
 </li>
+
 <li class="nav-item">
 <a class="nav-link" href="about.html">من أنا</a>
 </li>
+
 <li class="nav-item">
 <a class="nav-link" href="articles.html">المقالات</a>
 </li>
+
 <li class="nav-item">
 <a class="nav-link" href="lessons.html">الدروس</a>
 </li>
+
 <li class="nav-item">
 <a class="nav-link" href="videos.html">الفيديوهات</a>
 </li>
+
 <li class="nav-item">
 <a class="nav-link active" href="files.html">المكتبة</a>
 </li>
+
 </ul>
 </div>
 </div>
 </nav>
+
+
 <!-- HERO -->
 <header class="hero">
 <div class="container">
+
 <div class="hero-icon">
 <i class="fas fa-folder-open"></i>
 </div>
+
 <h1>مكتبة الملفات والموارد التعليمية</h1>
+
 <p>
 فضاء لتحميل الوثائق والموارد البيداغوجية
 والبرامج والمناهج والملفات التقنية الخاصة بالتكوين المهني.
 </p>
+
 </div>
 </header>
+
+
 <!-- STATISTICS -->
 <section class="stats">
 <div class="container">
 <div class="row g-3">
+
 <div class="col-6 col-md-3">
 <div class="stat-card">
 <i class="fas fa-folder"></i>
@@ -341,6 +404,7 @@ footer a:hover {color:var(--primary);}
 <p>إجمالي الملفات</p>
 </div>
 </div>
+
 <div class="col-6 col-md-3">
 <div class="stat-card">
 <i class="fas fa-file-pdf"></i>
@@ -348,6 +412,7 @@ footer a:hover {color:var(--primary);}
 <p>ملفات PDF</p>
 </div>
 </div>
+
 <div class="col-6 col-md-3">
 <div class="stat-card">
 <i class="fas fa-file-word"></i>
@@ -355,6 +420,7 @@ footer a:hover {color:var(--primary);}
 <p>ملفات Office</p>
 </div>
 </div>
+
 <div class="col-6 col-md-3">
 <div class="stat-card">
 <i class="fas fa-layer-group"></i>
@@ -362,24 +428,37 @@ footer a:hover {color:var(--primary);}
 <p>التصنيفات</p>
 </div>
 </div>
+
 </div>
 </div>
 </section>
+
+
 <!-- FILE LIBRARY -->
 <main class="container py-5">
+
 <div class="text-center mb-4">
 <h2 class="section-title">استكشف المكتبة</h2>
 <p class="section-subtitle">
 ابحث عن الوثيقة أو المورد البيداغوجي الذي تحتاج إليه.
 </p>
 </div>
+
+
 <!-- FILTERS -->
 <div class="filter-box mb-4">
 <div class="row g-3">
+
 <div class="col-md-4">
 <label class="form-label fw-bold">البحث عن ملف</label>
-<input class="form-control" id="searchInput" placeholder="اسم الملف أو كلمة مفتاحية..." type="search"/>
+<input
+    class="form-control"
+    id="searchInput"
+    placeholder="اسم الملف أو كلمة مفتاحية..."
+    type="search"
+>
 </div>
+
 <div class="col-md-3">
 <label class="form-label fw-bold">نوع الملف</label>
 <select class="form-select" id="typeFilter">
@@ -391,53 +470,97 @@ footer a:hover {color:var(--primary);}
 <option value="other">أنواع أخرى</option>
 </select>
 </div>
+
 <div class="col-md-3">
 <label class="form-label fw-bold">التخصص</label>
 <select class="form-select" id="categoryFilter">
 <option value="">جميع التخصصات</option>
 </select>
 </div>
+
 <div class="col-md-2">
 <label class="form-label fw-bold">المستوى</label>
 <select class="form-select" id="levelFilter">
 <option value="">جميع المستويات</option>
 </select>
 </div>
+
 </div>
 </div>
+
+
 <!-- FILE GRID -->
 <div class="row g-4" id="filesGrid"></div>
+
+
+<!-- LOADING STATE -->
+<div class="loading-state" id="loadingState">
+<div class="spinner-border text-primary mb-3" role="status">
+<span class="visually-hidden">جاري التحميل...</span>
+</div>
+<p>جاري تحميل ملفات المكتبة...</p>
+</div>
+
+
 <!-- EMPTY STATE -->
-<div class="empty-state mt-4" hidden="" id="emptyState">
+<div class="empty-state mt-4" hidden id="emptyState">
+
 <i class="fas fa-folder-open"></i>
+
 <h4>لا توجد ملفات مطابقة</h4>
+
 <p class="text-muted">
 لم يتم العثور على وثائق تطابق خيارات البحث.
 </p>
-<button class="btn btn-outline-primary" onclick="resetFilters()">
+
+<button
+    class="btn btn-outline-primary"
+    onclick="resetFilters()"
+    type="button"
+>
 إعادة ضبط البحث
 </button>
+
 </div>
+
 </main>
+
+
 <!-- PREVIEW MODAL -->
 <div class="modal fade" id="previewModal" tabindex="-1">
+
 <div class="modal-dialog modal-xl modal-dialog-centered">
+
 <div class="modal-content">
+
 <div class="modal-header">
+
 <h5 class="modal-title" id="previewTitle">
 معاينة الملف
 </h5>
-<button class="btn-close" data-bs-dismiss="modal" type="button"></button>
+
+<button
+    class="btn-close"
+    data-bs-dismiss="modal"
+    type="button"
+></button>
+
 </div>
-<div class="modal-body p-0" id="previewBody">
+
+<div class="modal-body p-0" id="previewBody"></div>
+
 </div>
 </div>
 </div>
-</div>
+
+
 <!-- FOOTER -->
 <footer>
+
 <div class="container">
+
 <div class="row g-4">
+
 <div class="col-md-6">
 <h4 class="text-white fw-bold">سماحي يوسف</h4>
 <p>
@@ -445,6 +568,7 @@ footer a:hover {color:var(--primary);}
 وتبادل الموارد والخبرات البيداغوجية.
 </p>
 </div>
+
 <div class="col-md-3">
 <h5 class="text-white">روابط سريعة</h5>
 <ul class="list-unstyled">
@@ -454,28 +578,40 @@ footer a:hover {color:var(--primary);}
 <li><a href="files.html">الملفات</a></li>
 </ul>
 </div>
+
 <div class="col-md-3">
 <h5 class="text-white">مكتبة الموارد</h5>
 <p>موارد تعليمية لخدمة التكوين المهني.</p>
 </div>
+
 </div>
-<hr class="border-secondary"/>
+
+<hr class="border-secondary">
+
 <div class="text-center small">
 جميع الحقوق محفوظة ©
 <span id="currentYear"></span>
 سماحي يوسف
 </div>
+
 </div>
 </footer>
+
+
+<!-- BOOTSTRAP -->
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- FILE LIBRARY LOGIC -->
 <script>
 
 // ====================================
-// بيانات الملفات
+// بيانات المكتبة
 // ====================================
 
 let files = [];
 let filteredFiles = [];
+let filesInitialized = false;
 
 const previewModal = new bootstrap.Modal(
     document.getElementById("previewModal")
@@ -483,41 +619,61 @@ const previewModal = new bootstrap.Modal(
 
 
 // ====================================
-// جلب البيانات
-// ====================================
-
-function getFiles() {
-
-    if (Array.isArray(window.FILES_DATA)) {
-        return window.FILES_DATA;
-    }
-
-    try {
-
-        const data = JSON.parse(
-            localStorage.getItem("samahi_files") || "[]"
-        );
-
-        return Array.isArray(data) ? data : [];
-
-    } catch(error) {
-        return [];
-    }
-}
-
-
-// ====================================
-// نوع الملف
+// اكتشاف نوع الملف
 // ====================================
 
 function getFileType(file) {
 
-    const extension = (
+    let extension = String(
         file.extension ||
-        (file.name || "").split(".").pop()
-    ).toLowerCase();
+        file.file_extension ||
+        file.format ||
+        ""
+    ).toLowerCase().replace(/^\./, "");
 
-    if (["pdf"].includes(extension)) return "pdf";
+    if (!extension) {
+
+        const filename =
+            file.original_filename ||
+            file.filename ||
+            file.name ||
+            file.title ||
+            "";
+
+        const match = String(filename).match(/\.([a-z0-9]+)$/i);
+
+        if (match) {
+            extension = match[1].toLowerCase();
+        }
+    }
+
+    if (!extension) {
+
+        const url = file.url || file.attachment || "";
+
+        try {
+
+            const parsed = new URL(
+                url,
+                window.location.href
+            );
+
+            const match = parsed.pathname.match(/\.([a-z0-9]+)$/i);
+
+            if (match) {
+                extension = match[1].toLowerCase();
+            }
+
+            if (!extension) {
+                extension = (
+                    parsed.searchParams.get("format") || ""
+                ).toLowerCase();
+            }
+
+        } catch(error) {}
+    }
+
+    if (extension === "pdf") return "pdf";
 
     if (["doc","docx"].includes(extension)) return "doc";
 
@@ -528,6 +684,10 @@ function getFileType(file) {
     return "other";
 }
 
+
+// ====================================
+// أيقونات الملفات
+// ====================================
 
 function getFileIcon(type) {
 
@@ -544,12 +704,13 @@ function getFileIcon(type) {
 
 
 function getFileClass(type) {
+
     return {
-        pdf:"pdf",
-        doc:"word",
-        xls:"excel",
-        ppt:"powerpoint",
-        other:"other"
+        pdf: "pdf",
+        doc: "word",
+        xls: "excel",
+        ppt: "powerpoint",
+        other: "other"
     }[type] || "other";
 }
 
@@ -562,7 +723,12 @@ function safeFileUrl(url) {
 
     try {
 
-        const parsed = new URL(url, window.location.href);
+        if (!url) return null;
+
+        const parsed = new URL(
+            url,
+            window.location.href
+        );
 
         if (
             parsed.protocol !== "https:" &&
@@ -574,9 +740,10 @@ function safeFileUrl(url) {
         return parsed.href;
 
     } catch(error) {
-        return null;
-    }
 
+        return null;
+
+    }
 }
 
 
@@ -602,17 +769,20 @@ function renderFiles() {
 
         card.className = "file-card";
 
+        // رأس البطاقة
         const top = document.createElement("div");
 
         top.className = "file-top";
 
         const icon = document.createElement("div");
 
-        icon.className = "file-icon " + getFileClass(type);
+        icon.className =
+            "file-icon " + getFileClass(type);
 
         const iconElement = document.createElement("i");
 
-        iconElement.className = "fas " + getFileIcon(type);
+        iconElement.className =
+            "fas " + getFileIcon(type);
 
         icon.appendChild(iconElement);
 
@@ -620,24 +790,35 @@ function renderFiles() {
 
         title.className = "file-name";
 
-        title.textContent = file.name || "وثيقة تعليمية";
+        title.textContent =
+            file.name ||
+            file.title ||
+            "وثيقة تعليمية";
 
         top.appendChild(icon);
         top.appendChild(title);
 
+
+        // التصنيف
         const category = document.createElement("span");
 
         category.className = "file-category";
 
         category.textContent = file.category || "عام";
 
+
+        // الوصف
         const description = document.createElement("p");
 
         description.className = "file-description";
 
         description.textContent =
-            file.description || "مورد تعليمي وبيداغوجي.";
+            file.description ||
+            file.summary ||
+            "مورد تعليمي وبيداغوجي.";
 
+
+        // المعلومات الإضافية
         const meta = document.createElement("div");
 
         meta.className = "file-meta";
@@ -655,21 +836,35 @@ function renderFiles() {
         date.innerHTML = '<i class="far fa-calendar"></i> ';
 
         date.appendChild(
-            document.createTextNode(file.date || "غير محدد")
+            document.createTextNode(
+                file.created_at ||
+                file.date ||
+                "غير محدد"
+            )
         );
 
         meta.appendChild(size);
         meta.appendChild(date);
 
+
+        // أزرار الإجراءات
         const actions = document.createElement("div");
 
         actions.className = "file-actions";
 
-        const url = safeFileUrl(file.url || "");
+        const url = safeFileUrl(
+            file.url ||
+            file.attachment ||
+            ""
+        );
 
+
+        // معاينة PDF
         if (type === "pdf" && url) {
 
             const preview = document.createElement("button");
+
+            preview.type = "button";
 
             preview.className = "btn btn-outline-primary";
 
@@ -677,13 +872,17 @@ function renderFiles() {
                 '<i class="fas fa-eye"></i> معاينة';
 
             preview.addEventListener("click", () => {
+
                 previewFile(file, url);
+
             });
 
             actions.appendChild(preview);
 
         }
 
+
+        // التحميل
         const download = document.createElement("a");
 
         download.className = "btn btn-primary";
@@ -694,8 +893,6 @@ function renderFiles() {
         if (url) {
 
             download.href = url;
-
-            download.download = "";
 
             download.target = "_blank";
 
@@ -709,10 +906,14 @@ function renderFiles() {
 
             download.setAttribute("aria-disabled", "true");
 
+            download.title = "رابط الملف غير متوفر";
+
         }
 
         actions.appendChild(download);
 
+
+        // تركيب البطاقة
         card.appendChild(top);
         card.appendChild(category);
         card.appendChild(description);
@@ -724,6 +925,7 @@ function renderFiles() {
         grid.appendChild(column);
 
     });
+
 
     document.getElementById("emptyState").hidden =
         filteredFiles.length !== 0;
@@ -738,7 +940,9 @@ function renderFiles() {
 function previewFile(file, url) {
 
     document.getElementById("previewTitle").textContent =
-        file.name || "معاينة الملف";
+        file.name ||
+        file.title ||
+        "معاينة الملف";
 
     const body = document.getElementById("previewBody");
 
@@ -750,7 +954,12 @@ function previewFile(file, url) {
 
     frame.src = url;
 
-    frame.title = file.name || "معاينة PDF";
+    frame.title =
+        file.name ||
+        file.title ||
+        "معاينة PDF";
+
+    frame.setAttribute("loading", "lazy");
 
     body.appendChild(frame);
 
@@ -760,7 +969,6 @@ function previewFile(file, url) {
 
 
 // إغلاق المعاينة
-
 document.getElementById("previewModal")
 .addEventListener("hidden.bs.modal", function() {
 
@@ -776,11 +984,19 @@ document.getElementById("previewModal")
 function renderFilters() {
 
     const categories = [
-        ...new Set(files.map(f => f.category).filter(Boolean))
+        ...new Set(
+            files
+                .map(file => file.category)
+                .filter(Boolean)
+        )
     ];
 
     const levels = [
-        ...new Set(files.map(f => f.level).filter(Boolean))
+        ...new Set(
+            files
+                .map(file => file.level)
+                .filter(Boolean)
+        )
     ];
 
     fillSelect("categoryFilter", categories);
@@ -817,7 +1033,7 @@ function fillSelect(id, values) {
 
 
 // ====================================
-// الإحصائيات
+// تحديث الإحصائيات
 // ====================================
 
 function updateStats() {
@@ -826,11 +1042,15 @@ function updateStats() {
         files.length;
 
     document.getElementById("pdfCount").textContent =
-        files.filter(f => getFileType(f) === "pdf").length;
+        files.filter(file =>
+            getFileType(file) === "pdf"
+        ).length;
 
     document.getElementById("officeCount").textContent =
-        files.filter(f =>
-            ["doc","xls","ppt"].includes(getFileType(f))
+        files.filter(file =>
+            ["doc", "xls", "ppt"].includes(
+                getFileType(file)
+            )
         ).length;
 
 }
@@ -853,24 +1073,41 @@ function applyFilters() {
     const level =
         document.getElementById("levelFilter").value;
 
+
     filteredFiles = files.filter(file => {
 
         const text = [
+
             file.name,
+            file.title,
+            file.original_filename,
             file.description,
+            file.summary,
             file.category,
             file.level,
+
             ...(Array.isArray(file.tags) ? file.tags : [])
-        ].join(" ").toLowerCase();
+
+        ]
+        .filter(Boolean)
+        .join(" ")
+        .toLowerCase();
+
 
         return (
+
             text.includes(search) &&
+
             (!type || getFileType(file) === type) &&
+
             (!category || file.category === category) &&
+
             (!level || file.level === level)
+
         );
 
     });
+
 
     renderFiles();
 
@@ -897,37 +1134,102 @@ function resetFilters() {
 
 
 // ====================================
-// تشغيل الصفحة
+// تشغيل المكتبة بعد وصول البيانات
 // ====================================
 
-function initFiles() {
+function initFiles(data) {
 
-    files = getFiles();
+    if (filesInitialized) return;
+
+    filesInitialized = true;
+
+    files = Array.isArray(data) ? data : [];
+
+    filteredFiles = [];
+
+    document.getElementById("loadingState").hidden = true;
+
 
     updateStats();
 
     renderFilters();
 
-    ["searchInput","typeFilter","categoryFilter","levelFilter"]
+
+    // ربط أحداث البحث والفلاتر مرة واحدة
+    ["searchInput", "typeFilter", "categoryFilter", "levelFilter"]
         .forEach(id => {
 
-            document.getElementById(id).addEventListener(
+            const element = document.getElementById(id);
+
+            element.addEventListener(
+
                 id === "searchInput" ? "input" : "change",
+
                 applyFilters
+
             );
 
         });
 
+
     applyFilters();
+
 
     document.getElementById("currentYear").textContent =
         new Date().getFullYear();
 
+
+    console.log(
+        "تم تحميل المكتبة بنجاح. عدد الملفات:",
+        files.length
+    );
+
 }
 
-initFiles();
+
+// ====================================
+// استقبال بيانات public-content.js
+// ====================================
+
+document.addEventListener(
+    "files:data-loaded",
+    function(event) {
+
+        initFiles(event.detail);
+
+    }
+);
+
+
+// ====================================
+// استقبال البيانات إذا كانت قد وصلت
+// ====================================
+
+if (Array.isArray(window.FILES_DATA)) {
+
+    initFiles(window.FILES_DATA);
+
+}
 
 </script>
+
+
+<!-- جلب البيانات من Flask API -->
 <script src="public-content.js"></script>
-<div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>\n</body>
+
+
+<!-- رابط المدير -->
+<div
+    class="admin-entry-link"
+    style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"
+>
+<a
+    href="admin-auth.html"
+    style="color:#64748b;text-decoration:none"
+>
+دخول المدير
+</a>
+</div>
+
+</body>
 </html>
