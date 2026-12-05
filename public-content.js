@@ -95,6 +95,9 @@
         if (!grid) return;
 
         try {
+            // صفحة المقالات تعتمد حصراً على المقالات المنشورة في قاعدة البيانات.
+            if (kind === 'article') grid.replaceChildren();
+
             const response = await fetch(cfg.url);
 
             if (!response.ok) {
@@ -134,7 +137,7 @@
                         style="width:100%;height:170px;object-fit:cover;border-radius:12px">`
                     : '';
 
-                const link = `content.html?id=${encodeURIComponent(x.id)}`;
+                const link = kind === 'article' ? `article-single.html?id=${encodeURIComponent(x.id)}` : `content.html?id=${encodeURIComponent(x.id)}`;
 
                 col.innerHTML =
                     kind === 'article'
@@ -180,8 +183,22 @@
                             : `<a href="${link}">التفاصيل</a>`}
                     </div>`;
 
-                grid.appendChild(col.firstElementChild || col);
+                const card = col.firstElementChild || col;
+
+                if (kind === 'article') {
+                    const dateValue = x.created_at || x.updated_at || '';
+                    card.dataset.title = x.title || '';
+                    card.dataset.category = x.category || '';
+                    card.dataset.description = x.summary || '';
+                    card.dataset.date = dateValue ? String(dateValue).slice(0, 10) : '';
+                }
+
+                grid.appendChild(card);
             });
+
+            document.dispatchEvent(
+                new CustomEvent('public-content:loaded', { detail: kind })
+            );
 
         } catch (error) {
             console.warn(

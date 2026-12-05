@@ -881,12 +881,27 @@ def update_content(item_id):
         "duration", "video_url", "cover", "attachment"
     ]
 
-    values = [title]
-    values.extend(str(data.get(key) or "").strip() for key in keys)
-    values.append("published" if data.get("status") == "published" else "draft")
-    values.append(item_id)
-
     with db() as c:
+        # إذا لم يرسل نموذج التعديل غلافاً جديداً، احتفظ بالغلاف المحفوظ
+        # بدلاً من استبداله بنص فارغ وإجبار المدير على رفع الصورة مجدداً.
+        existing = c.execute(
+            "SELECT cover FROM content WHERE id=?",
+            (item_id,)
+        ).fetchone()
+
+        if not existing:
+            return jsonify(error="العنصر غير موجود."), 404
+
+        values = [title]
+        for key in keys:
+            value = data.get(key)
+            if key == "cover" and not str(value or "").strip():
+                value = existing["cover"] or ""
+            values.append(str(value or "").strip())
+
+        values.append("published" if data.get("status") == "published" else "draft")
+        values.append(item_id)
+
         cur = c.execute("""
             UPDATE content
             SET title=?, category=?, summary=?, body=?, specialty=?, level=?,

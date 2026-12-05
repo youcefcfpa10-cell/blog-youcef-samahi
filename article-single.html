@@ -748,87 +748,13 @@
 </footer>
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
 <script>
-    /*
-      بيانات العرض الحالية تجريبية.
-      عند إنشاء نظام إدارة المقالات سنستبدلها ببيانات قاعدة البيانات.
-    */
-
-    const articles = {
-      "article-1": {
-        title: "دور التكوين المهني في تطوير الكفاءات وتحسين قابلية التشغيل",
-        category: "التكوين المهني",
-        date: "20 نوفمبر 2026",
-        readingTime: "5 دقائق",
-        icon: "fa-graduation-cap",
-        color: "#0ea5e9",
-        tags: ["التكوين المهني", "الكفاءات", "التشغيل"],
-        description: "التكوين المهني الكفاءات التشغيل سوق العمل المهارات المهنية"
-      },
-
-      "article-2": {
-        title: "التعلم النشط وأثره في تحسين العملية التعليمية",
-        category: "البيداغوجيا",
-        date: "15 أكتوبر 2026",
-        readingTime: "6 دقائق",
-        icon: "fa-chalkboard-teacher",
-        color: "#10b981",
-        tags: ["التعلم النشط", "البيداغوجيا", "التعليم"],
-        description: "التعلم النشط المتعلم المدرس التعليم البيداغوجيا"
-      },
-
-      "article-3": {
-        title: "أهمية الإعلام الآلي في تسيير المؤسسات",
-        category: "الإعلام الآلي",
-        date: "10 سبتمبر 2026",
-        readingTime: "4 دقائق",
-        icon: "fa-computer",
-        color: "#334155",
-        tags: ["الإعلام الآلي", "المؤسسات", "الرقمنة"],
-        description: "الإعلام الآلي الرقمنة تسيير المؤسسات قواعد البيانات"
-      },
-
-      "article-4": {
-        title: "من الفكرة إلى التطبيق: كيف تتحول الاحتياجات إلى حلول رقمية",
-        category: "التطوير الرقمي",
-        date: "5 أغسطس 2026",
-        readingTime: "7 دقائق",
-        icon: "fa-code",
-        color: "#a855f7",
-        tags: ["التطوير الرقمي", "البرمجة", "التطبيقات"],
-        description: "البرمجة التطبيقات تطوير البرمجيات الحلول الرقمية"
-      },
-
-      "article-5": {
-        title: "التحول الرقمي وتحديات المستقبل",
-        category: "التكنولوجيا",
-        date: "12 يوليو 2026",
-        readingTime: "5 دقائق",
-        icon: "fa-microchip",
-        color: "#f97316",
-        tags: ["التحول الرقمي", "التكنولوجيا", "الابتكار"],
-        description: "التحول الرقمي التكنولوجيا الابتكار المؤسسات المستقبل"
-      },
-
-      "article-6": {
-        title: "المرافقة التقنية والبيداغوجية في التكوين المهني",
-        category: "التكوين المهني",
-        date: "1 يونيو 2026",
-        readingTime: "6 دقائق",
-        icon: "fa-users-gear",
-        color: "#ef4444",
-        tags: ["المرافقة", "التكوين المهني", "البيداغوجيا"],
-        description: "المرافقة التقنية البيداغوجية التكوين المهني المتابعة"
-      }
-    };
+    let article = null;
 
     const params = new URLSearchParams(window.location.search);
     const articleId = params.get("id");
 
-    const article = articles[articleId];
-
     const articleLayout = document.getElementById("articleLayout");
     const notFound = document.getElementById("notFound");
-
     const articleTitle = document.getElementById("articleTitle");
     const articleCategory = document.getElementById("articleCategory");
     const articleDate = document.getElementById("articleDate");
@@ -844,67 +770,77 @@
       document.title = "المقال غير موجود | سماحي يوسف";
     }
 
+    function formatArticleDate(value) {
+      if (!value) return "";
+      const date = new Date(value);
+      if (Number.isNaN(date.getTime())) return String(value);
+      return new Intl.DateTimeFormat("ar-DZ", {
+        year: "numeric", month: "long", day: "numeric"
+      }).format(date);
+    }
+
     function renderArticle(data) {
-      articleTitle.textContent = data.title;
-      articleCategory.textContent = data.category;
-      articleDate.textContent = data.date;
-      readingTime.textContent = data.readingTime;
+      article = data;
+      articleTitle.textContent = data.title || "";
+      articleCategory.textContent = data.category || "عام";
+      articleDate.textContent = formatArticleDate(data.created_at || data.updated_at);
+      const plainText = String(data.body || "").replace(/<[^>]*>/g, " ");
+      const wordCount = plainText.trim().split(/\s+/).filter(Boolean).length;
+      readingTime.textContent = Math.max(1, Math.ceil(wordCount / 200)) + " دقائق";
 
-      document.title = data.title + " | سماحي يوسف";
-
+      document.title = (data.title || "المقال") + " | سماحي يوسف";
+      const description = data.summary || plainText.slice(0, 160);
       document.querySelector('meta[name="description"]')
-        .setAttribute("content", data.description);
+        .setAttribute("content", description);
 
-      coverContainer.innerHTML = `
-        <div class="cover-placeholder"
-             style="background:linear-gradient(135deg, ${data.color}, #0f172a)">
-          <i class="fas ${data.icon}"></i>
-        </div>
-      `;
+      coverContainer.replaceChildren();
+      if (data.cover) {
+        const image = document.createElement("img");
+        image.src = data.cover;
+        image.alt = data.title || "صورة غلاف المقال";
+        image.loading = "eager";
+        image.style.cssText = "display:block;width:100%;max-height:420px;object-fit:cover;border-radius:16px";
+        coverContainer.appendChild(image);
+      } else {
+        const placeholder = document.createElement("div");
+        placeholder.className = "cover-placeholder";
+        placeholder.style.cssText = "background:linear-gradient(135deg,#0f172a,#334155)";
+        placeholder.innerHTML = '<i class="fas fa-newspaper"></i>';
+        coverContainer.appendChild(placeholder);
+      }
 
-      articleBody.innerHTML = `
-        <blockquote>
-          هذا موضع المحتوى الكامل للمقال.
-          يمكنك إضافة النص الأصلي هنا عند تجهيز المقال للنشر.
-        </blockquote>
-
-        <h2>مقدمة</h2>
-
-        <p>
-          لم تتم إضافة النص الكامل لهذا المقال بعد.
-          هذه الصفحة مهيأة لاستقبال محتواك الفعلي، بما في ذلك
-          العناوين الفرعية والفقرات والقوائم والصور والجداول.
-        </p>
-
-        <h2>المحاور الأساسية</h2>
-
-        <p>
-          يمكنك تنظيم المقال إلى محاور واضحة، بحيث يتناول كل محور
-          فكرة محددة، مع تقديم الشرح والأمثلة والمراجع عند الحاجة.
-        </p>
-
-        <h2>خاتمة</h2>
-
-        <p>
-          أضف هنا خلاصة المقال وأهم النتائج أو التوصيات
-          التي تريد مشاركتها مع القراء.
-        </p>
-
-        <p class="text-muted small">
-          تنبيه: النص الظاهر حالياً نص توضيحي مؤقت وليس مقالاً منشوراً.
-        </p>
-      `;
-
-      articleTags.innerHTML =
-        "<strong>الكلمات المفتاحية:</strong>" +
-        data.tags.map(tag => `<span>${tag}</span>`).join("");
+      // body هو المحتوى الذي أدخله المدير وحفظه في قاعدة البيانات.
+      articleBody.innerHTML = data.body || '<p>لم تتم إضافة محتوى لهذا المقال بعد.</p>';
+      articleTags.innerHTML = "";
     }
 
-    if (article) {
-      renderArticle(article);
-    } else {
-      showNotFound();
+    async function loadArticle() {
+      if (!articleId || !/^\d+$/.test(articleId)) {
+        showNotFound();
+        return;
+      }
+
+      try {
+        const response = await fetch(`/api/content/item/${encodeURIComponent(articleId)}`, {
+          cache: "no-store"
+        });
+        if (!response.ok) {
+          showNotFound();
+          return;
+        }
+        const result = await response.json();
+        if (!result.item || result.item.kind !== "article") {
+          showNotFound();
+          return;
+        }
+        renderArticle(result.item);
+      } catch (error) {
+        console.error("تعذر تحميل المقال:", error);
+        showNotFound();
+      }
     }
+
+    loadArticle();
 
     // تغيير حجم خط المقال
     let fontSize = 1.05;
