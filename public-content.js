@@ -96,7 +96,7 @@
 
         try {
             // صفحة المقالات تعتمد حصراً على المقالات المنشورة في قاعدة البيانات.
-            if (kind === 'article') grid.replaceChildren();
+            if (kind === 'article' || kind === 'lesson') grid.replaceChildren();
 
             const response = await fetch(cfg.url);
 
@@ -157,8 +157,12 @@
                             <div class="lesson-body">
                                 <span class="lesson-category">${esc(x.specialty || x.category)}</span>
                                 <h3>${esc(x.title)}</h3>
-                                <p>${esc(x.summary)}</p>
-                                <a href="${link}">عرض الدرس</a>
+                                <p class="lesson-description">${esc(x.summary)}</p>
+                                <div class="lesson-details">
+                                  <span class="detail-item">${esc(x.level || '')}</span>
+                                  <span class="detail-item">${esc(x.duration || '')}</span>
+                                </div>
+                                <a class="lesson-link" href="${link}">عرض الدرس</a>
                             </div>
                         </article>`
 
@@ -189,6 +193,15 @@
                     const dateValue = x.created_at || x.updated_at || '';
                     card.dataset.title = x.title || '';
                     card.dataset.category = x.category || '';
+                    card.dataset.description = x.summary || '';
+                    card.dataset.date = dateValue ? String(dateValue).slice(0, 10) : '';
+                }
+
+                if (kind === 'lesson') {
+                    const dateValue = x.created_at || x.updated_at || '';
+                    card.dataset.title = x.title || '';
+                    card.dataset.specialty = x.specialty || x.category || '';
+                    card.dataset.level = x.level || '';
                     card.dataset.description = x.summary || '';
                     card.dataset.date = dateValue ? String(dateValue).slice(0, 10) : '';
                 }

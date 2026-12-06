@@ -498,7 +498,7 @@ footer strong {
     footer,
     .no-print,
     .admin-entry-link {
-        display:none!important;
+        display:block !important;
     }
 
     .hero {
@@ -1117,7 +1117,7 @@ src="assets/images/illustration-placeholder.svg">
 
 <!-- رابط دخول المدير -->
 <div class="admin-entry-link no-print"
-style="display:none;text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px">
+style="display:block;text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px">
 
 <a href="admin-auth.html"
 style="color:#64748b;text-decoration:none">
@@ -1126,6 +1126,26 @@ style="color:#64748b;text-decoration:none">
 
 </div>
 
-<script>(function(){document.querySelectorAll('.admin-entry-link').forEach(function(el){el.style.display='none';});fetch('/api/admin/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(){document.querySelectorAll('.admin-entry-link').forEach(function(el){el.style.display='block';});}).catch(function(){});})();</script>
+<script>
+(function () {
+  document.querySelectorAll('.admin-entry-link').forEach(function (el) {
+    el.style.display = 'block';
+    var link = el.querySelector('a');
+    if (!link) return;
+    link.href = 'admin-auth.html';
+    link.textContent = 'دخول المدير';
+    fetch('/api/admin/me', { credentials: 'same-origin', cache: 'no-store' })
+      .then(function (response) {
+        if (!response.ok) throw new Error('not-admin');
+        return response.json();
+      })
+      .then(function () {
+        link.href = 'admin-dashboard.html';
+        link.textContent = 'لوحة التحكم';
+      })
+      .catch(function () {});
+  });
+})();
+</script>
 </body>
 </html>
