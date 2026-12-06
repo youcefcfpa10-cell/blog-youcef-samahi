@@ -75,12 +75,12 @@
 
         return {
             ...item,
-            title: item.title || item.name || 'وثيقة تعليمية',
-            name: item.title || item.name || 'وثيقة تعليمية',
+            title: item.attachment_name || item.title || item.name || 'وثيقة تعليمية',
+            name: item.attachment_name || item.title || item.name || 'وثيقة تعليمية',
             url: attachment,
             attachment: attachment,
             extension: getExtension(item),
-            description: item.summary || item.description || '',
+            description: item.attachment_description || item.summary || item.description || '',
             category: item.category || 'عام',
             level: item.level || '',
             created_at: item.created_at || '',

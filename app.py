@@ -9,6 +9,10 @@ import sqlite3
 import secrets
 import os
 import re
+import smtplib
+import time
+from email.message import EmailMessage
+from urllib.parse import urlparse
 from dotenv import load_dotenv
 
 # تحميل إعدادات البيئة المحلية من ملف .env بجانب app.py إن وجد.
@@ -47,6 +51,7 @@ ALLOWED = {
     "ppt", "pptx", "mp4", "webm"
 }
 CONTENT_KINDS = {"article", "lesson", "course", "file", "video"}
+CONTACT_RATE_LIMIT = {}
 
 # =========================================================
 # إعداد Flask والجلسات
@@ -192,6 +197,8 @@ def init_db():
                 category TEXT DEFAULT '', summary TEXT DEFAULT '', body TEXT DEFAULT '',
                 specialty TEXT DEFAULT '', level TEXT DEFAULT '', duration TEXT DEFAULT '',
                 video_url TEXT DEFAULT '', cover TEXT DEFAULT '', attachment TEXT DEFAULT '',
+                attachment_source TEXT DEFAULT 'cloudinary', attachment_name TEXT DEFAULT '',
+                attachment_description TEXT DEFAULT '',
                 status TEXT NOT NULL DEFAULT 'draft', created_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP,
                 updated_at TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP)""")
 
@@ -212,6 +219,9 @@ def init_db():
                 'video_url': "TEXT DEFAULT ''",
                 'cover': "TEXT DEFAULT ''",
                 'attachment': "TEXT DEFAULT ''",
+                'attachment_source': "TEXT DEFAULT 'cloudinary'",
+                'attachment_name': "TEXT DEFAULT ''",
+                'attachment_description': "TEXT DEFAULT ''",
                 'status': "TEXT NOT NULL DEFAULT 'draft'",
                 'created_at': 'TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP',
                 'updated_at': 'TIMESTAMPTZ DEFAULT CURRENT_TIMESTAMP'
@@ -231,6 +241,8 @@ def init_db():
                 category TEXT DEFAULT '', summary TEXT DEFAULT '', body TEXT DEFAULT '',
                 specialty TEXT DEFAULT '', level TEXT DEFAULT '', duration TEXT DEFAULT '',
                 video_url TEXT DEFAULT '', cover TEXT DEFAULT '', attachment TEXT DEFAULT '',
+                attachment_source TEXT DEFAULT 'cloudinary', attachment_name TEXT DEFAULT '',
+                attachment_description TEXT DEFAULT '',
                 status TEXT NOT NULL DEFAULT 'draft', created_at TEXT DEFAULT CURRENT_TIMESTAMP,
                 updated_at TEXT DEFAULT CURRENT_TIMESTAMP)""")
 
@@ -251,6 +263,9 @@ def init_db():
                 'video_url': "TEXT DEFAULT ''",
                 'cover': "TEXT DEFAULT ''",
                 'attachment': "TEXT DEFAULT ''",
+                'attachment_source': "TEXT DEFAULT 'cloudinary'",
+                'attachment_name': "TEXT DEFAULT ''",
+                'attachment_description': "TEXT DEFAULT ''",
                 'status': "TEXT NOT NULL DEFAULT 'draft'",
                 'created_at': 'TEXT DEFAULT CURRENT_TIMESTAMP',
                 'updated_at': 'TEXT DEFAULT CURRENT_TIMESTAMP'
@@ -756,6 +771,65 @@ def public_item(item_id):
     return jsonify(item=row_dict(row))
 
 
+
+# =========================================================
+# نموذج الاتصال العام (لا يكشف بريد أو هاتف صاحب المدونة)
+# =========================================================
+@app.post("/api/contact")
+def receive_contact_message():
+    data = request.get_json(silent=True) or request.form
+    # حقل مخفي لمكافحة الرسائل الآلية
+    if str(data.get("website") or "").strip():
+        return jsonify(ok=True, message="تم استلام رسالتك."), 200
+
+    ip = request.headers.get("X-Forwarded-For", request.remote_addr or "unknown").split(",")[0].strip()
+    now = time.time()
+    recent = [stamp for stamp in CONTACT_RATE_LIMIT.get(ip, []) if now - stamp < 3600]
+    if len(recent) >= 5:
+        return jsonify(error="تم تجاوز عدد المحاولات المسموح. حاول لاحقاً."), 429
+
+    name = str(data.get("name") or "").strip()[:100]
+    sender_email = str(data.get("email") or "").strip()[:150].lower()
+    subject = str(data.get("subject") or "").strip()[:150]
+    message = str(data.get("message") or "").strip()[:5000]
+    if not name or not valid_email(sender_email) or not subject or not message:
+        return jsonify(error="يرجى ملء الحقول بصورة صحيحة."), 400
+
+    host = os.environ.get("SMTP_HOST", "").strip()
+    recipient = os.environ.get("CONTACT_TO_EMAIL", "").strip()
+    username = os.environ.get("SMTP_USERNAME", "").strip()
+    password = os.environ.get("SMTP_PASSWORD", "").strip()
+    if not all([host, recipient, username, password]):
+        app.logger.error("Contact form email settings are incomplete")
+        return jsonify(error="نموذج الاتصال غير مهيأ بعد. يرجى المحاولة لاحقاً."), 503
+
+    email_message = EmailMessage()
+    email_message["Subject"] = f"[مدونة سماحي] {subject}"
+    email_message["From"] = os.environ.get("SMTP_FROM_EMAIL", username)
+    email_message["To"] = recipient
+    email_message["Reply-To"] = sender_email
+    email_message.set_content(f"الاسم: {name}\nالبريد المرسل: {sender_email}\n\n{message}")
+
+    try:
+        port = int(os.environ.get("SMTP_PORT", "587"))
+        if os.environ.get("SMTP_USE_SSL", "0") == "1":
+            with smtplib.SMTP_SSL(host, port, timeout=20) as smtp:
+                smtp.login(username, password)
+                smtp.send_message(email_message)
+        else:
+            with smtplib.SMTP(host, port, timeout=20) as smtp:
+                smtp.starttls()
+                smtp.login(username, password)
+                smtp.send_message(email_message)
+    except Exception:
+        app.logger.exception("Contact form delivery failed")
+        return jsonify(error="تعذر إرسال الرسالة حالياً. حاول لاحقاً."), 502
+
+    recent.append(now)
+    CONTACT_RATE_LIMIT[ip] = recent
+    return jsonify(ok=True, message="تم إرسال رسالتك بنجاح."), 200
+
+
 # =========================================================
 # إدارة المحتوى
 # =========================================================
@@ -841,9 +915,21 @@ def create_content():
     if kind not in CONTENT_KINDS or not title:
         return jsonify(error="نوع المحتوى والعنوان مطلوبان."), 400
 
+    attachment_source = str(data.get("attachment_source") or "cloudinary").strip()
+    attachment = str(data.get("attachment") or "").strip()
+    if attachment_source not in {"cloudinary", "external"}:
+        return jsonify(error="مصدر الملف غير صالح."), 400
+    if attachment_source == "external":
+        parsed = urlparse(attachment)
+        if parsed.scheme != "https" or (parsed.hostname or "").lower() not in {"drive.google.com", "docs.google.com"}:
+            return jsonify(error="يجب إدخال رابط HTTPS صالح من Google Drive."), 400
+        if not str(data.get("attachment_name") or "").strip():
+            return jsonify(error="اسم الملف مطلوب."), 400
+
     fields = [
         "category", "summary", "body", "specialty", "level",
-        "duration", "video_url", "cover", "attachment"
+        "duration", "video_url", "cover", "attachment",
+        "attachment_source", "attachment_name", "attachment_description"
     ]
 
     values = [kind, title]
@@ -854,8 +940,9 @@ def create_content():
         cur = c.execute("""
             INSERT INTO content (
                 kind, title, category, summary, body, specialty, level,
-                duration, video_url, cover, attachment, status
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+                duration, video_url, cover, attachment, attachment_source,
+                attachment_name, attachment_description, status
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
         """, values)
 
         item = c.execute(
@@ -876,16 +963,28 @@ def update_content(item_id):
     if not title:
         return jsonify(error="العنوان مطلوب."), 400
 
+    attachment_source = str(data.get("attachment_source") or "cloudinary").strip()
+    attachment = str(data.get("attachment") or "").strip()
+    if attachment_source not in {"cloudinary", "external"}:
+        return jsonify(error="مصدر الملف غير صالح."), 400
+    if attachment_source == "external":
+        parsed = urlparse(attachment)
+        if parsed.scheme != "https" or (parsed.hostname or "").lower() not in {"drive.google.com", "docs.google.com"}:
+            return jsonify(error="يجب إدخال رابط HTTPS صالح من Google Drive."), 400
+        if not str(data.get("attachment_name") or "").strip():
+            return jsonify(error="اسم الملف مطلوب."), 400
+
     keys = [
         "category", "summary", "body", "specialty", "level",
-        "duration", "video_url", "cover", "attachment"
+        "duration", "video_url", "cover", "attachment",
+        "attachment_source", "attachment_name", "attachment_description"
     ]
 
     with db() as c:
         # إذا لم يرسل نموذج التعديل غلافاً جديداً، احتفظ بالغلاف المحفوظ
         # بدلاً من استبداله بنص فارغ وإجبار المدير على رفع الصورة مجدداً.
         existing = c.execute(
-            "SELECT cover FROM content WHERE id=?",
+            "SELECT cover, attachment, attachment_source, attachment_name, attachment_description FROM content WHERE id=?",
             (item_id,)
         ).fetchone()
 
@@ -897,6 +996,8 @@ def update_content(item_id):
             value = data.get(key)
             if key == "cover" and not str(value or "").strip():
                 value = existing["cover"] or ""
+            if key in {"attachment", "attachment_source", "attachment_name", "attachment_description"} and value is None:
+                value = existing[key] or ""
             values.append(str(value or "").strip())
 
         values.append("published" if data.get("status") == "published" else "draft")
@@ -905,7 +1006,8 @@ def update_content(item_id):
         cur = c.execute("""
             UPDATE content
             SET title=?, category=?, summary=?, body=?, specialty=?, level=?,
-                duration=?, video_url=?, cover=?, attachment=?, status=?,
+                duration=?, video_url=?, cover=?, attachment=?, attachment_source=?,
+                attachment_name=?, attachment_description=?, status=?,
                 updated_at=CURRENT_TIMESTAMP
             WHERE id=?
         """, values)

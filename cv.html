@@ -675,22 +675,6 @@ onclick="window.print()">
 <div class="contact-grid">
 
 <div class="contact-item">
-<i class="fas fa-phone"></i>
-<div>
-<small>الهاتف</small>
-<a dir="ltr" href="tel:+213699802562">+213 699 80 25 62</a>
-</div>
-</div>
-
-<div class="contact-item">
-<i class="fas fa-envelope"></i>
-<div>
-<small>البريد الإلكتروني</small>
-<a href="mailto:Youcefcfpa10@gmail.com">Youcefcfpa10@gmail.com</a>
-</div>
-</div>
-
-<div class="contact-item">
 <i class="fas fa-globe"></i>
 <div>
 <small>الموقع الإلكتروني</small>
@@ -969,12 +953,12 @@ src="assets/images/illustration-placeholder.svg">
 
 <p class="mt-4 small" style="color:#cbd5e1">
 للاستفسار حول برمجة التطبيقات وتطوير الحلول الرقمية،
-يرجى التواصل عبر الهاتف أو البريد الإلكتروني.
+للاستفسار، يرجى استخدام نموذج الاتصال في المدونة.
 </p>
 
-<a class="btn btn-main mt-2" href="tel:+213699802562">
-<i class="fas fa-phone ms-2"></i>
-التواصل للاستفسار
+<a class="btn btn-main mt-2" href="contact.html">
+<i class="fas fa-envelope ms-2"></i>
+إرسال رسالة عبر نموذج الاتصال
 </a>
 
 </section>
@@ -1133,7 +1117,7 @@ src="assets/images/illustration-placeholder.svg">
 
 <!-- رابط دخول المدير -->
 <div class="admin-entry-link no-print"
-style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px">
+style="display:none;text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px">
 
 <a href="admin-auth.html"
 style="color:#64748b;text-decoration:none">
@@ -1142,5 +1126,6 @@ style="color:#64748b;text-decoration:none">
 
 </div>
 
+<script>(function(){document.querySelectorAll('.admin-entry-link').forEach(function(el){el.style.display='none';});fetch('/api/admin/me',{credentials:'same-origin',cache:'no-store'}).then(function(r){if(!r.ok)throw Error();return r.json();}).then(function(){document.querySelectorAll('.admin-entry-link').forEach(function(el){el.style.display='block';});}).catch(function(){});})();</script>
 </body>
 </html>

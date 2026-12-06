@@ -48,3 +48,15 @@
 $env:DATABASE_URL = "postgresql://..."
 python migrate_sqlite_to_neon.py
 Remove-Item Env:DATABASE_URL
+
+
+إعداد نموذج الاتصال الآمن:
+أضف متغيرات SMTP التالية في Render Environment (ولا تضعها داخل ملفات HTML أو JavaScript):
+- SMTP_HOST: خادم SMTP، مثال smtp.gmail.com
+- SMTP_PORT: المنفذ، غالباً 587 مع STARTTLS
+- SMTP_USERNAME: حساب الإرسال
+- SMTP_PASSWORD: كلمة مرور تطبيق البريد (وليس كلمة مرور الحساب العادية عند استخدام Gmail)
+- SMTP_FROM_EMAIL: عنوان الإرسال، ويمكن أن يساوي SMTP_USERNAME
+- SMTP_USE_SSL: القيمة 0 للمنفذ 587 أو 1 لاتصال SSL مباشر
+- CONTACT_TO_EMAIL: بريد استقبال الرسائل الخاص، لا يظهر للزوار
+بدون هذه الإعدادات يعرض النموذج رسالة تفيد بأن الإرسال غير مهيأ، ولا يدّعي نجاح الإرسال.
