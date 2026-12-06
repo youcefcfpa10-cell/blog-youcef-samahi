@@ -830,28 +830,28 @@
 <div class="col-6 col-lg-3">
 <div class="stat-item">
 <i class="fas fa-calendar-check"></i>
-<h3>--</h3>
+<h3 id="statExperience" data-stat="experience">—</h3>
 <p>سنوات الخبرة</p>
 </div>
 </div>
 <div class="col-6 col-lg-3">
 <div class="stat-item">
 <i class="fas fa-users"></i>
-<h3>--</h3>
+<h3 id="statBeneficiaries" data-stat="beneficiaries">—</h3>
 <p>المتدربون المستفيدون</p>
 </div>
 </div>
 <div class="col-6 col-lg-3">
 <div class="stat-item">
 <i class="fas fa-newspaper"></i>
-<h3>--</h3>
+<h3 id="statArticles" data-stat="articles">0</h3>
 <p>المقالات المنشورة</p>
 </div>
 </div>
 <div class="col-6 col-lg-3">
 <div class="stat-item">
 <i class="fas fa-book"></i>
-<h3>--</h3>
+<h3 id="statResources" data-stat="resources">0</h3>
 <p>الموارد التعليمية</p>
 </div>
 </div>
@@ -1216,8 +1216,116 @@
 <script>
 
     // السنة الحالية
-    document.getElementById("currentYear").textContent =
-        new Date().getFullYear();
+    const currentYearElement = document.getElementById("currentYear");
+    if (currentYearElement) {
+        currentYearElement.textContent = new Date().getFullYear();
+    }
+
+    // إعدادات الإحصائيات التي لا يمكن استخراجها من قاعدة المحتوى.
+    // أدخل القيم الصحيحة هنا عند توفرها؛ لا نضع أرقاماً تقديرية.
+    const MANUAL_STATS = {
+        experienceYears: 22, // مثال: 18
+        beneficiaries: 10    // مثال: 1200
+    };
+
+    // عرض القيم اليدوية إذا تم تحديدها.
+    function setStat(elementId, value) {
+        const element = document.getElementById(elementId);
+        if (!element) return;
+        if (Number.isFinite(value) && value >= 0) {
+            element.textContent = Math.floor(value).toLocaleString('ar-DZ');
+        } else {
+            element.textContent = '—';
+        }
+    }
+
+    setStat('statExperience', MANUAL_STATS.experienceYears);
+    setStat('statBeneficiaries', MANUAL_STATS.beneficiaries);
+
+    // استخراج قائمة المحتويات مع دعم صيغ الاستجابة الشائعة للـ API.
+    function getContentItems(payload) {
+        if (Array.isArray(payload)) return payload;
+        if (!payload || typeof payload !== 'object') return null;
+
+        for (const key of ['items', 'content', 'data', 'results', 'articles', 'files']) {
+            if (Array.isArray(payload[key])) return payload[key];
+            if (payload[key] && typeof payload[key] === 'object') {
+                const nested = getContentItems(payload[key]);
+                if (nested) return nested;
+            }
+        }
+        return null;
+    }
+
+    function countPublishedItems(items) {
+        return items.filter(item => {
+            if (!item || typeof item !== 'object') return false;
+            const status = String(item.status || item.state || '').toLowerCase();
+            // واجهة المحتوى العامة تعرض المنشور فقط عادةً؛ إذا توفر حقل الحالة نتحقق منه.
+            return !status || ['published', 'public', 'منشور', 'مُنشور'].includes(status);
+        }).length;
+    }
+
+    async function fetchContentCount(kind) {
+        const response = await fetch('/api/content?kind=' + encodeURIComponent(kind), {
+            method: 'GET',
+            headers: { 'Accept': 'application/json' },
+            credentials: 'same-origin',
+            cache: 'no-store'
+        });
+
+        if (!response.ok) {
+            throw new Error('تعذر تحميل محتوى النوع: ' + kind + ' (' + response.status + ')');
+        }
+
+        const payload = await response.json();
+        if (payload && Number.isFinite(Number(payload.count))) {
+            return Math.max(0, Number(payload.count));
+        }
+        if (payload && Number.isFinite(Number(payload.total))) {
+            return Math.max(0, Number(payload.total));
+        }
+
+        const items = getContentItems(payload);
+        if (!items) throw new Error('صيغة استجابة غير معروفة للنوع: ' + kind);
+        return countPublishedItems(items);
+    }
+
+    async function loadHomeStatistics() {
+        const articlesElement = document.getElementById('statArticles');
+        const resourcesElement = document.getElementById('statResources');
+
+        // تحميل كل نوع بصورة مستقلة حتى لا يؤدي تعذر نوع واحد إلى تعطيل بقية العدادات.
+        const kinds = ['article', 'lesson', 'file', 'video', 'course'];
+        const results = await Promise.allSettled(kinds.map(fetchContentCount));
+        const counts = {};
+        kinds.forEach((kind, index) => {
+            const result = results[index];
+            if (result.status === 'fulfilled') {
+                counts[kind] = result.value;
+            } else {
+                console.error('تعذر تحميل إحصائية ' + kind + ':', result.reason);
+            }
+        });
+
+        if (articlesElement) {
+            articlesElement.textContent = Object.prototype.hasOwnProperty.call(counts, 'article')
+                ? counts.article.toLocaleString('ar-DZ') : '—';
+        }
+
+        const resourceKinds = ['lesson', 'file', 'video', 'course'];
+        const availableResourceKinds = resourceKinds.filter(kind =>
+            Object.prototype.hasOwnProperty.call(counts, kind)
+        );
+        if (resourcesElement) {
+            // نعرض مجموع الأنواع التي نجح تحميلها، ولا نخفي المقالات إذا تعذر نوع موارد واحد.
+            resourcesElement.textContent = availableResourceKinds.length
+                ? resourceKinds.reduce((sum, kind) => sum + (counts[kind] || 0), 0).toLocaleString('ar-DZ')
+                : '—';
+        }
+    }
+
+    loadHomeStatistics();
 
 
     // زر العودة للأعلى
@@ -1267,5 +1375,6 @@
         });
 
 </script>
-<div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>\n</body>
+<div class="admin-entry-link" style="text-align:center;padding:14px 10px;background:#f8fafc;border-top:1px solid #e2e8f0;font-family:Cairo,sans-serif;font-size:12px"><a href="admin-auth.html" style="color:#64748b;text-decoration:none">دخول المدير</a></div>
+</body>
 </html>
