@@ -231,6 +231,76 @@
         }
     }
 
+
+// ======================================
+// تحميل الفيديوهات من قاعدة البيانات
+// ======================================
+
+async function loadVideosFromDatabase() {
+
+    if (!document.getElementById("videosContainer")) return;
+
+    try {
+
+        const response = await fetch(
+            "/api/content?kind=video",
+            { cache: "no-store" }
+        );
+
+        if (!response.ok) {
+            throw new Error("HTTP " + response.status);
+        }
+
+        const data = await response.json();
+
+        const items = Array.isArray(data.items)
+            ? data.items
+            : [];
+
+        const videos = items.map(item => ({
+            id: item.id,
+            title: item.title || "",
+            category: item.category || "عام",
+            description: item.summary || "",
+            duration: item.duration || "",
+            videoUrl: item.video_url || "",
+            image: item.cover || "",
+            date: item.created_at
+                ? String(item.created_at).slice(0, 10)
+                : "",
+            created_at: item.created_at || "",
+            resources: []
+        }));
+
+        // الأحدث أولاً
+        videos.sort((a, b) => {
+            const dateA = Date.parse(a.created_at) || 0;
+            const dateB = Date.parse(b.created_at) || 0;
+            return dateB - dateA;
+        });
+
+        document.dispatchEvent(
+            new CustomEvent("videos:data-loaded", {
+                detail: videos
+            })
+        );
+
+        console.log("تم تحميل الفيديوهات:", videos.length);
+
+    } catch (error) {
+
+        console.warn("تعذر تحميل الفيديوهات:", error);
+
+        document.dispatchEvent(
+            new CustomEvent("videos:data-loaded", {
+                detail: []
+            })
+        );
+    }
+}
+
+loadVideosFromDatabase();
+
     Object.entries(map).forEach(([kind, cfg]) => {
         loadContent(kind, cfg);
     });
