@@ -1,9 +1,10 @@
-from flask import Flask, request, jsonify, session, send_from_directory, send_file, abort
+from flask import Flask, request, jsonify, session, send_from_directory, send_file, abort, Response
 from werkzeug.security import generate_password_hash, check_password_hash
 from werkzeug.utils import secure_filename
 from pathlib import Path
 from functools import wraps
 from contextlib import contextmanager
+from xml.sax.saxutils import escape as xml_escape
 import io
 import sqlite3
 import secrets
@@ -394,6 +395,96 @@ def security_headers(response):
 # =========================================================
 # صفحات الموقع والملفات الثابتة
 # =========================================================
+
+# =========================================================
+# SEO: Sitemap و Robots.txt
+# =========================================================
+
+SITE_URL = os.environ.get(
+    "SITE_URL",
+    "https://samahi-educational-blog.onrender.com"
+).strip().rstrip("/")
+
+
+@app.get("/sitemap.xml")
+def sitemap():
+    static_pages = [
+        "/",
+        "/about.html",
+        "/cv.html",
+        "/articles.html",
+        "/lessons.html",
+        "/courses.html",
+        "/videos.html",
+        "/files.html",
+        "/contact.html",
+    ]
+
+    urls = []
+
+    for page in static_pages:
+        urls.append(f"{SITE_URL}{page}")
+
+    with db() as c:
+        rows = c.execute("""
+            SELECT id, kind, updated_at, created_at
+            FROM content
+            WHERE status = 'published'
+            ORDER BY updated_at DESC
+        """).fetchall()
+
+    for row in rows:
+        item = row_dict(row)
+
+        kind = item.get("kind")
+        item_id = item.get("id")
+
+        if not item_id:
+            continue
+
+        if kind not in CONTENT_KINDS:
+            continue
+
+        if kind == "article":
+            page = f"/article-single.html?id={item_id}"
+        else:
+            page = f"/content.html?id={item_id}"
+
+        urls.append(f"{SITE_URL}{page}")
+
+    entries = []
+
+    for url in urls:
+        entries.append(
+            f"<url><loc>{xml_escape(url)}</loc></url>"
+        )
+
+    xml = (
+        '<?xml version="1.0" encoding="UTF-8"?>'
+        '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'
+        + "".join(entries)
+        + '</urlset>'
+    )
+
+    return Response(
+        xml,
+        mimetype="application/xml",
+        headers={"Cache-Control": "public, max-age=300"}
+    )
+
+
+@app.get("/robots.txt")
+def robots():
+    content = (
+        "User-agent: *\n"
+        "Allow: /\n"
+        "Disallow: /admin-dashboard.html\n"
+        "Disallow: /admin-auth.html\n"
+        "Disallow: /api/admin/\n"
+        f"Sitemap: {SITE_URL}/sitemap.xml\n"
+    )
+
+    return Response(content, mimetype="text/plain")
 
 @app.get("/")
 def home():
